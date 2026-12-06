@@ -7,126 +7,247 @@
 <title>AFTAF AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#071426;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px;background:#102b46;text-align:center}
-header h1{color:#35e0c1;margin:0}
-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px;background:#0b2035}
-nav button{width:auto;margin:0}
-button{border:0;border-radius:9px;padding:12px 17px;background:#20cbb0;color:#061b2a;font-weight:bold;cursor:pointer}
-main{max-width:800px;margin:20px auto;padding:14px}
-.card{background:#102b46;padding:20px;border-radius:15px;margin:15px 0}
-h2{color:#35e0c1}
-input,select,textarea{width:100%;padding:13px;margin:8px 0;border:0;border-radius:9px;font-size:16px}
-.answer{white-space:pre-wrap;line-height:1.7;color:#b9f5e8;margin-top:15px}
+body{margin:0;font-family:Arial,sans-serif;background:#081525;color:white}
+header{background:#102b43;padding:22px;text-align:center}
+header h1{color:#36d6c3;margin:0}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;background:#0d2034;padding:12px}
+button{background:#13b8a6;color:#061525;border:0;padding:12px 18px;border-radius:9px;cursor:pointer;font-weight:bold}
+button:hover{background:#45e1d0}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:#102b43;padding:22px;border-radius:15px;margin-bottom:18px}
+h2{color:#36d6c3}
+input,select,textarea{width:100%;padding:13px;margin:9px 0;border-radius:8px;border:1px solid #426078;background:#091b2d;color:white}
+.result{background:#091b2d;padding:15px;border-radius:9px;white-space:pre-wrap;line-height:1.6;margin-top:15px}
 .page{display:none}
 .page.active{display:block}
-footer{text-align:center;color:#91a8ba;padding:25px}
+small{color:#b8cad8}
+footer{text-align:center;padding:25px;color:#a9bdcc}
 </style>
 </head>
 <body>
+
 <header>
 <h1>✦ AFTAF AI</h1>
-<p>Your Smart AI Assistant</p>
+<p>Your Smart AI & Student Assistant</p>
 </header>
 
 <nav>
-<button onclick="showPage('home')">🏠 Home</button>
-<button onclick="showPage('chat')">🤖 AI Chat</button>
-<button onclick="showPage('student')">📚 Student Mode</button>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('chat')">AI Chat</button>
+<button onclick="showPage('student')">Student Mode</button>
 </nav>
 
 <main>
 <section id="home" class="page active">
 <div class="card">
-<h2>Welcome to AFTAF AI!</h2>
-<p>आपका अपना Smart Assistant.</p>
-<p>पढ़ाई करें, सवाल पूछें और नई चीजें सीखें।</p>
+<h2>Welcome to AFTAF AI</h2>
+<p>आपका Smart AI Assistant। पढ़ाई और सामान्य जानकारी के लिए आसान प्लेटफॉर्म।</p>
 <button onclick="showPage('chat')">Start AI Chat</button>
 <button onclick="showPage('student')">Open Student Mode</button>
 </div>
 <div class="card">
 <h2>Our Features</h2>
-<p>🤖 AI Chat – Offline Demo</p>
-<p>📚 Science, Arts & Commerce</p>
-<p>🌐 Hindi + English Learning</p>
-<p>📝 Study Assistant</p>
+<p>✦ AI Chat Demo</p>
+<p>✦ Student Mode — Class 1 to 12</p>
+<p>✦ Science, Arts & Commerce</p>
+<p>✦ Hindi and English Support</p>
 </div>
 </section>
 
 <section id="chat" class="page">
 <div class="card">
-<h2>🤖 AFTAF AI Chat</h2>
-<p>अपना सवाल लिखें।</p>
-<input id="chatQuestion" placeholder="Ask me anything...">
+<h2>AI Chat</h2>
+<p><small>यह अभी Offline Demo है। Live AI कनेक्ट नहीं है।</small></p>
+<textarea id="chatQuestion" rows="4" placeholder="अपना सवाल लिखें..."></textarea>
 <button onclick="chatAnswer()">Send Message</button>
-<div id="chatResult" class="answer"></div>
-<p><small>यह Offline Demo है। Live AI अभी कनेक्ट नहीं है।</small></p>
+<div id="chatResult" class="result">आपका जवाब यहाँ दिखाई देगा।</div>
 </div>
 </section>
 
 <section id="student" class="page">
 <div class="card">
-<h2>📚 Student Mode</h2>
-<label>Class चुनें</label>
-<select id="class">
-<script>
-for(let i=1;i<=12;i++){
-document.write('<option>Class '+i+'</option>');
-}
-</script>
+<h2>Student Mode</h2>
+<label>अपनी Class चुनें</label>
+<select id="classSelect">
+<option>Class 1</option><option>Class 2</option>
+<option>Class 3</option><option>Class 4</option>
+<option>Class 5</option><option>Class 6</option>
+<option>Class 7</option><option>Class 8</option>
+<option>Class 9</option><option>Class 10</option>
+<option>Class 11</option><option>Class 12</option>
 </select>
-<label>Stream चुनें</label>
-<select id="stream">
+
+<label>अपनी Stream चुनें</label>
+<select id="streamSelect">
+<option>General</option>
 <option>Science</option>
 <option>Arts</option>
 <option>Commerce</option>
-<option>General</option>
 </select>
-<label>अपना सवाल लिखें</label>
-<input id="studyQuestion" placeholder="जैसे: What is Atom?">
+
+<label>Language चुनें</label>
+<select id="languageSelect">
+<option value="both">Hindi + English</option>
+<option value="hi">Hindi</option>
+<option value="en">English</option>
+</select>
+
+<textarea id="studyQuestion" rows="4" placeholder="अपना सवाल लिखें..."></textarea>
 <button onclick="studyAnswer()">Get Answer</button>
-<div id="studyResult" class="answer"></div>
+<div id="studyResult" class="result">आपका जवाब यहाँ दिखाई देगा।</div>
 </div>
 </section>
 </main>
 
-<footer>AFTAF AI · Student Assistant · Offline Demo</footer>
+<footer>
+<p>© 2026 AFTAF AI · Offline Demo Version</p>
+</footer>
 
 <script>
-function showPage(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-window.scrollTo(0,0);
+const answers = {
+"atom": {
+hi:"परमाणु पदार्थ की सबसे छोटी इकाई है जो किसी तत्व के रासायनिक गुणों को बनाए रखती है।",
+en:"An atom is the smallest unit of an element that retains its chemical properties."
+},
+"परमाणु": {
+hi:"परमाणु पदार्थ की सबसे छोटी इकाई है जो किसी तत्व के रासायनिक गुणों को बनाए रखती है।",
+en:"An atom is the smallest unit of an element that retains its chemical properties."
+},
+"molecule": {
+hi:"अणु दो या दो से अधिक परमाणुओं के रासायनिक बंधन से बनता है।",
+en:"A molecule is formed when two or more atoms are chemically bonded."
+},
+"अणु": {
+hi:"अणु दो या दो से अधिक परमाणुओं के रासायनिक बंधन से बनता है।",
+en:"A molecule is formed when two or more atoms are chemically bonded."
+},
+"science": {
+hi:"विज्ञान प्रकृति और हमारे आसपास की दुनिया का व्यवस्थित अध्ययन है।",
+en:"Science is the systematic study of nature and the world around us."
+},
+"विज्ञान": {
+hi:"विज्ञान प्रकृति और हमारे आसपास की दुनिया का व्यवस्थित अध्ययन है।",
+en:"Science is the systematic study of nature and the world around us."
+},
+"photosynthesis": {
+hi:"प्रकाश संश्लेषण वह प्रक्रिया है जिसमें हरे पौधे सूर्य के प्रकाश की मदद से भोजन बनाते हैं।",
+en:"Photosynthesis is the process by which green plants make food using sunlight."
+},
+"प्रकाश संश्लेषण": {
+hi:"प्रकाश संश्लेषण वह प्रक्रिया है जिसमें हरे पौधे सूर्य के प्रकाश की मदद से भोजन बनाते हैं।",
+en:"Photosynthesis is the process by which green plants make food using sunlight."
+},
+"force": {
+hi:"बल वह धक्का या खिंचाव है जो किसी वस्तु की गति या आकार बदल सकता है।",
+en:"Force is a push or pull that can change an object's motion or shape."
+},
+"बल": {
+hi:"बल वह धक्का या खिंचाव है जो किसी वस्तु की गति या आकार बदल सकता है।",
+en:"Force is a push or pull that can change an object's motion or shape."
+},
+"democracy": {
+hi:"लोकतंत्र शासन की वह व्यवस्था है जिसमें जनता अपने प्रतिनिधियों को चुनती है।",
+en:"Democracy is a system of government in which people choose their representatives."
+},
+"लोकतंत्र": {
+hi:"लोकतंत्र शासन की वह व्यवस्था है जिसमें जनता अपने प्रतिनिधियों को चुनती है।",
+en:"Democracy is a system of government in which people choose their representatives."
+},
+"demand": {
+hi:"मांग से आशय किसी वस्तु को निश्चित कीमत पर खरीदने की इच्छा और क्षमता से है।",
+en:"Demand means the willingness and ability to buy a product at a given price."
+},
+"मांग": {
+hi:"मांग से आशय किसी वस्तु को निश्चित कीमत पर खरीदने की इच्छा और क्षमता से है।",
+en:"Demand means the willingness and ability to buy a product at a given price."
+},
+"supply": {
+hi:"आपूर्ति से आशय किसी निश्चित कीमत पर बाजार में बिक्री के लिए उपलब्ध वस्तुओं की मात्रा से है।",
+en:"Supply is the quantity of goods available for sale in the market at a given price."
+},
+"आपूर्ति": {
+hi:"आपूर्ति से आशय किसी निश्चित कीमत पर बाजार में बिक्री के लिए उपलब्ध वस्तुओं की मात्रा से है।",
+en:"Supply is the quantity of goods available for sale in the market at a given price."
+},
+"accounting": {
+hi:"लेखांकन वित्तीय लेन-देन को रिकॉर्ड, वर्गीकृत और सारांशित करने की प्रक्रिया है।",
+en:"Accounting is the process of recording, classifying and summarizing financial transactions."
+},
+"लेखांकन": {
+hi:"लेखांकन वित्तीय लेन-देन को रिकॉर्ड, वर्गीकृत और सारांशित करने की प्रक्रिया है।",
+en:"Accounting is the process of recording, classifying and summarizing financial transactions."
+},
+"business": {
+hi:"व्यवसाय लाभ कमाने के उद्देश्य से वस्तुओं या सेवाओं का नियमित आर्थिक कार्य है।",
+en:"Business is a regular economic activity involving goods or services, usually to earn profit."
+},
+"व्यवसाय": {
+hi:"व्यवसाय लाभ कमाने के उद्देश्य से वस्तुओं या सेवाओं का नियमित आर्थिक कार्य है।",
+en:"Business is a regular economic activity involving goods or services, usually to earn profit."
+},
+"history": {
+hi:"इतिहास अतीत की घटनाओं, समाजों और सभ्यताओं का अध्ययन है।",
+en:"History is the study of past events, societies and civilizations."
+},
+"इतिहास": {
+hi:"इतिहास अतीत की घटनाओं, समाजों और सभ्यताओं का अध्ययन है।",
+en:"History is the study of past events, societies and civilizations."
+},
+"geography": {
+hi:"भूगोल पृथ्वी, उसके वातावरण, स्थानों और मानव गतिविधियों का अध्ययन है।",
+en:"Geography is the study of Earth, its environment, places and human activities."
+},
+"भूगोल": {
+hi:"भूगोल पृथ्वी, उसके वातावरण, स्थानों और मानव गतिविधियों का अध्ययन है।",
+en:"Geography is the study of Earth, its environment, places and human activities."
+},
+"india partition": {
+hi:"भारत का विभाजन 1947 में हुआ। इसके बाद भारत और पाकिस्तान दो स्वतंत्र देश बने।",
+en:"The Partition of India took place in 1947, leading to the creation of India and Pakistan."
+},
+"भारत विभाजन": {
+hi:"भारत का विभाजन 1947 में हुआ। इसके बाद भारत और पाकिस्तान दो स्वतंत्र देश बने।",
+en:"The Partition of India took place in 1947, leading to the creation of India and Pakistan."
 }
-
-const answers={
-atom:"परमाणु (Atom): पदार्थ की सबसे छोटी इकाई जो किसी तत्व के रासायनिक गुण बनाए रखती है।\nAtom: The smallest unit of an element that retains its chemical properties.",
-molecule:"अणु (Molecule): दो या अधिक परमाणुओं के जुड़ने से अणु बनता है।\nMolecule: Two or more atoms chemically bonded together.",
-science:"विज्ञान (Science): प्रकृति और संसार का व्यवस्थित अध्ययन।\nScience: The systematic study of the natural world.",
-photosynthesis:"प्रकाश संश्लेषण: पौधे सूर्य के प्रकाश से भोजन बनाते हैं।\nPhotosynthesis: Plants use sunlight to make food.",
-force:"बल (Force): धक्का या खिंचाव बल कहलाता है।\nForce: A push or pull is called force.",
-democracy:"लोकतंत्र (Democracy): जनता द्वारा चुनी गई सरकार की व्यवस्था।\nDemocracy: A system in which people elect their government.",
-demand:"मांग (Demand): किसी वस्तु को खरीदने की इच्छा और क्षमता।\nDemand: The willingness and ability to buy a product.",
-supply:"आपूर्ति (Supply): बिक्री के लिए उपलब्ध वस्तुओं की मात्रा।\nSupply: The quantity of goods available for sale.",
-accounting:"लेखांकन (Accounting): वित्तीय लेन-देन को रिकॉर्ड करने की प्रक्रिया।\nAccounting: The process of recording financial transactions.",
-business:"व्यवसाय (Business): लाभ कमाने के उद्देश्य से की जाने वाली आर्थिक गतिविधि।\nBusiness: An economic activity carried out to earn profit.",
-history:"इतिहास (History): अतीत की घटनाओं का अध्ययन।\nHistory: The study of past events.",
-geography:"भूगोल (Geography): पृथ्वी और उसकी विशेषताओं का अध्ययन।\nGeography: The study of Earth and its features."
 };
 
-function getAnswer(question){
-let q=question.toLowerCase().trim();
-if(!q)return "कृपया अपना सवाल लिखें।";
-let key=Object.keys(answers).find(k=>q.includes(k));
-return key?answers[key]:"यह सवाल अभी Offline Demo में उपलब्ध नहीं है। Live AI अभी कनेक्ट नहीं है।";
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
 }
+
+function getAnswer(question, language){
+const q=question.trim().toLowerCase();
+if(!q) return "कृपया पहले अपना सवाल लिखें।";
+
+let found=null;
+for(const key in answers){
+if(q.includes(key)){
+found=answers[key];
+break;
+}
+}
+if(!found){
+return "माफ़ कीजिए, यह सवाल अभी Offline Demo में उपलब्ध नहीं है। Live AI अभी कनेक्ट नहीं है।";
+}
+if(language==="hi") return found.hi;
+if(language==="en") return found.en;
+return "हिंदी: "+found.hi+"\n\nEnglish: "+found.en;
+}
+
 function chatAnswer(){
-document.getElementById('chatResult').textContent=getAnswer(document.getElementById('chatQuestion').value);
+const q=document.getElementById("chatQuestion").value;
+document.getElementById("chatResult").textContent=getAnswer(q,"both");
 }
+
 function studyAnswer(){
-document.getElementById('studyResult').textContent=getAnswer(document.getElementById('studyQuestion').value);
+const q=document.getElementById("studyQuestion").value;
+const lang=document.getElementById("languageSelect").value;
+const cls=document.getElementById("classSelect").value;
+const stream=document.getElementById("streamSelect").value;
+document.getElementById("studyResult").textContent=
+cls+" · "+stream+"\n\n"+getAnswer(q,lang);
 }
 </script>
 </body>
 </html>
-
