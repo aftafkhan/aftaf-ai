@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFTAF AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif}
+header{background:#102b46;padding:22px;text-align:center}
+header h1{color:#35e0c1;margin:0}
+main{max-width:750px;margin:20px auto;padding:16px}
+.card{background:#102b46;padding:18px;border-radius:15px;margin:14px 0}
+select,input,button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:9px;font-size:16px}
+button{background:#20cbb0;color:#061b2a;font-weight:bold;cursor:pointer}
+.answer{white-space:pre-wrap;line-height:1.6;color:#b9f5e8}
+footer{text-align:center;color:#91a8ba;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>✦ AFTAF AI</h1>
+<p>Your Smart Student Assistant</p>
+</header>
+<main>
+<div class="card">
+<h2>📚 Student Mode</h2>
+<label>अपनी Class चुनें / Select Class</label>
+<select id="class">
+<script>
+for(let i=1;i<=12;i++)
+document.write(`<option>Class ${i}</option>`);
+</script>
+</select>
+<label>अपनी Stream चुनें / Select Stream</label>
+<select id="stream">
+<option>Science</option>
+<option>Arts</option>
+<option>Commerce</option>
+<option>General</option>
+</select>
+<label>Language</label>
+<select id="language">
+<option>Hindi + English</option>
+<option>Hindi</option>
+<option>English</option>
+</select>
+</div>
+<div class="card">
+<h2>🤖 Offline Study Assistant</h2>
+<input id="question" placeholder="अपना सवाल लिखें / Enter your question">
+<button onclick="answer()">Get Answer</button>
+<div class="answer" id="result"></div>
+</div>
+<div class="card">
+<h3>✨ AFTAF AI Features</h3>
+<p>📖 Study Assistant</p>
+<p>🌐 Hindi + English Learning</p>
+<p>🔬 Science | 🎨 Arts | 💼 Commerce</p>
+<p>📝 Notes and Question Practice</p>
+</div>
+</main>
+<footer>AFTAF AI · Offline Demo Version</footer>
+<script>
+const data={
+"atom":"परमाणु (Atom): पदार्थ की सबसे छोटी इकाई जो किसी तत्व के रासायनिक गुण बनाए रखती है।\nAtom: The smallest unit of an element that retains its chemical properties.",
+"molecule":"अणु (Molecule): दो या अधिक परमाणुओं के जुड़ने से अणु बनता है।\nMolecule: Two or more atoms chemically bonded together.",
+"science":"विज्ञान (Science): प्रकृति और संसार का व्यवस्थित अध्ययन विज्ञान कहलाता है।\nScience: The systematic study of the natural world.",
+"photosynthesis":"प्रकाश संश्लेषण: पौधे सूर्य के प्रकाश की मदद से भोजन बनाते हैं।\nPhotosynthesis: Plants use sunlight to make their food.",
+"force":"बल (Force): धक्का या खिंचाव बल कहलाता है।\nForce: A push or pull is called force.",
+"democracy":"लोकतंत्र (Democracy): जनता द्वारा चुनी गई सरकार की व्यवस्था लोकतंत्र कहलाती है।\nDemocracy: A system in which people elect their government.",
+"demand":"मांग (Demand): किसी वस्तु को खरीदने की इच्छा और क्षमता मांग कहलाती है।\nDemand: The willingness and ability to buy a product.",
+"supply":"आपूर्ति (Supply): बाजार में बिक्री के लिए उपलब्ध वस्तुओं की मात्रा।\nSupply: The quantity of goods available for sale.",
+"accounting":"लेखांकन (Accounting): वित्तीय लेन-देन को रिकॉर्ड और व्यवस्थित करने की प्रक्रिया।\nAccounting: The process of recording and organizing financial transactions.",
+"business":"व्यवसाय (Business): लाभ कमाने के उद्देश्य से की जाने वाली आर्थिक गतिविधि।\nBusiness: An economic activity carried out to earn profit.",
+"history":"इतिहास (History): अतीत की घटनाओं का अध्ययन इतिहास कहलाता है।\nHistory: The study of past events.",
+"geography":"भूगोल (Geography): पृथ्वी और उस पर मौजूद प्राकृतिक तथा मानवीय चीजों का अध्ययन।\nGeography: The study of Earth and its physical and human features."
+};
+function answer(){
+let q=document.getElementById("question").value.toLowerCase().trim();
+let found=Object.keys(data).find(k=>q.includes(k));
+if(!q){document.getElementById("result").textContent="कृपया सवाल लिखें।";return;}
+document.getElementById("result").textContent=found?data[found]:"यह सवाल अभी Offline Demo में उपलब्ध नहीं है। Live AI अभी कनेक्ट नहीं है।";
+}
+</script>
+</body>
+</html>
