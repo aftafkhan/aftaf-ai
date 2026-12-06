@@ -1,302 +1,405 @@
 
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="google-site-verification" content="yDto5929M89_OJOoTsGiCdSQIfaDtc-a8MpP5YBsL6U">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AFTAF AI</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b2b">
+  <title>AFTAF AI - Smart AI & Student Assistant</title>
+  <meta name="description" content="AFTAF AI - Your smart AI and student assistant for learning and information.">
 
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#081525;color:white}
-header{background:#102b43;padding:22px;text-align:center}
-header h1{color:#36d6c3;margin:0}
-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;background:#0d2034;padding:12px}
-button{background:#13b8a6;color:#061525;border:0;padding:12px 18px;border-radius:9px;cursor:pointer;font-weight:bold}
-button:hover{background:#45e1d0}
-main{max-width:850px;margin:25px auto;padding:15px}
-.card{background:#102b43;padding:22px;border-radius:15px;margin-bottom:18px}
-h2{color:#36d6c3}
-input,select,textarea{width:100%;padding:13px;margin:9px 0;border-radius:8px;border:1px solid #426078;background:#091b2d;color:white}
-.result{background:#091b2d;padding:15px;border-radius:9px;white-space:pre-wrap;line-height:1.6;margin-top:15px}
-.page{display:none}
-.page.active{display:block}
-small{color:#b8cad8}
-footer{text-align:center;padding:25px;color:#a9bdcc}
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-.founder-photo{
-width:150px;
-height:150px;
-border-radius:50%;
-object-fit:cover;
-border:4px solid #36d6c3;
-}
-.instagram-btn{
-display:inline-block;
-padding:12px 22px;
-background:#E1306C;
-color:white;
-border-radius:25px;
-text-decoration:none;
-}
-</style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #071b2b;
+      color: #f4f8fb;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #0c2638;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      border-bottom: 1px solid #1c4558;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: bold;
+      color: #36d6c3;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #36d6c3;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 85px 20px;
+      background: linear-gradient(135deg, #0c2638, #104b59);
+    }
+
+    .hero h1 {
+      font-size: 45px;
+      color: #36d6c3;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 22px;
+      color: #d5e5ed;
+      font-size: 18px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #36d6c3;
+      color: #071b2b;
+      padding: 12px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #22b8a8;
+    }
+
+    .container {
+      width: 88%;
+      max-width: 1100px;
+      margin: auto;
+      padding: 55px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      color: #36d6c3;
+      font-size: 30px;
+      margin-bottom: 25px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #102f43;
+      padding: 25px;
+      border: 1px solid #245064;
+      border-radius: 13px;
+    }
+
+    .card h3 {
+      color: #36d6c3;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #d5e5ed;
+    }
+
+    .chat-box {
+      background: #102f43;
+      padding: 25px;
+      border-radius: 13px;
+      max-width: 750px;
+      margin: auto;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      margin: 9px 0;
+      border-radius: 7px;
+      border: 1px solid #376075;
+      background: #071b2b;
+      color: white;
+      font-size: 16px;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    #chatResult, #studyResult {
+      margin-top: 18px;
+      padding: 15px;
+      background: #071b2b;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      color: #d5e5ed;
+    }
+
+    .founder {
+      text-align: center;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .founder img {
+      width: 170px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #36d6c3;
+      margin: 15px 0;
+    }
+
+    .instagram {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 11px 20px;
+      background: #d94683;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      background: #0c2638;
+      padding: 25px;
+      color: #b9ced8;
+      border-top: 1px solid #1c4558;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .container {
+        width: 92%;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
-<h1>✦ AFTAF AI</h1>
-<p>Your Smart AI & Student Assistant</p>
+  <div class="logo">AFTAF AI</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#chat">AI Chat</a>
+    <a href="#student">Student Mode</a>
+    <a href="#founder">Founder</a>
+  </nav>
 </header>
 
-<nav>
-<button onclick="showPage('home')">Home</button>
-<button onclick="showPage('chat')">AI Chat</button>
-<button onclick="showPage('student')">Student Mode</button>
-</nav>
-
-<main>
-
-<section id="home" class="page active">
-<div class="card">
-<h2>Welcome to AFTAF AI</h2>
-<p>आपका Smart AI Assistant। पढ़ाई और सामान्य जानकारी के लिए आसान प्लेटफॉर्म।</p>
-<button onclick="showPage('chat')">Start AI Chat</button>
-<button onclick="showPage('student')">Open Student Mode</button>
-</div>
-
-<div class="card">
-<h2>Our Features</h2>
-<p>✦ AI Chat Demo</p>
-<p>✦ Student Mode — Class 1 to 12</p>
-<p>✦ Science, Arts & Commerce</p>
-<p>✦ Hindi and English Support</p>
-</div>
+<section class="hero" id="home">
+  <h1>Welcome to AFTAF AI</h1>
+  <p>Your Smart AI & Student Assistant.
+    पढ़ाई और सामान्य जानकारी के लिए आसान प्लेटफॉर्म।</p>
+  <a href="#chat" class="btn">Start Exploring</a>
 </section>
 
-<section id="chat" class="page">
-<div class="card">
-<h2>AI Chat</h2>
-<p><small>यह अभी Offline Demo है। Live AI कनेक्ट नहीं है।</small></p>
-<textarea id="chatQuestion" rows="4" placeholder="अपना सवाल लिखें..."></textarea>
-<button onclick="chatAnswer()">Send Message</button>
-<div id="chatResult" class="result">आपका जवाब यहाँ दिखाई देगा।</div>
-</div>
+<section class="container" id="features">
+  <h2 class="section-title">Our Features</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>AI Chat Assistant</h3>
+      <p>Ask questions and explore helpful answers with AFTAF AI demo.</p>
+    </div>
+    <div class="card">
+      <h3>Student Mode</h3>
+      <p>Learning support for students from Class 1 to Class 12.</p>
+    </div>
+    <div class="card">
+      <h3>Multiple Subjects</h3>
+      <p>Science, Arts and Commerce learning support.</p>
+    </div>
+    <div class="card">
+      <h3>Hindi & English</h3>
+      <p>Explore learning content in Hindi and English.</p>
+    </div>
+  </div>
 </section>
 
-<section id="student" class="page">
-<div class="card">
-<h2>Student Mode</h2>
-
-<label>अपनी Class चुनें</label>
-<select id="classSelect">
-<option>Class 1</option><option>Class 2</option>
-<option>Class 3</option><option>Class 4</option>
-<option>Class 5</option><option>Class 6</option>
-<option>Class 7</option><option>Class 8</option>
-<option>Class 9</option><option>Class 10</option>
-<option>Class 11</option><option>Class 12</option>
-</select>
-
-<label>अपनी Stream चुनें</label>
-<select id="streamSelect">
-<option>General</option>
-<option>Science</option>
-<option>Arts</option>
-<option>Commerce</option>
-</select>
-
-<label>Language चुनें</label>
-<select id="languageSelect">
-<option value="both">Hindi + English</option>
-<option value="hi">Hindi</option>
-<option value="en">English</option>
-</select>
-
-<textarea id="studyQuestion" rows="4" placeholder="अपना सवाल लिखें..."></textarea>
-<button onclick="studyAnswer()">Get Answer</button>
-<div id="studyResult" class="result">आपका जवाब यहाँ दिखाई देगा।</div>
-</div>
+<section class="container" id="chat">
+  <h2 class="section-title">AFTAF AI Chat</h2>
+  <div class="chat-box">
+    <p>अपना सवाल नीचे लिखें:</p>
+    <textarea id="chatQuestion" placeholder="Ask anything..."></textarea>
+    <button class="btn" onclick="chatAnswer()">Ask AFTAF AI</button>
+    <div id="chatResult">Your answer will appear here.</div>
+    <p style="margin-top:12px;color:#b9ced8;font-size:13px;">
+      यह अभी Demo Chat है, Live AI सेवा नहीं।
+    </p>
+  </div>
 </section>
 
-<!-- FOUNDER PROFILE -->
-<section class="card" style="text-align:center;">
-<h2>Meet the Founder</h2>
+<section class="container" id="student">
+  <h2 class="section-title">Student Mode</h2>
+  <div class="chat-box">
+    <label for="studentClass">Select Class</label>
+    <select id="studentClass">
+      <option value="">Choose your class</option>
+    </select>
 
-<img
-src="./assets/founder.png"
-alt="MD Aftaf Khan"
-class="founder-photo"
->
+    <label for="stream">Select Stream</label>
+    <select id="stream">
+      <option value="Science">Science</option>
+      <option value="Arts">Arts</option>
+      <option value="Commerce">Commerce</option>
+    </select>
 
-<h3>MD Aftaf Khan</h3>
-<p>Founder &amp; Creator of AFTAF AI</p>
-<p>Building the future with Artificial Intelligence.</p>
+    <label for="language">Select Language</label>
+    <select id="language">
+      <option value="English">English</option>
+      <option value="Hindi">Hindi</option>
+    </select>
 
-<a
-href="https://www.instagram.com/aftaf_khan_02/"
-target="_blank"
-rel="noopener noreferrer"
-class="instagram-btn">
-📸 Follow on Instagram
-</a>
+    <label for="studyQuestion">Your Question</label>
+    <textarea id="studyQuestion" placeholder="Write your study question..."></textarea>
+
+    <button class="btn" onclick="studyAnswer()">Get Answer</button>
+    <div id="studyResult">Your study answer will appear here.</div>
+  </div>
 </section>
 
-</main>
+<section class="container" id="founder">
+  <h2 class="section-title">Meet the Founder</h2>
+  <div class="card founder">
+    <img src="assets/image.png" alt="MD Aftaf Khan">
+    <h2>MD Aftaf Khan</h2>
+    <h3>Founder & Creator of AFTAF AI</h3>
+    <p>Building the future with Artificial Intelligence.</p>
+    <p style="margin-top:12px;">
+      Instagram ID: <strong>aftaf_khan_02</strong>
+    </p>
+    <a class="instagram"
+       href="https://www.instagram.com/aftaf_khan_02/"
+       target="_blank"
+       rel="noopener noreferrer">
+       Follow on Instagram
+    </a>
+  </div>
+</section>
 
 <footer>
-<p>© 2026 AFTAF AI · Offline Demo Version</p>
+  <p>© 2026 AFTAF AI. All Rights Reserved.</p>
+  <p>Created by MD Aftaf Khan</p>
 </footer>
 
 <script>
-const answers = {
-"atom": {
-hi:"परमाणु पदार्थ की सबसे छोटी इकाई है जो किसी तत्व के रासायनिक गुणों को बनाए रखती है।",
-en:"An atom is the smallest unit of an element that retains its chemical properties."
-},
-"परमाणु": {
-hi:"परमाणु पदार्थ की सबसे छोटी इकाई है जो किसी तत्व के रासायनिक गुणों को बनाए रखती है।",
-en:"An atom is the smallest unit of an element that retains its chemical properties."
-},
-"molecule": {
-hi:"अणु दो या दो से अधिक परमाणुओं के रासायनिक बंधन से बनता है।",
-en:"A molecule is formed when two or more atoms are chemically bonded."
-},
-"अणु": {
-hi:"अणु दो या दो से अधिक परमाणुओं के रासायनिक बंधन से बनता है।",
-en:"A molecule is formed when two or more atoms are chemically bonded."
-},
-"science": {
-hi:"विज्ञान प्रकृति और हमारे आसपास की दुनिया का व्यवस्थित अध्ययन है।",
-en:"Science is the systematic study of nature and the world around us."
-},
-"विज्ञान": {
-hi:"विज्ञान प्रकृति और हमारे आसपास की दुनिया का व्यवस्थित अध्ययन है।",
-en:"Science is the systematic study of nature and the world around us."
-},
-"photosynthesis": {
-hi:"प्रकाश संश्लेषण वह प्रक्रिया है जिसमें हरे पौधे सूर्य के प्रकाश की मदद से भोजन बनाते हैं।",
-en:"Photosynthesis is the process by which green plants make food using sunlight."
-},
-"प्रकाश संश्लेषण": {
-hi:"प्रकाश संश्लेषण वह प्रक्रिया है जिसमें हरे पौधे सूर्य के प्रकाश की मदद से भोजन बनाते हैं।",
-en:"Photosynthesis is the process by which green plants make food using sunlight."
-},
-"force": {
-hi:"बल वह धक्का या खिंचाव है जो किसी वस्तु की गति या आकार बदल सकता है।",
-en:"Force is a push or pull that can change an object's motion or shape."
-},
-"बल": {
-hi:"बल वह धक्का या खिंचाव है जो किसी वस्तु की गति या आकार बदल सकता है।",
-en:"Force is a push or pull that can change an object's motion or shape."
-},
-"democracy": {
-hi:"लोकतंत्र शासन की वह व्यवस्था है जिसमें जनता अपने प्रतिनिधियों को चुनती है।",
-en:"Democracy is a system of government in which people choose their representatives."
-},
-"लोकतंत्र": {
-hi:"लोकतंत्र शासन की वह व्यवस्था है जिसमें जनता अपने प्रतिनिधियों को चुनती है।",
-en:"Democracy is a system of government in which people choose their representatives."
-},
-"demand": {
-hi:"मांग से आशय किसी वस्तु को निश्चित कीमत पर खरीदने की इच्छा और क्षमता से है।",
-en:"Demand means the willingness and ability to buy a product at a given price."
-},
-"मांग": {
-hi:"मांग से आशय किसी वस्तु को निश्चित कीमत पर खरीदने की इच्छा और क्षमता से है।",
-en:"Demand means the willingness and ability to buy a product at a given price."
-},
-"supply": {
-hi:"आपूर्ति से आशय किसी निश्चित कीमत पर बाजार में बिक्री के लिए उपलब्ध वस्तुओं की मात्रा से है।",
-en:"Supply is the quantity of goods available for sale in the market at a given price."
-},
-"आपूर्ति": {
-hi:"आपूर्ति से आशय किसी निश्चित कीमत पर बाजार में बिक्री के लिए उपलब्ध वस्तुओं की मात्रा से है।",
-en:"Supply is the quantity of goods available for sale in the market at a given price."
-},
-"accounting": {
-hi:"लेखांकन वित्तीय लेन-देन को रिकॉर्ड, वर्गीकृत और सारांशित करने की प्रक्रिया है।",
-en:"Accounting is the process of recording, classifying and summarizing financial transactions."
-},
-"लेखांकन": {
-hi:"लेखांकन वित्तीय लेन-देन को रिकॉर्ड, वर्गीकृत और सारांशित करने की प्रक्रिया है।",
-en:"Accounting is the process of recording, classifying and summarizing financial transactions."
-},
-"business": {
-hi:"व्यवसाय लाभ कमाने के उद्देश्य से वस्तुओं या सेवाओं का नियमित आर्थिक कार्य है।",
-en:"Business is a regular economic activity involving goods or services, usually to earn profit."
-},
-"व्यवसाय": {
-hi:"व्यवसाय लाभ कमाने के उद्देश्य से वस्तुओं या सेवाओं का नियमित आर्थिक कार्य है।",
-en:"Business is a regular economic activity involving goods or services, usually to earn profit."
-},
-"history": {
-hi:"इतिहास अतीत की घटनाओं, समाजों और सभ्यताओं का अध्ययन है।",
-en:"History is the study of past events, societies and civilizations."
-},
-"इतिहास": {
-hi:"इतिहास अतीत की घटनाओं, समाजों और सभ्यताओं का अध्ययन है।",
-en:"History is the study of past events, societies and civilizations."
-},
-"geography": {
-hi:"भूगोल पृथ्वी, उसके वातावरण, स्थानों और मानव गतिविधियों का अध्ययन है।",
-en:"Geography is the study of Earth, its environment, places and human activities."
-},
-"भूगोल": {
-hi:"भूगोल पृथ्वी, उसके वातावरण, स्थानों और मानव गतिविधियों का अध्ययन है।",
-en:"Geography is the study of Earth, its environment, places and human activities."
-},
-"india partition": {
-hi:"भारत का विभाजन 1947 में हुआ। इसके बाद भारत और पाकिस्तान दो स्वतंत्र देश बने।",
-en:"The Partition of India took place in 1947, leading to the creation of India and Pakistan."
-},
-"भारत विभाजन": {
-hi:"भारत का विभाजन 1947 में हुआ। इसके बाद भारत और पाकिस्तान दो स्वतंत्र देश बने।",
-en:"The Partition of India took place in 1947, leading to the creation of India and Pakistan."
-}
-};
+  // Class 1 to 12
+  const classSelect = document.getElementById("studentClass");
 
-function showPage(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-}
+  for (let i = 1; i <= 12; i++) {
+    const option = document.createElement("option");
+    option.value = i;
+    option.textContent = "Class " + i;
+    classSelect.appendChild(option);
+  }
 
-function getAnswer(question, language){
-const q=question.trim().toLowerCase();
-if(!q) return "कृपया पहले अपना सवाल लिखें।";
+  // Offline demo chat
+  function chatAnswer() {
+    const question = document.getElementById("chatQuestion").value.trim();
+    const result = document.getElementById("chatResult");
 
-let found=null;
-for(const key in answers){
-if(q.includes(key)){
-found=answers[key];
-break;
-}
-}
+    if (!question) {
+      result.textContent = "Please write a question first.";
+      return;
+    }
 
-if(!found){
-return "माफ़ कीजिए, यह सवाल अभी Offline Demo में उपलब्ध नहीं है। Live AI अभी कनेक्ट नहीं है।";
-}
+    result.textContent = getAnswer(question);
+  }
 
-if(language==="hi") return found.hi;
-if(language==="en") return found.en;
-return "हिंदी: "+found.hi+"\n\nEnglish: "+found.en;
-}
+  function getAnswer(question) {
+    const q = question.toLowerCase();
 
-function chatAnswer(){
-const q=document.getElementById("chatQuestion").value;
-document.getElementById("chatResult").textContent=getAnswer(q,"both");
-}
+    if (q.includes("hello") || q.includes("hi") || q.includes("नमस्ते")) {
+      return "Hello! Welcome to AFTAF AI. How can I help you?";
+    }
 
-function studyAnswer(){
-const q=document.getElementById("studyQuestion").value;
-const lang=document.getElementById("languageSelect").value;
-const cls=document.getElementById("classSelect").value;
-const stream=document.getElementById("streamSelect").value;
+    if (q.includes("your name") || q.includes("नाम")) {
+      return "I am AFTAF AI, your smart assistant demo.";
+    }
 
-document.getElementById("studyResult").textContent=
-cls+" · "+stream+"\n\n"+getAnswer(q,lang);
-}
+    if (q.includes("artificial intelligence") || q.includes("ai क्या")) {
+      return "Artificial Intelligence (AI) is technology that helps computers perform tasks that normally require human intelligence.";
+    }
+
+    if (q.includes("भारत") || q.includes("india")) {
+      return "भारत दक्षिण एशिया में स्थित एक देश है। इसकी राजधानी नई दिल्ली है।";
+    }
+
+    if (q.includes("founder") || q.includes("creator")) {
+      return "MD Aftaf Khan is the Founder and Creator of AFTAF AI.";
+    }
+
+    return "Thank you for asking! This is the AFTAF AI offline demo. Live AI answers are not connected yet.";
+  }
+
+  // Student mode demo
+  function studyAnswer() {
+    const studentClass = document.getElementById("studentClass").value;
+    const stream = document.getElementById("stream").value;
+    const language = document.getElementById("language").value;
+    const question = document.getElementById("studyQuestion").value.trim();
+    const result = document.getElementById("studyResult");
+
+    if (!studentClass || !question) {
+      result.textContent = "Please select your class and write a question.";
+      return;
+    }
+
+    if (language === "Hindi") {
+      result.textContent =
+        "AFTAF AI Student Demo\n" +
+        "कक्षा: " + studentClass + "\n" +
+        "स्ट्रीम: " + stream + "\n" +
+        "आपका सवाल: " + question + "\n\n" +
+        "यह Student Mode का Demo है। अभी Live AI उत्तर सेवा जुड़ी नहीं है।";
+    } else {
+      result.textContent =
+        "AFTAF AI Student Demo\n" +
+        "Class: " + studentClass + "\n" +
+        "Stream: " + stream + "\n" +
+        "Your question: " + question + "\n\n" +
+        "This is a demo. Live AI answers are not connected yet.";
+    }
+  }
 </script>
 
 </body>
