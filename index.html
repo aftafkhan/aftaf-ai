@@ -3,8 +3,10 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="google-site-verification" content="yDto5929M89_OJOoTsGiCdSQIfaDtc-a8MpP5YBsL6U" /><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="yDto5929M89_OJOoTsGiCdSQIfaDtc-a8MpP5YBsL6U">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AFTAF AI</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#081525;color:white}
@@ -22,8 +24,25 @@ input,select,textarea{width:100%;padding:13px;margin:9px 0;border-radius:8px;bor
 .page.active{display:block}
 small{color:#b8cad8}
 footer{text-align:center;padding:25px;color:#a9bdcc}
+
+.founder-photo{
+width:150px;
+height:150px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid #36d6c3;
+}
+.instagram-btn{
+display:inline-block;
+padding:12px 22px;
+background:#E1306C;
+color:white;
+border-radius:25px;
+text-decoration:none;
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -38,6 +57,7 @@ footer{text-align:center;padding:25px;color:#a9bdcc}
 </nav>
 
 <main>
+
 <section id="home" class="page active">
 <div class="card">
 <h2>Welcome to AFTAF AI</h2>
@@ -45,6 +65,7 @@ footer{text-align:center;padding:25px;color:#a9bdcc}
 <button onclick="showPage('chat')">Start AI Chat</button>
 <button onclick="showPage('student')">Open Student Mode</button>
 </div>
+
 <div class="card">
 <h2>Our Features</h2>
 <p>✦ AI Chat Demo</p>
@@ -67,6 +88,7 @@ footer{text-align:center;padding:25px;color:#a9bdcc}
 <section id="student" class="page">
 <div class="card">
 <h2>Student Mode</h2>
+
 <label>अपनी Class चुनें</label>
 <select id="classSelect">
 <option>Class 1</option><option>Class 2</option>
@@ -97,6 +119,30 @@ footer{text-align:center;padding:25px;color:#a9bdcc}
 <div id="studyResult" class="result">आपका जवाब यहाँ दिखाई देगा।</div>
 </div>
 </section>
+
+<!-- FOUNDER PROFILE -->
+<section class="card" style="text-align:center;">
+<h2>Meet the Founder</h2>
+
+<img
+src="./assets/founder.png"
+alt="MD Aftaf Khan"
+class="founder-photo"
+>
+
+<h3>MD Aftaf Khan</h3>
+<p>Founder &amp; Creator of AFTAF AI</p>
+<p>Building the future with Artificial Intelligence.</p>
+
+<a
+href="https://www.instagram.com/aftaf_khan_02/"
+target="_blank"
+rel="noopener noreferrer"
+class="instagram-btn">
+📸 Follow on Instagram
+</a>
+</section>
+
 </main>
 
 <footer>
@@ -227,9 +273,11 @@ found=answers[key];
 break;
 }
 }
+
 if(!found){
 return "माफ़ कीजिए, यह सवाल अभी Offline Demo में उपलब्ध नहीं है। Live AI अभी कनेक्ट नहीं है।";
 }
+
 if(language==="hi") return found.hi;
 if(language==="en") return found.en;
 return "हिंदी: "+found.hi+"\n\nEnglish: "+found.en;
@@ -245,9 +293,11 @@ const q=document.getElementById("studyQuestion").value;
 const lang=document.getElementById("languageSelect").value;
 const cls=document.getElementById("classSelect").value;
 const stream=document.getElementById("streamSelect").value;
+
 document.getElementById("studyResult").textContent=
 cls+" · "+stream+"\n\n"+getAnswer(q,lang);
 }
 </script>
+
 </body>
 </html>
