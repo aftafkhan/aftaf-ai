@@ -1,297 +1,55 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07111f">
-  <title>AFTAF AI - Smart AI Assistant</title>
-  <meta name="description" content="AFTAF AI - Your futuristic AI and student assistant.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<title>AFTAF AI - Smart AI Assistant</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #07111f;
-      color: #f4f8ff;
-      line-height: 1.6;
-    }
-
-    header {
-      background: rgba(10, 25, 43, 0.96);
-      padding: 18px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      border-bottom: 1px solid #16465b;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .logo {
-      font-size: 28px;
-      font-weight: bold;
-      color: #35e6d0;
-      text-shadow: 0 0 15px #16bdb5;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    nav a {
-      color: #eaf7ff;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    nav a:hover {
-      color: #35e6d0;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 100px 20px;
-      background:
-        radial-gradient(circle at top, #14516a 0%, transparent 55%),
-        linear-gradient(135deg, #0a1b30, #07111f);
-    }
-
-    .hero h1 {
-      font-size: clamp(34px, 6vw, 58px);
-      color: #35e6d0;
-      margin-bottom: 18px;
-      text-shadow: 0 0 25px #159bba;
-    }
-
-    .hero p {
-      max-width: 680px;
-      margin: 0 auto 25px;
-      color: #c9dce9;
-      font-size: 18px;
-    }
-
-    .btn {
-      display: inline-block;
-      background: linear-gradient(90deg, #35e6d0, #36b9ed);
-      color: #061522;
-      padding: 13px 23px;
-      border-radius: 9px;
-      text-decoration: none;
-      font-weight: bold;
-      border: none;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 20px #20c8d0;
-    }
-
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: wait;
-      transform: none;
-    }
-
-    .container {
-      width: 90%;
-      max-width: 1100px;
-      margin: auto;
-      padding: 65px 0;
-    }
-
-    .section-title {
-      text-align: center;
-      color: #35e6d0;
-      font-size: 32px;
-      margin-bottom: 30px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-
-    .card, .chat-box {
-      background: linear-gradient(145deg, #102a40, #0b2033);
-      padding: 25px;
-      border: 1px solid #20536a;
-      border-radius: 15px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-    }
-
-    .card h3 {
-      color: #35e6d0;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      color: #c9dce9;
-    }
-
-    .chat-box {
-      max-width: 780px;
-      margin: auto;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 14px;
-      margin: 10px 0;
-      border-radius: 8px;
-      border: 1px solid #286078;
-      background: #071727;
-      color: white;
-      font-size: 16px;
-      outline: none;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: #35e6d0;
-      box-shadow: 0 0 8px rgba(53, 230, 208, 0.2);
-    }
-
-    textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
-
-    .result {
-      margin-top: 18px;
-      padding: 17px;
-      background: #071727;
-      border: 1px solid #19465c;
-      border-radius: 9px;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      color: #e0f1fa;
-      min-height: 55px;
-    }
-
-    .hint {
-      margin-top: 12px;
-      color: #a8c2d1;
-      font-size: 13px;
-    }
-
-    .history-panel {
-      margin-top: 22px;
-      padding: 16px;
-      background: #0a1b2d;
-      border: 1px solid #20536a;
-      border-radius: 10px;
-    }
-
-    .history-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .history-heading h3 {
-      color: #35e6d0;
-    }
-
-    .history-item {
-      padding: 12px;
-      margin-top: 10px;
-      background: #102a40;
-      border-radius: 8px;
-      overflow-wrap: anywhere;
-    }
-
-    .history-item strong {
-      color: #35e6d0;
-    }
-
-    .history-item p {
-      white-space: pre-wrap;
-      margin-top: 5px;
-    }
-
-    .history-empty {
-      color: #a8c2d1;
-      padding: 10px 0;
-    }
-
-    .founder {
-      text-align: center;
-      max-width: 650px;
-      margin: auto;
-    }
-
-    .founder img {
-      width: 175px;
-      height: 175px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 4px solid #35e6d0;
-      margin: 15px 0;
-      box-shadow: 0 0 25px rgba(53, 230, 208, 0.3);
-    }
-
-    .instagram {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 11px 20px;
-      background: #d94683;
-      color: white;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: bold;
-    }
-
-    footer {
-      text-align: center;
-      background: #0a1b2d;
-      padding: 25px;
-      color: #a8c2d1;
-      border-top: 1px solid #16465b;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        justify-content: center;
-      }
-
-      nav {
-        justify-content: center;
-        gap: 12px;
-      }
-
-      .container {
-        width: 92%;
-      }
-
-      .hero {
-        padding: 75px 18px;
-      }
-
-      .history-heading {
-        align-items: flex-start;
-      }
-    }
-  </style>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#07111f;color:#f4f8ff;line-height:1.6}
+header{background:#0a192b;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;border-bottom:1px solid #16465b;position:sticky;top:0;z-index:10}
+.logo{font-size:28px;font-weight:bold;color:#35e6d0;text-shadow:0 0 15px #16bdb5}
+nav{display:flex;flex-wrap:wrap;gap:18px}
+nav a{color:#eaf7ff;text-decoration:none;font-weight:bold}
+nav a:hover{color:#35e6d0}
+.hero{text-align:center;padding:100px 20px;background:radial-gradient(circle at top,#14516a 0%,transparent 55%),linear-gradient(135deg,#0a1b30,#07111f)}
+.hero h1{font-size:clamp(34px,6vw,58px);color:#35e6d0;margin-bottom:18px;text-shadow:0 0 25px #159bba}
+.hero p{max-width:680px;margin:0 auto 25px;color:#c9dce9;font-size:18px}
+.btn{display:inline-block;background:linear-gradient(90deg,#35e6d0,#36b9ed);color:#061522;padding:12px 20px;border-radius:9px;text-decoration:none;font-weight:bold;border:none;cursor:pointer;margin:4px}
+.btn:hover{box-shadow:0 0 15px #20c8d0}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.container{width:90%;max-width:1100px;margin:auto;padding:65px 0}
+.section-title{text-align:center;color:#35e6d0;font-size:32px;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card,.chat-box{background:linear-gradient(145deg,#102a40,#0b2033);padding:25px;border:1px solid #20536a;border-radius:15px;box-shadow:0 8px 25px #0003}
+.card h3{color:#35e6d0;margin-bottom:10px}
+.card p{color:#c9dce9}
+.chat-box{max-width:780px;margin:auto}
+input,select,textarea{width:100%;padding:14px;margin:10px 0;border-radius:8px;border:1px solid #286078;background:#071727;color:white;font-size:16px;outline:none}
+textarea{min-height:110px;resize:vertical}
+.result{margin-top:18px;padding:17px;background:#071727;border:1px solid #19465c;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;color:#e0f1fa;min-height:55px}
+.hint{margin-top:12px;color:#a8c2d1;font-size:13px}
+.history-panel{margin-top:22px;padding:16px;background:#0a1b2d;border:1px solid #20536a;border-radius:10px}
+.history-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.history-heading h3{color:#35e6d0}
+.history-item{padding:12px;margin-top:10px;background:#102a40;border-radius:8px;overflow-wrap:anywhere}
+.history-item strong{color:#35e6d0}
+.history-item p{white-space:pre-wrap;margin-top:5px}
+.history-empty{color:#a8c2d1;padding:10px 0}
+.voice-panel{margin-top:20px;padding:18px;background:#0a1b2d;border:1px solid #20536a;border-radius:10px}
+.voice-panel h3{color:#35e6d0;margin-bottom:10px}
+.voice-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.voice-status{color:#a8c2d1;font-size:14px;margin-top:10px}
+.founder{text-align:center;max-width:650px;margin:auto}
+.founder img{width:175px;height:175px;object-fit:cover;border-radius:50%;border:4px solid #35e6d0;margin:15px 0;box-shadow:0 0 25px #35e6d04d}
+.instagram{display:inline-block;margin-top:15px;padding:11px 20px;background:#d94683;color:white;text-decoration:none;border-radius:8px;font-weight:bold}
+footer{text-align:center;background:#0a1b2d;padding:25px;color:#a8c2d1;border-top:1px solid #16465b}
+@media(max-width:600px){header{justify-content:center}nav{justify-content:center;gap:12px}.container{width:92%}.hero{padding:75px 18px}}
+</style>
 </head>
 
 <body>
@@ -309,36 +67,17 @@
 
 <section class="hero" id="home">
   <h1>Welcome to AFTAF AI</h1>
-  <p>
-    Your Futuristic AI & Student Assistant.
-    अब सवाल पूछें और AI से हिंदी या English में जवाब पाएँ।
-  </p>
+  <p>Your Futuristic AI & Student Assistant. हिंदी और English में सवाल पूछें और जवाब पाएँ।</p>
   <a href="#chat" class="btn">Start Chatting</a>
 </section>
 
 <section class="container" id="features">
   <h2 class="section-title">Our Features</h2>
-
   <div class="cards">
-    <div class="card">
-      <h3>AI Chat Assistant</h3>
-      <p>Ask questions and get answers from your AI assistant.</p>
-    </div>
-
-    <div class="card">
-      <h3>Student Mode</h3>
-      <p>Learning support for students from Class 1 to Class 12.</p>
-    </div>
-
-    <div class="card">
-      <h3>Multiple Subjects</h3>
-      <p>Science, Arts and Commerce learning support.</p>
-    </div>
-
-    <div class="card">
-      <h3>Hindi & English</h3>
-      <p>Ask questions in Hindi or English.</p>
-    </div>
+    <div class="card"><h3>AI Chat Assistant</h3><p>Ask questions and get answers from your AI assistant.</p></div>
+    <div class="card"><h3>Student Mode</h3><p>Learning support for Class 1 to Class 12.</p></div>
+    <div class="card"><h3>Multiple Subjects</h3><p>Science, Arts and Commerce learning support.</p></div>
+    <div class="card"><h3>Voice Chat</h3><p>बोलकर सवाल पूछें और AI का जवाब सुनें।</p></div>
   </div>
 </section>
 
@@ -346,37 +85,55 @@
   <h2 class="section-title">AFTAF AI Chat</h2>
 
   <div class="chat-box">
-    <p>अपना सवाल नीचे लिखें:</p>
+    <p>अपना सवाल लिखें या माइक्रोफोन से बोलें:</p>
 
-    <textarea
-      id="chatQuestion"
-      placeholder="अपना सवाल यहाँ लिखें..."
-    ></textarea>
+    <textarea id="chatQuestion" placeholder="अपना सवाल यहाँ लिखें..."></textarea>
 
-    <button class="btn" id="chatButton" onclick="chatAnswer()">
-      Ask AFTAF AI
-    </button>
+    <button class="btn" id="chatButton" onclick="chatAnswer()">Ask AFTAF AI</button>
 
     <div class="result" id="chatResult" aria-live="polite">
       नमस्ते! मैं AFTAF AI हूँ। आप मुझसे कुछ भी पूछ सकते हैं।
     </div>
 
+    <div class="voice-panel">
+      <h3>🎙️ AFTAF AI Voice Chat</h3>
+
+      <label for="voiceGender">अपनी पसंद की आवाज़ चुनें:</label>
+      <select id="voiceGender">
+        <option value="female">👩 लड़की जैसी आवाज़</option>
+        <option value="male">👨 लड़के जैसी आवाज़</option>
+        <option value="default">🔊 Default Voice</option>
+      </select>
+
+      <label for="voiceLanguage">Voice Language:</label>
+      <select id="voiceLanguage">
+        <option value="hi-IN">Hindi</option>
+        <option value="en-IN">English (India)</option>
+        <option value="en-US">English (US)</option>
+      </select>
+
+      <div class="voice-buttons">
+        <button class="btn" id="micButton" onclick="startVoiceInput()">🎤 बोलकर पूछें</button>
+        <button class="btn" onclick="speakLastAnswer()">🔊 जवाब सुनें</button>
+        <button class="btn" onclick="stopSpeaking()">⏹️ आवाज़ बंद करें</button>
+      </div>
+
+      <p class="voice-status" id="voiceStatus">
+        अपनी आवाज़ चुनें और माइक्रोफोन बटन दबाएँ।
+      </p>
+    </div>
+
     <div class="history-panel">
       <div class="history-heading">
         <h3>Chat History</h3>
-        <button class="btn" id="clearHistoryButton" onclick="clearHistory()">
-          Clear History
-        </button>
+        <button class="btn" onclick="clearHistory()">Clear History</button>
       </div>
-
-      <div id="chatHistory" aria-live="polite">
+      <div id="chatHistory">
         <p class="history-empty">पुरानी बातचीत यहाँ दिखाई देगी।</p>
       </div>
     </div>
 
-    <p class="hint">
-      आपकी Chat History इसी ब्राउज़र में सेव होती है।
-    </p>
+    <p class="hint">Chat History इसी ब्राउज़र में सेव होती है।</p>
   </div>
 </section>
 
@@ -403,14 +160,9 @@
     </select>
 
     <label for="studyQuestion">Your Question</label>
-    <textarea
-      id="studyQuestion"
-      placeholder="अपना पढ़ाई का सवाल लिखें..."
-    ></textarea>
+    <textarea id="studyQuestion" placeholder="अपना पढ़ाई का सवाल लिखें..."></textarea>
 
-    <button class="btn" id="studyButton" onclick="studyAnswer()">
-      Get AI Answer
-    </button>
+    <button class="btn" id="studyButton" onclick="studyAnswer()">Get AI Answer</button>
 
     <div class="result" id="studyResult" aria-live="polite">
       आपका जवाब यहाँ दिखाई देगा।
@@ -420,26 +172,13 @@
 
 <section class="container" id="founder">
   <h2 class="section-title">Meet the Founder</h2>
-
   <div class="card founder">
     <img src="assets/image.png" alt="AFTAF AI Founder">
-
     <h2>MD Aftaf Khan</h2>
     <h3>Founder & Creator of AFTAF AI</h3>
     <p>Building the future with Artificial Intelligence.</p>
-
-    <p style="margin-top:12px;">
-      Instagram ID: <strong>aftaf_khan_02</strong>
-    </p>
-
-    <a
-      class="instagram"
-      href="https://www.instagram.com/aftaf_khan_02/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Follow on Instagram
-    </a>
+    <p style="margin-top:12px;">Instagram ID: <strong>aftaf_khan_02</strong></p>
+    <a class="instagram" href="https://www.instagram.com/aftaf_khan_02/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
   </div>
 </section>
 
@@ -449,293 +188,343 @@
 </footer>
 
 <script>
-  // Cloudflare Worker address
-  const API_URL = "https://aftaf-ai.mdaftaf2009.workers.dev/";
+const API_URL = "https://aftaf-ai.mdaftaf2009.workers.dev/";
+const HISTORY_KEY = "aftaf_ai_chat_history";
 
-  // Chat History storage
-  const HISTORY_KEY = "aftaf_ai_chat_history";
+let chatMessages = [];
+let lastAIAnswer = "";
+let recognition = null;
 
-  let chatMessages = [];
+try {
+  const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+  if (Array.isArray(saved)) {
+    chatMessages = saved.filter(m =>
+      m && ["user", "assistant"].includes(m.role) &&
+      typeof m.content === "string"
+    );
+  }
+} catch (error) {
+  chatMessages = [];
+}
 
-  // Load saved history
+function saveHistory() {
   try {
-    const savedHistory = JSON.parse(
-      localStorage.getItem(HISTORY_KEY) || "[]"
-    );
-
-    if (Array.isArray(savedHistory)) {
-      chatMessages = savedHistory.filter(function(message) {
-        return (
-          message &&
-          (message.role === "user" || message.role === "assistant") &&
-          typeof message.content === "string"
-        );
-      });
-    }
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(chatMessages));
   } catch (error) {
-    chatMessages = [];
+    console.error("History could not be saved", error);
+  }
+}
+
+function renderHistory() {
+  const box = document.getElementById("chatHistory");
+  box.innerHTML = "";
+
+  if (!chatMessages.length) {
+    const empty = document.createElement("p");
+    empty.className = "history-empty";
+    empty.textContent = "अभी कोई पुरानी बातचीत नहीं है।";
+    box.appendChild(empty);
+    return;
   }
 
-  // Save history in browser
-  function saveHistory() {
-    try {
-      localStorage.setItem(
-        HISTORY_KEY,
-        JSON.stringify(chatMessages)
-      );
-    } catch (error) {
-      console.error("Could not save chat history:", error);
-      document.getElementById("chatResult").textContent =
-        "ब्राउज़र में History सेव नहीं हो पाई।";
-    }
+  chatMessages.forEach(message => {
+    const item = document.createElement("div");
+    item.className = "history-item";
+
+    const label = document.createElement("strong");
+    label.textContent = message.role === "user" ? "आप:" : "AFTAF AI:";
+
+    const content = document.createElement("p");
+    content.textContent = message.content;
+
+    item.appendChild(label);
+    item.appendChild(content);
+    box.appendChild(item);
+  });
+}
+
+function clearHistory() {
+  if (!confirm("क्या आप पूरी Chat History मिटाना चाहते हैं?")) return;
+
+  chatMessages = [];
+  saveHistory();
+  renderHistory();
+
+  document.getElementById("chatResult").textContent =
+    "आपकी Chat History मिटा दी गई है।";
+}
+
+const classSelect = document.getElementById("studentClass");
+for (let i = 1; i <= 12; i++) {
+  const option = document.createElement("option");
+  option.value = i;
+  option.textContent = "Class " + i;
+  classSelect.appendChild(option);
+}
+
+async function askAI(messages) {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({messages})
+  });
+
+  let data;
+  try {
+    data = await response.json();
+  } catch (error) {
+    throw new Error("AI सर्वर से सही जवाब नहीं मिला।");
   }
 
-  // Display chat history
-  function renderHistory() {
-    const historyBox = document.getElementById("chatHistory");
-    historyBox.innerHTML = "";
-
-    if (chatMessages.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "history-empty";
-      empty.textContent = "अभी कोई पुरानी बातचीत नहीं है।";
-      historyBox.appendChild(empty);
-      return;
-    }
-
-    chatMessages.forEach(function(message) {
-      const item = document.createElement("div");
-      item.className = "history-item";
-
-      const label = document.createElement("strong");
-      label.textContent =
-        message.role === "user" ? "आप:" : "AFTAF AI:";
-
-      const content = document.createElement("p");
-      content.textContent = message.content;
-
-      item.appendChild(label);
-      item.appendChild(content);
-      historyBox.appendChild(item);
-    });
+  if (!response.ok) {
+    throw new Error(data.error?.message || data.error || "AI service में समस्या आई है।");
   }
 
-  // Clear all saved history
-  function clearHistory() {
-    const confirmed = confirm(
-      "क्या आप पूरी Chat History मिटाना चाहते हैं?"
+  const answer = data.choices?.[0]?.message?.content;
+  if (!answer) throw new Error("AI से जवाब नहीं मिला।");
+
+  return answer;
+}
+
+async function chatAnswer() {
+  const question = document.getElementById("chatQuestion").value.trim();
+  const result = document.getElementById("chatResult");
+  const button = document.getElementById("chatButton");
+
+  if (!question) {
+    result.textContent = "कृपया पहले अपना सवाल लिखें।";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "AFTAF AI सोच रहा है...";
+  result.textContent = "कृपया इंतजार करें...";
+
+  const systemMessage = {
+    role: "system",
+    content:
+      "You are AFTAF AI, a helpful and friendly assistant created by MD Aftaf Khan. " +
+      "Answer accurately and clearly. Reply in the same language as the user's question, Hindi or English. " +
+      "Remember previous messages in this conversation. If asked who created AFTAF AI, say MD Aftaf Khan."
+  };
+
+  const requestMessages = [
+    systemMessage,
+    ...chatMessages.slice(-30),
+    {role: "user", content: question}
+  ];
+
+  try {
+    const answer = await askAI(requestMessages);
+
+    chatMessages.push(
+      {role: "user", content: question},
+      {role: "assistant", content: answer}
     );
 
-    if (!confirmed) {
-      return;
+    if (chatMessages.length > 100) {
+      chatMessages = chatMessages.slice(-100);
     }
-
-    chatMessages = [];
-    saveHistory();
-    renderHistory();
-
-    document.getElementById("chatResult").textContent =
-      "आपकी Chat History मिटा दी गई है।";
-  }
-
-  // Add Class 1 to Class 12
-  const classSelect = document.getElementById("studentClass");
-
-  for (let i = 1; i <= 12; i++) {
-    const option = document.createElement("option");
-    option.value = i;
-    option.textContent = "Class " + i;
-    classSelect.appendChild(option);
-  }
-
-  // Connect to Cloudflare Workers AI
-  async function askAI(messages) {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        messages: messages
-      })
-    });
-
-    let data;
-
-    try {
-      data = await response.json();
-    } catch (error) {
-      throw new Error("AI सर्वर से सही जवाब नहीं मिला।");
-    }
-
-    if (!response.ok) {
-      throw new Error(
-        data.error?.message ||
-        data.error ||
-        "AI service में समस्या आई है।"
-      );
-    }
-
-    const answer = data.choices?.[0]?.message?.content;
-
-    if (!answer) {
-      throw new Error("AI से जवाब नहीं मिला। कृपया दोबारा कोशिश करें।");
-    }
-
-    return answer;
-  }
-
-  // Main AI Chat with conversation memory
-  async function chatAnswer() {
-    const question = document
-      .getElementById("chatQuestion")
-      .value.trim();
-
-    const result = document.getElementById("chatResult");
-    const button = document.getElementById("chatButton");
-
-    if (!question) {
-      result.textContent = "कृपया पहले अपना सवाल लिखें।";
-      return;
-    }
-
-    button.disabled = true;
-    button.textContent = "AFTAF AI सोच रहा है...";
-    result.textContent = "कृपया इंतजार करें...";
-
-    // Add user's message to conversation
-    chatMessages.push({
-      role: "user",
-      content: question
-    });
 
     saveHistory();
     renderHistory();
 
-    const systemMessage = {
-      role: "system",
-      content:
-        "You are AFTAF AI, a helpful and friendly assistant created by MD Aftaf Khan. " +
-        "Answer accurately and clearly. Reply in the same language as the user's question, Hindi or English. " +
-        "Remember the previous messages in this conversation. " +
-        "If the user asks who created AFTAF AI, say MD Aftaf Khan."
-    };
+    lastAIAnswer = answer;
+    result.textContent = answer;
+    document.getElementById("chatQuestion").value = "";
 
-    // Send recent conversation to AI
-    const recentMessages = chatMessages.slice(-30);
+  } catch (error) {
+    result.textContent = "माफ़ कीजिए, AI से कनेक्शन नहीं हो पाया।\n" + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Ask AFTAF AI";
+  }
+}
 
-    try {
-      const answer = await askAI([
-        systemMessage,
-        ...recentMessages
-      ]);
+async function studyAnswer() {
+  const studentClass = document.getElementById("studentClass").value;
+  const stream = document.getElementById("stream").value;
+  const language = document.getElementById("language").value;
+  const question = document.getElementById("studyQuestion").value.trim();
 
-      chatMessages.push({
-        role: "assistant",
-        content: answer
-      });
+  const result = document.getElementById("studyResult");
+  const button = document.getElementById("studyButton");
 
-      // Keep the latest 100 messages in browser history
-      if (chatMessages.length > 100) {
-        chatMessages = chatMessages.slice(-100);
-      }
-
-      saveHistory();
-      renderHistory();
-
-      result.textContent = answer;
-      document.getElementById("chatQuestion").value = "";
-
-    } catch (error) {
-      result.textContent =
-        "माफ़ कीजिए, AI से कनेक्शन नहीं हो पाया।\n" +
-        error.message;
-    } finally {
-      button.disabled = false;
-      button.textContent = "Ask AFTAF AI";
-    }
+  if (!studentClass || !question) {
+    result.textContent = "कृपया अपनी Class चुनें और सवाल लिखें।";
+    return;
   }
 
-  // AI Student Mode
-  async function studyAnswer() {
-    const studentClass =
-      document.getElementById("studentClass").value;
+  button.disabled = true;
+  button.textContent = "AI जवाब तैयार कर रहा है...";
+  result.textContent = "कृपया इंतजार करें...";
 
-    const stream =
-      document.getElementById("stream").value;
+  const prompt =
+    "You are AFTAF AI Student Tutor. Help a student of Class " +
+    studentClass + ", Stream " + stream +
+    ". Explain in a simple, age-appropriate way. Answer in " +
+    language + ". Student question: " + question;
 
-    const language =
-      document.getElementById("language").value;
+  try {
+    const answer = await askAI([
+      {role: "system", content: "You are a patient and helpful school tutor. Explain concepts clearly with simple examples."},
+      {role: "user", content: prompt}
+    ]);
 
-    const question =
-      document.getElementById("studyQuestion").value.trim();
+    result.textContent = answer;
+  } catch (error) {
+    result.textContent = "AI से कनेक्शन नहीं हो पाया।\n" + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Get AI Answer";
+  }
+}
 
-    const result = document.getElementById("studyResult");
-    const button = document.getElementById("studyButton");
+// Find a suitable voice based on user's choice
+function getSelectedVoice() {
+  const voices = window.speechSynthesis.getVoices();
+  const language = document.getElementById("voiceLanguage").value;
+  const gender = document.getElementById("voiceGender").value;
 
-    if (!studentClass || !question) {
-      result.textContent =
-        "कृपया अपनी Class चुनें और सवाल लिखें।";
-      return;
-    }
+  const languagePrefix = language.split("-")[0].toLowerCase();
 
-    button.disabled = true;
-    button.textContent = "AI जवाब तैयार कर रहा है...";
-    result.textContent = "कृपया इंतजार करें...";
+  const matchingVoices = voices.filter(voice =>
+    voice.lang.toLowerCase().startsWith(languagePrefix)
+  );
 
-    const languageInstruction =
-      language === "Hindi"
-        ? "Answer in Hindi."
-        : "Answer in English.";
-
-    const prompt =
-      "You are AFTAF AI Student Tutor. Help a student of Class " +
-      studentClass +
-      ", Stream " +
-      stream +
-      ". Explain in a simple, age-appropriate way. " +
-      languageInstruction +
-      "\nStudent question: " +
-      question;
-
-    try {
-      const answer = await askAI([
-        {
-          role: "system",
-          content:
-            "You are a patient and helpful school tutor. " +
-            "Explain concepts clearly with simple examples."
-        },
-        {
-          role: "user",
-          content: prompt
-        }
-      ]);
-
-      result.textContent = answer;
-
-    } catch (error) {
-      result.textContent =
-        "AI से कनेक्शन नहीं हो पाया।\n" +
-        error.message;
-
-    } finally {
-      button.disabled = false;
-      button.textContent = "Get AI Answer";
-    }
+  if (gender === "default") {
+    return matchingVoices[0] || voices[0] || null;
   }
 
-  // Ctrl + Enter to send a chat question
-  document
-    .getElementById("chatQuestion")
-    .addEventListener("keydown", function(event) {
-      if (event.ctrlKey && event.key === "Enter") {
-        chatAnswer();
-      }
-    });
+  const keywords = gender === "female"
+    ? ["female", "woman", "girl", "svara", "swara", "heera", "veena"]
+    : ["male", "man", "boy", "madhur", "rishi"];
 
-  // Show saved history when website opens
-  renderHistory();
+  const preferred = matchingVoices.find(voice =>
+    keywords.some(word => voice.name.toLowerCase().includes(word))
+  );
+
+  return preferred || matchingVoices[0] || voices[0] || null;
+}
+
+// Speak the latest AI answer
+function speakLastAnswer() {
+  if (!lastAIAnswer) {
+    document.getElementById("voiceStatus").textContent =
+      "पहले AI से कोई सवाल पूछें।";
+    return;
+  }
+
+  if (!("speechSynthesis" in window)) {
+    document.getElementById("voiceStatus").textContent =
+      "आपका ब्राउज़र Voice Output सपोर्ट नहीं करता।";
+    return;
+  }
+
+  stopSpeaking();
+
+  const utterance = new SpeechSynthesisUtterance(lastAIAnswer);
+  utterance.lang = document.getElementById("voiceLanguage").value;
+  utterance.rate = 1;
+  utterance.pitch = 1;
+
+  const voice = getSelectedVoice();
+  if (voice) utterance.voice = voice;
+
+  utterance.onstart = () => {
+    document.getElementById("voiceStatus").textContent =
+      "AFTAF AI जवाब सुना रहा है...";
+  };
+
+  utterance.onend = () => {
+    document.getElementById("voiceStatus").textContent =
+      "जवाब पूरा हो गया।";
+  };
+
+  utterance.onerror = () => {
+    document.getElementById("voiceStatus").textContent =
+      "आवाज़ चलाने में समस्या हुई।";
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
+function stopSpeaking() {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+// Listen to the user's voice
+function startVoiceInput() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  const status = document.getElementById("voiceStatus");
+  const micButton = document.getElementById("micButton");
+
+  if (!SpeechRecognition) {
+    status.textContent =
+      "आपका ब्राउज़र Voice Input सपोर्ट नहीं करता। Chrome में कोशिश करें।";
+    return;
+  }
+
+  if (recognition) {
+    recognition.stop();
+  }
+
+  recognition = new SpeechRecognition();
+  recognition.lang = document.getElementById("voiceLanguage").value;
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  recognition.onstart = () => {
+    status.textContent = "🎤 सुन रहा हूँ... अब अपना सवाल बोलिए।";
+    micButton.textContent = "सुन रहा हूँ...";
+    micButton.disabled = true;
+  };
+
+  recognition.onresult = event => {
+    const spokenText = event.results[0][0].transcript;
+    document.getElementById("chatQuestion").value = spokenText;
+    status.textContent = "आपका सवाल समझ लिया। AI जवाब तैयार कर रहा है...";
+    chatAnswer();
+  };
+
+  recognition.onerror = event => {
+    status.textContent = "माइक्रोफोन में समस्या: " + event.error +
+      ". माइक्रोफोन की अनुमति जाँचें।";
+  };
+
+  recognition.onend = () => {
+    micButton.textContent = "🎤 बोलकर पूछें";
+    micButton.disabled = false;
+  };
+
+  try {
+    recognition.start();
+  } catch (error) {
+    status.textContent = "माइक्रोफोन शुरू नहीं हो पाया। दोबारा कोशिश करें।";
+    micButton.disabled = false;
+    micButton.textContent = "🎤 बोलकर पूछें";
+  }
+}
+
+// Show saved history
+renderHistory();
+
+// Load available browser voices
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => {
+    window.speechSynthesis.getVoices();
+  };
+}
+
+document.getElementById("chatQuestion").addEventListener("keydown", event => {
+  if (event.ctrlKey && event.key === "Enter") chatAnswer();
+});
 </script>
 
 </body>
