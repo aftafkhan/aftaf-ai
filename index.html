@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07111f">
 <title>AFTAF AI - Smart AI Assistant</title>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -20,7 +19,6 @@ nav a:hover{color:#35e6d0}
 .hero h1{font-size:clamp(34px,6vw,58px);color:#35e6d0;margin-bottom:18px;text-shadow:0 0 25px #159bba}
 .hero p{max-width:680px;margin:0 auto 25px;color:#c9dce9;font-size:18px}
 .btn{display:inline-block;background:linear-gradient(90deg,#35e6d0,#36b9ed);color:#061522;padding:12px 20px;border-radius:9px;text-decoration:none;font-weight:bold;border:none;cursor:pointer;margin:4px}
-.btn:hover{box-shadow:0 0 15px #20c8d0}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .container{width:90%;max-width:1100px;margin:auto;padding:65px 0}
 .section-title{text-align:center;color:#35e6d0;font-size:32px;margin-bottom:30px}
@@ -33,17 +31,14 @@ input,select,textarea{width:100%;padding:14px;margin:10px 0;border-radius:8px;bo
 textarea{min-height:110px;resize:vertical}
 .result{margin-top:18px;padding:17px;background:#071727;border:1px solid #19465c;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;color:#e0f1fa;min-height:55px}
 .hint{margin-top:12px;color:#a8c2d1;font-size:13px}
-.history-panel{margin-top:22px;padding:16px;background:#0a1b2d;border:1px solid #20536a;border-radius:10px}
+.history-panel,.voice-panel{margin-top:22px;padding:18px;background:#0a1b2d;border:1px solid #20536a;border-radius:10px}
 .history-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px}
-.history-heading h3{color:#35e6d0}
+.history-heading h3,.voice-panel h3{color:#35e6d0}
 .history-item{padding:12px;margin-top:10px;background:#102a40;border-radius:8px;overflow-wrap:anywhere}
 .history-item strong{color:#35e6d0}
 .history-item p{white-space:pre-wrap;margin-top:5px}
-.history-empty{color:#a8c2d1;padding:10px 0}
-.voice-panel{margin-top:20px;padding:18px;background:#0a1b2d;border:1px solid #20536a;border-radius:10px}
-.voice-panel h3{color:#35e6d0;margin-bottom:10px}
+.history-empty,.voice-status{color:#a8c2d1;padding:10px 0}
 .voice-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.voice-status{color:#a8c2d1;font-size:14px;margin-top:10px}
 .founder{text-align:center;max-width:650px;margin:auto}
 .founder img{width:175px;height:175px;object-fit:cover;border-radius:50%;border:4px solid #35e6d0;margin:15px 0;box-shadow:0 0 25px #35e6d04d}
 .instagram{display:inline-block;margin-top:15px;padding:11px 20px;background:#d94683;color:white;text-decoration:none;border-radius:8px;font-weight:bold}
@@ -51,140 +46,117 @@ footer{text-align:center;background:#0a1b2d;padding:25px;color:#a8c2d1;border-to
 @media(max-width:600px){header{justify-content:center}nav{justify-content:center;gap:12px}.container{width:92%}.hero{padding:75px 18px}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">AFTAF AI</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#features">Features</a>
-    <a href="#chat">AI Chat</a>
-    <a href="#student">Student Mode</a>
-    <a href="#founder">Founder</a>
-  </nav>
+<div class="logo">AFTAF AI</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#features">Features</a>
+<a href="#chat">AI Chat</a>
+<a href="#student">Student Mode</a>
+<a href="#founder">Founder</a>
+</nav>
 </header>
 
 <section class="hero" id="home">
-  <h1>Welcome to AFTAF AI</h1>
-  <p>Your Futuristic AI & Student Assistant. हिंदी और English में सवाल पूछें और जवाब पाएँ।</p>
-  <a href="#chat" class="btn">Start Chatting</a>
+<h1>Welcome to AFTAF AI</h1>
+<p>Your Futuristic AI & Student Assistant. हिंदी और English में सवाल पूछें और जवाब पाएँ।</p>
+<a href="#chat" class="btn">Start Chatting</a>
 </section>
 
 <section class="container" id="features">
-  <h2 class="section-title">Our Features</h2>
-  <div class="cards">
-    <div class="card"><h3>AI Chat Assistant</h3><p>Ask questions and get answers from your AI assistant.</p></div>
-    <div class="card"><h3>Student Mode</h3><p>Learning support for Class 1 to Class 12.</p></div>
-    <div class="card"><h3>Multiple Subjects</h3><p>Science, Arts and Commerce learning support.</p></div>
-    <div class="card"><h3>Voice Chat</h3><p>बोलकर सवाल पूछें और AI का जवाब सुनें।</p></div>
-  </div>
+<h2 class="section-title">Our Features</h2>
+<div class="cards">
+<div class="card"><h3>AI Chat Assistant</h3><p>Ask questions and get answers from your AI assistant.</p></div>
+<div class="card"><h3>Student Mode</h3><p>Learning support for Class 1 to Class 12.</p></div>
+<div class="card"><h3>Multiple Subjects</h3><p>Science, Arts and Commerce learning support.</p></div>
+<div class="card"><h3>Voice Chat</h3><p>बोलकर सवाल पूछें और AI का जवाब सुनें।</p></div>
+</div>
 </section>
 
 <section class="container" id="chat">
-  <h2 class="section-title">AFTAF AI Chat</h2>
+<h2 class="section-title">AFTAF AI Chat</h2>
+<div class="chat-box">
+<p>अपना सवाल लिखें या माइक्रोफोन से बोलें:</p>
+<textarea id="chatQuestion" placeholder="अपना सवाल यहाँ लिखें..."></textarea>
+<button class="btn" id="chatButton" onclick="chatAnswer()">Ask AFTAF AI</button>
 
-  <div class="chat-box">
-    <p>अपना सवाल लिखें या माइक्रोफोन से बोलें:</p>
+<div class="result" id="chatResult" aria-live="polite">नमस्ते! मैं AFTAF AI हूँ। आप मुझसे कुछ भी पूछ सकते हैं।</div>
 
-    <textarea id="chatQuestion" placeholder="अपना सवाल यहाँ लिखें..."></textarea>
+<div class="voice-panel">
+<h3>🎙️ AFTAF AI Voice Chat</h3>
+<label for="voiceGender">अपनी पसंद की आवाज़ चुनें:</label>
+<select id="voiceGender">
+<option value="female">👩 लड़की जैसी आवाज़</option>
+<option value="male">👨 लड़के जैसी आवाज़</option>
+<option value="default">🔊 Default Voice</option>
+</select>
 
-    <button class="btn" id="chatButton" onclick="chatAnswer()">Ask AFTAF AI</button>
+<label for="voiceLanguage">Voice Language:</label>
+<select id="voiceLanguage">
+<option value="hi-IN">Hindi</option>
+<option value="en-IN">English India</option>
+<option value="en-US">English US</option>
+</select>
 
-    <div class="result" id="chatResult" aria-live="polite">
-      नमस्ते! मैं AFTAF AI हूँ। आप मुझसे कुछ भी पूछ सकते हैं।
-    </div>
+<div class="voice-buttons">
+<button class="btn" id="micButton" onclick="startVoiceInput()">🎤 बोलकर पूछें</button>
+<button class="btn" onclick="speakLastAnswer()">🔊 जवाब सुनें</button>
+<button class="btn" onclick="stopSpeaking()">⏹️ आवाज़ बंद करें</button>
+</div>
+<p class="voice-status" id="voiceStatus">अपनी आवाज़ चुनें और माइक्रोफोन बटन दबाएँ।</p>
+</div>
 
-    <div class="voice-panel">
-      <h3>🎙️ AFTAF AI Voice Chat</h3>
-
-      <label for="voiceGender">अपनी पसंद की आवाज़ चुनें:</label>
-      <select id="voiceGender">
-        <option value="female">👩 लड़की जैसी आवाज़</option>
-        <option value="male">👨 लड़के जैसी आवाज़</option>
-        <option value="default">🔊 Default Voice</option>
-      </select>
-
-      <label for="voiceLanguage">Voice Language:</label>
-      <select id="voiceLanguage">
-        <option value="hi-IN">Hindi</option>
-        <option value="en-IN">English (India)</option>
-        <option value="en-US">English (US)</option>
-      </select>
-
-      <div class="voice-buttons">
-        <button class="btn" id="micButton" onclick="startVoiceInput()">🎤 बोलकर पूछें</button>
-        <button class="btn" onclick="speakLastAnswer()">🔊 जवाब सुनें</button>
-        <button class="btn" onclick="stopSpeaking()">⏹️ आवाज़ बंद करें</button>
-      </div>
-
-      <p class="voice-status" id="voiceStatus">
-        अपनी आवाज़ चुनें और माइक्रोफोन बटन दबाएँ।
-      </p>
-    </div>
-
-    <div class="history-panel">
-      <div class="history-heading">
-        <h3>Chat History</h3>
-        <button class="btn" onclick="clearHistory()">Clear History</button>
-      </div>
-      <div id="chatHistory">
-        <p class="history-empty">पुरानी बातचीत यहाँ दिखाई देगी।</p>
-      </div>
-    </div>
-
-    <p class="hint">Chat History इसी ब्राउज़र में सेव होती है।</p>
-  </div>
+<div class="history-panel">
+<div class="history-heading">
+<h3>Chat History</h3>
+<button class="btn" onclick="clearHistory()">Clear History</button>
+</div>
+<div id="chatHistory"><p class="history-empty">पुरानी बातचीत यहाँ दिखाई देगी।</p></div>
+</div>
+<p class="hint">Chat History इसी ब्राउज़र में सेव होती है।</p>
+</div>
 </section>
 
 <section class="container" id="student">
-  <h2 class="section-title">Student Mode</h2>
-
-  <div class="chat-box">
-    <label for="studentClass">Select Class</label>
-    <select id="studentClass">
-      <option value="">Choose your class</option>
-    </select>
-
-    <label for="stream">Select Stream</label>
-    <select id="stream">
-      <option value="Science">Science</option>
-      <option value="Arts">Arts</option>
-      <option value="Commerce">Commerce</option>
-    </select>
-
-    <label for="language">Select Language</label>
-    <select id="language">
-      <option value="Hindi">Hindi</option>
-      <option value="English">English</option>
-    </select>
-
-    <label for="studyQuestion">Your Question</label>
-    <textarea id="studyQuestion" placeholder="अपना पढ़ाई का सवाल लिखें..."></textarea>
-
-    <button class="btn" id="studyButton" onclick="studyAnswer()">Get AI Answer</button>
-
-    <div class="result" id="studyResult" aria-live="polite">
-      आपका जवाब यहाँ दिखाई देगा।
-    </div>
-  </div>
+<h2 class="section-title">Student Mode</h2>
+<div class="chat-box">
+<label for="studentClass">Select Class</label>
+<select id="studentClass"><option value="">Choose your class</option></select>
+<label for="stream">Select Stream</label>
+<select id="stream">
+<option value="Science">Science</option>
+<option value="Arts">Arts</option>
+<option value="Commerce">Commerce</option>
+</select>
+<label for="language">Select Language</label>
+<select id="language">
+<option value="Hindi">Hindi</option>
+<option value="English">English</option>
+</select>
+<label for="studyQuestion">Your Question</label>
+<textarea id="studyQuestion" placeholder="अपना पढ़ाई का सवाल लिखें..."></textarea>
+<button class="btn" id="studyButton" onclick="studyAnswer()">Get AI Answer</button>
+<div class="result" id="studyResult" aria-live="polite">आपका जवाब यहाँ दिखाई देगा।</div>
+</div>
 </section>
 
 <section class="container" id="founder">
-  <h2 class="section-title">Meet the Founder</h2>
-  <div class="card founder">
-    <img src="assets/image.png" alt="AFTAF AI Founder">
-    <h2>MD Aftaf Khan</h2>
-    <h3>Founder & Creator of AFTAF AI</h3>
-    <p>Building the future with Artificial Intelligence.</p>
-    <p style="margin-top:12px;">Instagram ID: <strong>aftaf_khan_02</strong></p>
-    <a class="instagram" href="https://www.instagram.com/aftaf_khan_02/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
-  </div>
+<h2 class="section-title">Meet the Founder</h2>
+<div class="card founder">
+<img src="assets/image.png" alt="AFTAF AI Founder">
+<h2>MD Aftaf Khan</h2>
+<h3>Founder & Creator of AFTAF AI</h3>
+<p>Building the future with Artificial Intelligence.</p>
+<p style="margin-top:12px;">Instagram ID: <strong>aftaf_khan_02</strong></p>
+<a class="instagram" href="https://www.instagram.com/aftaf_khan_02/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
+</div>
 </section>
 
 <footer>
-  <p>© 2026 AFTAF AI. All Rights Reserved.</p>
-  <p>Created by MD Aftaf Khan</p>
+<p>© 2026 AFTAF AI. All Rights Reserved.</p>
+<p>Created by MD Aftaf Khan</p>
 </footer>
 
 <script>
@@ -196,336 +168,276 @@ let lastAIAnswer = "";
 let recognition = null;
 
 try {
-  const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
-  if (Array.isArray(saved)) {
-    chatMessages = saved.filter(m =>
-      m && ["user", "assistant"].includes(m.role) &&
-      typeof m.content === "string"
-    );
-  }
-} catch (error) {
-  chatMessages = [];
+const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+if (Array.isArray(saved)) {
+chatMessages = saved.filter(m =>
+m && ["user","assistant"].includes(m.role) &&
+typeof m.content === "string"
+);
+}
+} catch(error) {
+chatMessages = [];
 }
 
 function saveHistory() {
-  try {
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(chatMessages));
-  } catch (error) {
-    console.error("History could not be saved", error);
-  }
+try {
+localStorage.setItem(HISTORY_KEY,JSON.stringify(chatMessages));
+} catch(error) {
+console.error("History could not be saved",error);
+}
 }
 
 function renderHistory() {
-  const box = document.getElementById("chatHistory");
-  box.innerHTML = "";
-
-  if (!chatMessages.length) {
-    const empty = document.createElement("p");
-    empty.className = "history-empty";
-    empty.textContent = "अभी कोई पुरानी बातचीत नहीं है।";
-    box.appendChild(empty);
-    return;
-  }
-
-  chatMessages.forEach(message => {
-    const item = document.createElement("div");
-    item.className = "history-item";
-
-    const label = document.createElement("strong");
-    label.textContent = message.role === "user" ? "आप:" : "AFTAF AI:";
-
-    const content = document.createElement("p");
-    content.textContent = message.content;
-
-    item.appendChild(label);
-    item.appendChild(content);
-    box.appendChild(item);
-  });
+const box = document.getElementById("chatHistory");
+box.innerHTML = "";
+if (!chatMessages.length) {
+const empty = document.createElement("p");
+empty.className = "history-empty";
+empty.textContent = "अभी कोई पुरानी बातचीत नहीं है।";
+box.appendChild(empty);
+return;
+}
+chatMessages.forEach(message => {
+const item = document.createElement("div");
+item.className = "history-item";
+const label = document.createElement("strong");
+label.textContent = message.role === "user" ? "आप:" : "AFTAF AI:";
+const content = document.createElement("p");
+content.textContent = message.content;
+item.appendChild(label);
+item.appendChild(content);
+box.appendChild(item);
+});
 }
 
 function clearHistory() {
-  if (!confirm("क्या आप पूरी Chat History मिटाना चाहते हैं?")) return;
-
-  chatMessages = [];
-  saveHistory();
-  renderHistory();
-
-  document.getElementById("chatResult").textContent =
-    "आपकी Chat History मिटा दी गई है।";
+if (!confirm("क्या आप पूरी Chat History मिटाना चाहते हैं?")) return;
+chatMessages = [];
+saveHistory();
+renderHistory();
+document.getElementById("chatResult").textContent = "आपकी Chat History मिटा दी गई है।";
 }
 
 const classSelect = document.getElementById("studentClass");
-for (let i = 1; i <= 12; i++) {
-  const option = document.createElement("option");
-  option.value = i;
-  option.textContent = "Class " + i;
-  classSelect.appendChild(option);
+for(let i=1;i<=12;i++){
+const option=document.createElement("option");
+option.value=i;
+option.textContent="Class "+i;
+classSelect.appendChild(option);
 }
 
 async function askAI(messages) {
-  const response = await fetch(API_URL, {
-    method: "POST",
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({messages})
-  });
-
-  let data;
-  try {
-    data = await response.json();
-  } catch (error) {
-    throw new Error("AI सर्वर से सही जवाब नहीं मिला।");
-  }
-
-  if (!response.ok) {
-    throw new Error(data.error?.message || data.error || "AI service में समस्या आई है।");
-  }
-
-  const answer = data.choices?.[0]?.message?.content;
-  if (!answer) throw new Error("AI से जवाब नहीं मिला।");
-
-  return answer;
+const response = await fetch(API_URL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({messages})
+});
+let data;
+try {
+data=await response.json();
+} catch(error) {
+throw new Error("AI सर्वर से सही जवाब नहीं मिला।");
+}
+if(!response.ok) throw new Error(data.error?.message || data.error || "AI service में समस्या आई है।");
+const answer=data.choices?.[0]?.message?.content;
+if(!answer) throw new Error("AI से जवाब नहीं मिला।");
+return answer;
 }
 
 async function chatAnswer() {
-  const question = document.getElementById("chatQuestion").value.trim();
-  const result = document.getElementById("chatResult");
-  const button = document.getElementById("chatButton");
+const question=document.getElementById("chatQuestion").value.trim();
+const result=document.getElementById("chatResult");
+const button=document.getElementById("chatButton");
+if(!question){result.textContent="कृपया पहले अपना सवाल लिखें।";return;}
 
-  if (!question) {
-    result.textContent = "कृपया पहले अपना सवाल लिखें।";
-    return;
-  }
+button.disabled=true;
+button.textContent="AFTAF AI सोच रहा है...";
+result.textContent="कृपया इंतजार करें...";
 
-  button.disabled = true;
-  button.textContent = "AFTAF AI सोच रहा है...";
-  result.textContent = "कृपया इंतजार करें...";
+const systemMessage={
+role:"system",
+content:"You are AFTAF AI, a helpful and friendly assistant created by MD Aftaf Khan. Answer accurately and clearly. Reply in the same language as the user's question, Hindi or English. Remember previous messages in this conversation. If asked who created AFTAF AI, say MD Aftaf Khan."
+};
 
-  const systemMessage = {
-    role: "system",
-    content:
-      "You are AFTAF AI, a helpful and friendly assistant created by MD Aftaf Khan. " +
-      "Answer accurately and clearly. Reply in the same language as the user's question, Hindi or English. " +
-      "Remember previous messages in this conversation. If asked who created AFTAF AI, say MD Aftaf Khan."
-  };
+try {
+const answer=await askAI([
+systemMessage,
+...chatMessages.slice(-30),
+{role:"user",content:question}
+]);
 
-  const requestMessages = [
-    systemMessage,
-    ...chatMessages.slice(-30),
-    {role: "user", content: question}
-  ];
+chatMessages.push(
+{role:"user",content:question},
+{role:"assistant",content:answer}
+);
+if(chatMessages.length>100) chatMessages=chatMessages.slice(-100);
 
-  try {
-    const answer = await askAI(requestMessages);
-
-    chatMessages.push(
-      {role: "user", content: question},
-      {role: "assistant", content: answer}
-    );
-
-    if (chatMessages.length > 100) {
-      chatMessages = chatMessages.slice(-100);
-    }
-
-    saveHistory();
-    renderHistory();
-
-    lastAIAnswer = answer;
-    result.textContent = answer;
-    document.getElementById("chatQuestion").value = "";
-
-  } catch (error) {
-    result.textContent = "माफ़ कीजिए, AI से कनेक्शन नहीं हो पाया।\n" + error.message;
-  } finally {
-    button.disabled = false;
-    button.textContent = "Ask AFTAF AI";
-  }
+saveHistory();
+renderHistory();
+lastAIAnswer=answer;
+result.textContent=answer;
+document.getElementById("chatQuestion").value="";
+} catch(error) {
+result.textContent="माफ़ कीजिए, AI से कनेक्शन नहीं हो पाया।\n"+error.message;
+} finally {
+button.disabled=false;
+button.textContent="Ask AFTAF AI";
+}
 }
 
 async function studyAnswer() {
-  const studentClass = document.getElementById("studentClass").value;
-  const stream = document.getElementById("stream").value;
-  const language = document.getElementById("language").value;
-  const question = document.getElementById("studyQuestion").value.trim();
+const studentClass=document.getElementById("studentClass").value;
+const stream=document.getElementById("stream").value;
+const language=document.getElementById("language").value;
+const question=document.getElementById("studyQuestion").value.trim();
+const result=document.getElementById("studyResult");
+const button=document.getElementById("studyButton");
 
-  const result = document.getElementById("studyResult");
-  const button = document.getElementById("studyButton");
-
-  if (!studentClass || !question) {
-    result.textContent = "कृपया अपनी Class चुनें और सवाल लिखें।";
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "AI जवाब तैयार कर रहा है...";
-  result.textContent = "कृपया इंतजार करें...";
-
-  const prompt =
-    "You are AFTAF AI Student Tutor. Help a student of Class " +
-    studentClass + ", Stream " + stream +
-    ". Explain in a simple, age-appropriate way. Answer in " +
-    language + ". Student question: " + question;
-
-  try {
-    const answer = await askAI([
-      {role: "system", content: "You are a patient and helpful school tutor. Explain concepts clearly with simple examples."},
-      {role: "user", content: prompt}
-    ]);
-
-    result.textContent = answer;
-  } catch (error) {
-    result.textContent = "AI से कनेक्शन नहीं हो पाया।\n" + error.message;
-  } finally {
-    button.disabled = false;
-    button.textContent = "Get AI Answer";
-  }
+if(!studentClass || !question){
+result.textContent="कृपया अपनी Class चुनें और सवाल लिखें।";
+return;
 }
 
-// Find a suitable voice based on user's choice
+button.disabled=true;
+button.textContent="AI जवाब तैयार कर रहा है...";
+result.textContent="कृपया इंतजार करें...";
+
+const prompt="You are AFTAF AI Student Tutor. Help a student of Class "+studentClass+", Stream "+stream+". Explain in a simple, age-appropriate way. Answer in "+language+". Student question: "+question;
+
+try{
+const answer=await askAI([
+{role:"system",content:"You are a patient and helpful school tutor. Explain concepts clearly with simple examples."},
+{role:"user",content:prompt}
+]);
+result.textContent=answer;
+}catch(error){
+result.textContent="AI से कनेक्शन नहीं हो पाया।\n"+error.message;
+}finally{
+button.disabled=false;
+button.textContent="Get AI Answer";
+}
+}
+
+// आवाज़ चुनना
 function getSelectedVoice() {
-  const voices = window.speechSynthesis.getVoices();
-  const language = document.getElementById("voiceLanguage").value;
-  const gender = document.getElementById("voiceGender").value;
+const voices=window.speechSynthesis.getVoices();
+const language=document.getElementById("voiceLanguage").value;
+const gender=document.getElementById("voiceGender").value;
+const prefix=language.split("-")[0].toLowerCase();
 
-  const languagePrefix = language.split("-")[0].toLowerCase();
+const matching=voices.filter(v=>v.lang.toLowerCase().startsWith(prefix));
 
-  const matchingVoices = voices.filter(voice =>
-    voice.lang.toLowerCase().startsWith(languagePrefix)
-  );
+if(gender==="default") return matching[0] || voices[0] || null;
 
-  if (gender === "default") {
-    return matchingVoices[0] || voices[0] || null;
-  }
+const keywords=gender==="female"
+?["female","woman","girl","svara","swara","heera","veena"]
+:["male","man","boy","madhur","rishi"];
 
-  const keywords = gender === "female"
-    ? ["female", "woman", "girl", "svara", "swara", "heera", "veena"]
-    : ["male", "man", "boy", "madhur", "rishi"];
-
-  const preferred = matchingVoices.find(voice =>
-    keywords.some(word => voice.name.toLowerCase().includes(word))
-  );
-
-  return preferred || matchingVoices[0] || voices[0] || null;
+const preferred=matching.find(v=>keywords.some(word=>v.name.toLowerCase().includes(word)));
+return preferred || matching[0] || voices[0] || null;
 }
 
-// Speak the latest AI answer
+// जवाब सुनाना
 function speakLastAnswer() {
-  if (!lastAIAnswer) {
-    document.getElementById("voiceStatus").textContent =
-      "पहले AI से कोई सवाल पूछें।";
-    return;
-  }
-
-  if (!("speechSynthesis" in window)) {
-    document.getElementById("voiceStatus").textContent =
-      "आपका ब्राउज़र Voice Output सपोर्ट नहीं करता।";
-    return;
-  }
-
-  stopSpeaking();
-
-  const utterance = new SpeechSynthesisUtterance(lastAIAnswer);
-  utterance.lang = document.getElementById("voiceLanguage").value;
-  utterance.rate = 1;
-  utterance.pitch = 1;
-
-  const voice = getSelectedVoice();
-  if (voice) utterance.voice = voice;
-
-  utterance.onstart = () => {
-    document.getElementById("voiceStatus").textContent =
-      "AFTAF AI जवाब सुना रहा है...";
-  };
-
-  utterance.onend = () => {
-    document.getElementById("voiceStatus").textContent =
-      "जवाब पूरा हो गया।";
-  };
-
-  utterance.onerror = () => {
-    document.getElementById("voiceStatus").textContent =
-      "आवाज़ चलाने में समस्या हुई।";
-  };
-
-  window.speechSynthesis.speak(utterance);
+if(!lastAIAnswer){
+document.getElementById("voiceStatus").textContent="पहले AI से कोई सवाल पूछें।";
+return;
+}
+if(!("speechSynthesis" in window)){
+document.getElementById("voiceStatus").textContent="आपका ब्राउज़र Voice Output सपोर्ट नहीं करता।";
+return;
 }
 
-function stopSpeaking() {
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
+stopSpeaking();
+
+const utterance=new SpeechSynthesisUtterance(lastAIAnswer);
+const gender=document.getElementById("voiceGender").value;
+
+utterance.lang=document.getElementById("voiceLanguage").value;
+utterance.rate=1;
+utterance.pitch=gender==="female"?1.3:gender==="male"?0.75:1;
+
+const voice=getSelectedVoice();
+if(voice) utterance.voice=voice;
+
+utterance.onstart=()=>{
+document.getElementById("voiceStatus").textContent="AFTAF AI जवाब सुना रहा है...";
+};
+utterance.onend=()=>{
+document.getElementById("voiceStatus").textContent="जवाब पूरा हो गया।";
+};
+utterance.onerror=()=>{
+document.getElementById("voiceStatus").textContent="आवाज़ चलाने में समस्या हुई।";
+};
+
+window.speechSynthesis.speak(utterance);
 }
 
-// Listen to the user's voice
+function stopSpeaking(){
+if("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+// माइक्रोफोन से सवाल सुनना
 function startVoiceInput() {
-  const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
+const SpeechRecognition=window.SpeechRecognition || window.webkitSpeechRecognition;
+const status=document.getElementById("voiceStatus");
+const micButton=document.getElementById("micButton");
 
-  const status = document.getElementById("voiceStatus");
-  const micButton = document.getElementById("micButton");
-
-  if (!SpeechRecognition) {
-    status.textContent =
-      "आपका ब्राउज़र Voice Input सपोर्ट नहीं करता। Chrome में कोशिश करें।";
-    return;
-  }
-
-  if (recognition) {
-    recognition.stop();
-  }
-
-  recognition = new SpeechRecognition();
-  recognition.lang = document.getElementById("voiceLanguage").value;
-  recognition.continuous = false;
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
-
-  recognition.onstart = () => {
-    status.textContent = "🎤 सुन रहा हूँ... अब अपना सवाल बोलिए।";
-    micButton.textContent = "सुन रहा हूँ...";
-    micButton.disabled = true;
-  };
-
-  recognition.onresult = event => {
-    const spokenText = event.results[0][0].transcript;
-    document.getElementById("chatQuestion").value = spokenText;
-    status.textContent = "आपका सवाल समझ लिया। AI जवाब तैयार कर रहा है...";
-    chatAnswer();
-  };
-
-  recognition.onerror = event => {
-    status.textContent = "माइक्रोफोन में समस्या: " + event.error +
-      ". माइक्रोफोन की अनुमति जाँचें।";
-  };
-
-  recognition.onend = () => {
-    micButton.textContent = "🎤 बोलकर पूछें";
-    micButton.disabled = false;
-  };
-
-  try {
-    recognition.start();
-  } catch (error) {
-    status.textContent = "माइक्रोफोन शुरू नहीं हो पाया। दोबारा कोशिश करें।";
-    micButton.disabled = false;
-    micButton.textContent = "🎤 बोलकर पूछें";
-  }
+if(!SpeechRecognition){
+status.textContent="आपका ब्राउज़र Voice Input सपोर्ट नहीं करता। Chrome में कोशिश करें।";
+return;
 }
 
-// Show saved history
+if(recognition) recognition.stop();
+
+recognition=new SpeechRecognition();
+recognition.lang=document.getElementById("voiceLanguage").value;
+recognition.continuous=false;
+recognition.interimResults=false;
+
+recognition.onstart=()=>{
+status.textContent="🎤 सुन रहा हूँ... अब अपना सवाल बोलिए।";
+micButton.disabled=true;
+micButton.textContent="सुन रहा हूँ...";
+};
+
+recognition.onresult=event=>{
+const spokenText=event.results[0][0].transcript;
+document.getElementById("chatQuestion").value=spokenText;
+status.textContent="सवाल समझ लिया। AI जवाब तैयार कर रहा है...";
+chatAnswer();
+};
+
+recognition.onerror=event=>{
+status.textContent="माइक्रोफोन में समस्या: "+event.error+". माइक्रोफोन की अनुमति जाँचें।";
+};
+
+recognition.onend=()=>{
+micButton.disabled=false;
+micButton.textContent="🎤 बोलकर पूछें";
+};
+
+try{
+recognition.start();
+}catch(error){
+status.textContent="माइक्रोफोन शुरू नहीं हो पाया। दोबारा कोशिश करें।";
+micButton.disabled=false;
+micButton.textContent="🎤 बोलकर पूछें";
+}
+}
+
 renderHistory();
 
-// Load available browser voices
-if ("speechSynthesis" in window) {
-  window.speechSynthesis.getVoices();
-  window.speechSynthesis.onvoiceschanged = () => {
-    window.speechSynthesis.getVoices();
-  };
+if("speechSynthesis" in window){
+window.speechSynthesis.getVoices();
+window.speechSynthesis.onvoiceschanged=()=>{
+window.speechSynthesis.getVoices();
+};
 }
 
-document.getElementById("chatQuestion").addEventListener("keydown", event => {
-  if (event.ctrlKey && event.key === "Enter") chatAnswer();
+document.getElementById("chatQuestion").addEventListener("keydown",event=>{
+if(event.ctrlKey && event.key==="Enter") chatAnswer();
 });
 </script>
-
 </body>
 </html>
