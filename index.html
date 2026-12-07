@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071b2b">
-  <title>AFTAF AI - Smart AI & Student Assistant</title>
-  <meta name="description" content="AFTAF AI - Your smart AI and student assistant for learning and information.">
+  <meta name="theme-color" content="#07111f">
+  <title>AFTAF AI - Smart AI Assistant</title>
+  <meta name="description" content="AFTAF AI - Your futuristic AI and student assistant.">
 
   <style>
     * {
@@ -15,28 +15,36 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: Arial, sans-serif;
-      background: #071b2b;
-      color: #f4f8fb;
+      background: #07111f;
+      color: #f4f8ff;
       line-height: 1.6;
     }
 
     header {
-      background: #0c2638;
+      background: rgba(10, 25, 43, 0.96);
       padding: 18px 7%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 15px;
-      border-bottom: 1px solid #1c4558;
+      border-bottom: 1px solid #16465b;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
 
     .logo {
-      font-size: 27px;
+      font-size: 28px;
       font-weight: bold;
-      color: #36d6c3;
+      color: #35e6d0;
+      text-shadow: 0 0 15px #16bdb5;
     }
 
     nav {
@@ -46,62 +54,73 @@
     }
 
     nav a {
-      color: white;
+      color: #eaf7ff;
       text-decoration: none;
       font-weight: bold;
     }
 
     nav a:hover {
-      color: #36d6c3;
+      color: #35e6d0;
     }
 
     .hero {
       text-align: center;
-      padding: 85px 20px;
-      background: linear-gradient(135deg, #0c2638, #104b59);
+      padding: 100px 20px;
+      background:
+        radial-gradient(circle at top, #14516a 0%, transparent 55%),
+        linear-gradient(135deg, #0a1b30, #07111f);
     }
 
     .hero h1 {
-      font-size: 45px;
-      color: #36d6c3;
-      margin-bottom: 15px;
+      font-size: clamp(34px, 6vw, 58px);
+      color: #35e6d0;
+      margin-bottom: 18px;
+      text-shadow: 0 0 25px #159bba;
     }
 
     .hero p {
-      max-width: 650px;
-      margin: 0 auto 22px;
-      color: #d5e5ed;
+      max-width: 680px;
+      margin: 0 auto 25px;
+      color: #c9dce9;
       font-size: 18px;
     }
 
     .btn {
       display: inline-block;
-      background: #36d6c3;
-      color: #071b2b;
-      padding: 12px 22px;
-      border-radius: 8px;
+      background: linear-gradient(90deg, #35e6d0, #36b9ed);
+      color: #061522;
+      padding: 13px 23px;
+      border-radius: 9px;
       text-decoration: none;
       font-weight: bold;
       border: none;
       cursor: pointer;
+      transition: 0.2s;
     }
 
     .btn:hover {
-      background: #22b8a8;
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px #20c8d0;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+      transform: none;
     }
 
     .container {
-      width: 88%;
+      width: 90%;
       max-width: 1100px;
       margin: auto;
-      padding: 55px 0;
+      padding: 65px 0;
     }
 
     .section-title {
       text-align: center;
-      color: #36d6c3;
-      font-size: 30px;
-      margin-bottom: 25px;
+      color: #35e6d0;
+      font-size: 32px;
+      margin-bottom: 30px;
     }
 
     .cards {
@@ -110,53 +129,66 @@
       gap: 20px;
     }
 
-    .card {
-      background: #102f43;
+    .card, .chat-box {
+      background: linear-gradient(145deg, #102a40, #0b2033);
       padding: 25px;
-      border: 1px solid #245064;
-      border-radius: 13px;
+      border: 1px solid #20536a;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
     }
 
     .card h3 {
-      color: #36d6c3;
+      color: #35e6d0;
       margin-bottom: 10px;
     }
 
     .card p {
-      color: #d5e5ed;
+      color: #c9dce9;
     }
 
     .chat-box {
-      background: #102f43;
-      padding: 25px;
-      border-radius: 13px;
-      max-width: 750px;
+      max-width: 780px;
       margin: auto;
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 13px;
-      margin: 9px 0;
-      border-radius: 7px;
-      border: 1px solid #376075;
-      background: #071b2b;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #286078;
+      background: #071727;
       color: white;
       font-size: 16px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #35e6d0;
+      box-shadow: 0 0 8px rgba(53, 230, 208, 0.2);
     }
 
     textarea {
-      min-height: 100px;
+      min-height: 110px;
       resize: vertical;
     }
 
-    #chatResult, #studyResult {
+    .result {
       margin-top: 18px;
-      padding: 15px;
-      background: #071b2b;
-      border-radius: 8px;
+      padding: 17px;
+      background: #071727;
+      border: 1px solid #19465c;
+      border-radius: 9px;
       white-space: pre-wrap;
-      color: #d5e5ed;
+      overflow-wrap: anywhere;
+      color: #e0f1fa;
+      min-height: 55px;
+    }
+
+    .hint {
+      margin-top: 12px;
+      color: #a8c2d1;
+      font-size: 13px;
     }
 
     .founder {
@@ -166,12 +198,13 @@
     }
 
     .founder img {
-      width: 170px;
-      height: 170px;
+      width: 175px;
+      height: 175px;
       object-fit: cover;
       border-radius: 50%;
-      border: 4px solid #36d6c3;
+      border: 4px solid #35e6d0;
       margin: 15px 0;
+      box-shadow: 0 0 25px rgba(53, 230, 208, 0.3);
     }
 
     .instagram {
@@ -187,10 +220,10 @@
 
     footer {
       text-align: center;
-      background: #0c2638;
+      background: #0a1b2d;
       padding: 25px;
-      color: #b9ced8;
-      border-top: 1px solid #1c4558;
+      color: #a8c2d1;
+      border-top: 1px solid #16465b;
     }
 
     @media (max-width: 600px) {
@@ -200,14 +233,15 @@
 
       nav {
         justify-content: center;
-      }
-
-      .hero h1 {
-        font-size: 34px;
+        gap: 12px;
       }
 
       .container {
         width: 92%;
+      }
+
+      .hero {
+        padding: 75px 18px;
       }
     }
   </style>
@@ -228,9 +262,9 @@
 
 <section class="hero" id="home">
   <h1>Welcome to AFTAF AI</h1>
-  <p>Your Smart AI & Student Assistant.
-    पढ़ाई और सामान्य जानकारी के लिए आसान प्लेटफॉर्म।</p>
-  <a href="#chat" class="btn">Start Exploring</a>
+  <p>Your Futuristic AI & Student Assistant.
+    अब सवाल पूछें और AI से हिंदी या English में जवाब पाएँ।</p>
+  <a href="#chat" class="btn">Start Chatting</a>
 </section>
 
 <section class="container" id="features">
@@ -238,7 +272,7 @@
   <div class="cards">
     <div class="card">
       <h3>AI Chat Assistant</h3>
-      <p>Ask questions and explore helpful answers with AFTAF AI demo.</p>
+      <p>Ask questions and get answers from your AI assistant.</p>
     </div>
     <div class="card">
       <h3>Student Mode</h3>
@@ -250,7 +284,7 @@
     </div>
     <div class="card">
       <h3>Hindi & English</h3>
-      <p>Explore learning content in Hindi and English.</p>
+      <p>Ask questions in Hindi or English.</p>
     </div>
   </div>
 </section>
@@ -259,17 +293,24 @@
   <h2 class="section-title">AFTAF AI Chat</h2>
   <div class="chat-box">
     <p>अपना सवाल नीचे लिखें:</p>
-    <textarea id="chatQuestion" placeholder="Ask anything..."></textarea>
-    <button class="btn" onclick="chatAnswer()">Ask AFTAF AI</button>
-    <div id="chatResult">Your answer will appear here.</div>
-    <p style="margin-top:12px;color:#b9ced8;font-size:13px;">
-      यह अभी Demo Chat है, Live AI सेवा नहीं।
-    </p>
+
+    <textarea id="chatQuestion" placeholder="अपना सवाल यहाँ लिखें..."></textarea>
+
+    <button class="btn" id="chatButton" onclick="chatAnswer()">
+      Ask AFTAF AI
+    </button>
+
+    <div class="result" id="chatResult" aria-live="polite">
+      नमस्ते! मैं AFTAF AI हूँ। आप मुझसे कुछ भी पूछ सकते हैं।
+    </div>
+
+    <p class="hint">AI उत्तर देने के लिए इंटरनेट कनेक्शन आवश्यक है।</p>
   </div>
 </section>
 
 <section class="container" id="student">
   <h2 class="section-title">Student Mode</h2>
+
   <div class="chat-box">
     <label for="studentClass">Select Class</label>
     <select id="studentClass">
@@ -285,28 +326,36 @@
 
     <label for="language">Select Language</label>
     <select id="language">
-      <option value="English">English</option>
       <option value="Hindi">Hindi</option>
+      <option value="English">English</option>
     </select>
 
     <label for="studyQuestion">Your Question</label>
-    <textarea id="studyQuestion" placeholder="Write your study question..."></textarea>
+    <textarea id="studyQuestion" placeholder="अपना पढ़ाई का सवाल लिखें..."></textarea>
 
-    <button class="btn" onclick="studyAnswer()">Get Answer</button>
-    <div id="studyResult">Your study answer will appear here.</div>
+    <button class="btn" id="studyButton" onclick="studyAnswer()">
+      Get AI Answer
+    </button>
+
+    <div class="result" id="studyResult" aria-live="polite">
+      आपका जवाब यहाँ दिखाई देगा।
+    </div>
   </div>
 </section>
 
 <section class="container" id="founder">
   <h2 class="section-title">Meet the Founder</h2>
+
   <div class="card founder">
-    <img src="assets/image.png" alt="MD Aftaf Khan">
+    <img src="assets/image.png" alt="AFTAF AI Founder">
     <h2>MD Aftaf Khan</h2>
     <h3>Founder & Creator of AFTAF AI</h3>
     <p>Building the future with Artificial Intelligence.</p>
+
     <p style="margin-top:12px;">
       Instagram ID: <strong>aftaf_khan_02</strong>
     </p>
+
     <a class="instagram"
        href="https://www.instagram.com/aftaf_khan_02/"
        target="_blank"
@@ -322,7 +371,10 @@
 </footer>
 
 <script>
-  // Class 1 to 12
+  // Cloudflare Worker address
+  const API_URL = "https://aftaf-ai.mdaftaf2009.workers.dev/";
+
+  // Add Class 1 to Class 12
   const classSelect = document.getElementById("studentClass");
 
   for (let i = 1; i <= 12; i++) {
@@ -332,74 +384,132 @@
     classSelect.appendChild(option);
   }
 
-  // Offline demo chat
-  function chatAnswer() {
+  // Connect to AFTAF AI backend
+  async function askAI(messages) {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        messages: messages
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        data.error?.message ||
+        data.error ||
+        "AI service में समस्या आई है।"
+      );
+    }
+
+    const answer = data.choices?.[0]?.message?.content;
+
+    if (!answer) {
+      throw new Error("AI से जवाब नहीं मिला। कृपया दोबारा कोशिश करें।");
+    }
+
+    return answer;
+  }
+
+  // Main AI Chat
+  async function chatAnswer() {
     const question = document.getElementById("chatQuestion").value.trim();
     const result = document.getElementById("chatResult");
+    const button = document.getElementById("chatButton");
 
     if (!question) {
-      result.textContent = "Please write a question first.";
+      result.textContent = "कृपया पहले अपना सवाल लिखें।";
       return;
     }
 
-    result.textContent = getAnswer(question);
+    button.disabled = true;
+    button.textContent = "AFTAF AI सोच रहा है...";
+    result.textContent = "कृपया इंतजार करें...";
+
+    try {
+      const answer = await askAI([
+        {
+          role: "system",
+          content: "You are AFTAF AI, a helpful and friendly assistant created by MD Aftaf Khan. Answer accurately and clearly. Reply in the same language as the user's question, Hindi or English. If the user asks who created AFTAF AI, say MD Aftaf Khan."
+        },
+        {
+          role: "user",
+          content: question
+        }
+      ]);
+
+      result.textContent = answer;
+    } catch (error) {
+      result.textContent = "माफ़ कीजिए, AI से कनेक्शन नहीं हो पाया।\n" +
+        error.message +
+        "\nकृपया इंटरनेट और Cloudflare Worker की सेटिंग जाँचें।";
+    } finally {
+      button.disabled = false;
+      button.textContent = "Ask AFTAF AI";
+    }
   }
 
-  function getAnswer(question) {
-    const q = question.toLowerCase();
-
-    if (q.includes("hello") || q.includes("hi") || q.includes("नमस्ते")) {
-      return "Hello! Welcome to AFTAF AI. How can I help you?";
-    }
-
-    if (q.includes("your name") || q.includes("नाम")) {
-      return "I am AFTAF AI, your smart assistant demo.";
-    }
-
-    if (q.includes("artificial intelligence") || q.includes("ai क्या")) {
-      return "Artificial Intelligence (AI) is technology that helps computers perform tasks that normally require human intelligence.";
-    }
-
-    if (q.includes("भारत") || q.includes("india")) {
-      return "भारत दक्षिण एशिया में स्थित एक देश है। इसकी राजधानी नई दिल्ली है।";
-    }
-
-    if (q.includes("founder") || q.includes("creator")) {
-      return "MD Aftaf Khan is the Founder and Creator of AFTAF AI.";
-    }
-
-    return "Thank you for asking! This is the AFTAF AI offline demo. Live AI answers are not connected yet.";
-  }
-
-  // Student mode demo
-  function studyAnswer() {
+  // AI Student Mode
+  async function studyAnswer() {
     const studentClass = document.getElementById("studentClass").value;
     const stream = document.getElementById("stream").value;
     const language = document.getElementById("language").value;
     const question = document.getElementById("studyQuestion").value.trim();
+
     const result = document.getElementById("studyResult");
+    const button = document.getElementById("studyButton");
 
     if (!studentClass || !question) {
-      result.textContent = "Please select your class and write a question.";
+      result.textContent = "कृपया अपनी Class चुनें और सवाल लिखें।";
       return;
     }
 
-    if (language === "Hindi") {
-      result.textContent =
-        "AFTAF AI Student Demo\n" +
-        "कक्षा: " + studentClass + "\n" +
-        "स्ट्रीम: " + stream + "\n" +
-        "आपका सवाल: " + question + "\n\n" +
-        "यह Student Mode का Demo है। अभी Live AI उत्तर सेवा जुड़ी नहीं है।";
-    } else {
-      result.textContent =
-        "AFTAF AI Student Demo\n" +
-        "Class: " + studentClass + "\n" +
-        "Stream: " + stream + "\n" +
-        "Your question: " + question + "\n\n" +
-        "This is a demo. Live AI answers are not connected yet.";
+    button.disabled = true;
+    button.textContent = "AI जवाब तैयार कर रहा है...";
+    result.textContent = "कृपया इंतजार करें...";
+
+    const languageInstruction = language === "Hindi"
+      ? "Answer in Hindi."
+      : "Answer in English.";
+
+    const prompt =
+      "You are AFTAF AI Student Tutor. Help a student of Class " +
+      studentClass + ", Stream " + stream +
+      ". Explain in a simple, age-appropriate way. " +
+      languageInstruction +
+      "\nStudent question: " + question;
+
+    try {
+      const answer = await askAI([
+        {
+          role: "system",
+          content: "You are a patient and helpful school tutor. Explain concepts clearly with simple examples."
+        },
+        {
+          role: "user",
+          content: prompt
+        }
+      ]);
+
+      result.textContent = answer;
+    } catch (error) {
+      result.textContent = "AI से कनेक्शन नहीं हो पाया।\n" + error.message;
+    } finally {
+      button.disabled = false;
+      button.textContent = "Get AI Answer";
     }
   }
+
+  // Press Ctrl + Enter to send a chat question
+  document.getElementById("chatQuestion").addEventListener("keydown", function(event) {
+    if (event.ctrlKey && event.key === "Enter") {
+      chatAnswer();
+    }
+  });
 </script>
 
 </body>
