@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -35,6 +36,7 @@ nav button:hover,nav button.active{background:#35e6d0;color:#061522;border-color
 .card p{color:#c9dce9}
 input,select,textarea{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px solid #286078;background:#071727;color:white;font-size:15px;outline:none}
 textarea{min-height:75px;resize:vertical}
+label{display:block;margin-top:8px;color:#c9dce9}
 .result{margin-top:12px;padding:14px;background:#071727;border:1px solid #19465c;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;color:#e0f1fa;max-height:220px;overflow-y:auto}
 .history-panel,.voice-panel{margin-top:14px;padding:14px;background:#0a1b2d;border:1px solid #20536a;border-radius:10px}
 .history-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
@@ -66,16 +68,7 @@ footer{text-align:center;background:#0a1b2d;padding:12px;color:#a8c2d1;border-to
 #chat .result,#chat .voice-panel,#chat .history-panel{display:block;width:100%}
 #coding{overflow-y:auto;overflow-x:hidden}
 #newCodeButton{display:inline-flex;align-items:center;justify-content:center}
-
-/* MASTER AI HERO ANIMATION */
-.hero-logo{animation:logoFloat 4s ease-in-out infinite,logoGlow 2.5s ease-in-out infinite alternate}
-@keyframes logoFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-13px) rotate(5deg)}}
-@keyframes logoGlow{from{filter:drop-shadow(0 0 12px #35e6d0)}to{filter:drop-shadow(0 0 30px #f5c542)}}
-.hero h1{animation:titleGlow 3s ease-in-out infinite alternate}
-@keyframes titleGlow{from{text-shadow:0 0 12px #159bba}to{text-shadow:0 0 28px #f5c542,0 0 45px #159bba}}
-.hero .btn{transition:transform .25s,box-shadow .25s}
-.hero .btn:hover{transform:translateY(-4px);box-shadow:0 0 22px #35e6d0}
-
+#student .chat-box{width:100%;max-width:780px;margin:0 auto 25px}
 @media(max-width:700px){
 header{justify-content:center;padding:10px 8px;gap:8px}
 .logo{font-size:21px}
@@ -257,22 +250,37 @@ nav button{font-size:11px;padding:8px 9px}
 <section class="page" id="student">
 <h2 class="section-title">Student Mode</h2>
 <div class="chat-box">
+
 <label for="studentClass">Select Class</label>
-<select id="studentClass"><option value="">Choose your class</option></select>
+<select id="studentClass">
+<option value="">Choose your class</option>
+</select>
+
+<div id="streamContainer">
 <label for="stream">Select Stream</label>
 <select id="stream">
 <option value="Science">Science</option>
 <option value="Arts">Arts</option>
 <option value="Commerce">Commerce</option>
 </select>
+</div>
+
+<label for="studentSubject">Select Subject</label>
+<select id="studentSubject">
+<option value="">पहले अपनी Class चुनें</option>
+</select>
+
 <label for="language">Select Language</label>
 <select id="language">
 <option value="Hindi">Hindi</option>
 <option value="English">English</option>
 </select>
+
 <label for="studyQuestion">Your Question</label>
 <textarea id="studyQuestion" placeholder="अपना पढ़ाई का सवाल लिखें..."></textarea>
+
 <button class="btn" id="studyButton" onclick="studyAnswer()">Get AI Answer</button>
+
 <div class="result" id="studyResult" aria-live="polite">आपका जवाब यहाँ दिखाई देगा।</div>
 </div>
 </section>
@@ -292,7 +300,9 @@ nav button{font-size:11px;padding:8px 9px}
 </footer>
 </section>
 
-</main><script>
+</main>
+
+<script>
 const API_URL="https://aftaf-ai.mdaftaf2009.workers.dev/";
 const HISTORY_KEY="aftaf_ai_chat_history";
 const WORKSPACE_KEY="master_ai_coding_projects";
@@ -368,6 +378,47 @@ for(let i=1;i<=12;i++){
  option.textContent="Class "+i;
  classSelect.appendChild(option);
 }
+
+/* STUDENT SUBJECT SELECTION */
+const studentStream=document.getElementById("stream");
+const studentSubject=document.getElementById("studentSubject");
+const streamContainer=document.getElementById("streamContainer");
+
+function updateStudentSubjects(){
+ const selectedClass=Number(classSelect.value);
+ const selectedStream=studentStream.value;
+ studentSubject.innerHTML="";
+ let subjects=[];
+
+ if(!selectedClass){
+  streamContainer.style.display="block";
+  studentSubject.add(new Option("पहले अपनी Class चुनें",""));
+ }else if(selectedClass<=5){
+  streamContainer.style.display="none";
+  subjects=["Hindi","English","Mathematics","Environmental Studies","Computer","General Knowledge"];
+ }else if(selectedClass<=10){
+  streamContainer.style.display="none";
+  subjects=["Hindi","English","Mathematics","Science","Social Science","History","Geography","Civics","Computer","Sanskrit"];
+ }else{
+  streamContainer.style.display="block";
+  if(selectedStream==="Science"){
+   subjects=["Physics","Chemistry","Mathematics","Biology","English","Computer Science","Physical Education"];
+  }else if(selectedStream==="Arts"){
+   subjects=["History","Geography","Political Science","Economics","Sociology","Psychology","English","Hindi","Physical Education"];
+  }else if(selectedStream==="Commerce"){
+   subjects=["Accountancy","Business Studies","Economics","Mathematics","English","Entrepreneurship","Informatics Practices"];
+  }
+ }
+
+ if(selectedClass){
+  studentSubject.add(new Option("Select Subject",""));
+  subjects.forEach(subject=>studentSubject.add(new Option(subject,subject)));
+ }
+}
+
+classSelect.addEventListener("change",updateStudentSubjects);
+studentStream.addEventListener("change",updateStudentSubjects);
+updateStudentSubjects();
 
 /* AI CONNECTION */
 async function askAI(messages){
@@ -457,11 +508,9 @@ function switchWorkspace(){
  saveCurrentProjectFile();
  const selected=projectWorkspaces.find(p=>p.id===selectedId);
  if(!selected)return;
-
  activeWorkspaceId=selected.id;
  projectFiles={...selected.files};
  activeProjectFile=selected.activeFile||"";
-
  renderProjectFiles(activeProjectFile);
  document.getElementById("codePreview").srcdoc="";
  document.getElementById("codingStatus").textContent="प्रोजेक्ट खुल गया: "+selected.name;
@@ -597,7 +646,9 @@ function parseProjectResponse(answer,projectType){
   }else{
    throw new Error("AI ने सही HTML या JSON फॉर्मेट नहीं दिया। प्रोजेक्ट सेव नहीं किया गया।");
   }
- } if(!parsed||!Array.isArray(parsed.files)||parsed.files.length===0){
+ }
+
+ if(!parsed||!Array.isArray(parsed.files)||parsed.files.length===0){
   throw new Error("AI के जवाब में कोई Project Files नहीं मिलीं।");
  }
 
@@ -901,28 +952,114 @@ function clearCode(){
  document.getElementById("codingStatus").textContent="इस प्रोजेक्ट की फाइलें साफ कर दी गई हैं।";
  document.getElementById("editRequest").value="";
  saveWorkspaceState();
-}/* STUDENT MODE */
+}
+
+/* UPDATED STUDENT MODE - HINDI DEVANAGARI FIX */
 async function studyAnswer(){
- const studentClass=document.getElementById("studentClass").value;
- const stream=document.getElementById("stream").value;
+ const studentClass=classSelect.value;
+ const stream=studentStream.value;
+ const subject=studentSubject.value;
  const language=document.getElementById("language").value;
  const question=document.getElementById("studyQuestion").value.trim();
  const result=document.getElementById("studyResult");
  const button=document.getElementById("studyButton");
 
- if(!studentClass||!question){result.textContent="कृपया अपनी Class चुनें और सवाल लिखें।";return;}
+ if(!studentClass){
+  result.textContent="कृपया पहले अपनी Class चुनें।";
+  return;
+ }
+ if(!subject){
+  result.textContent="कृपया अपना Subject चुनें।";
+  return;
+ }
+ if(!question){
+  result.textContent="कृपया अपना पढ़ाई का सवाल लिखें।";
+  return;
+ }
 
  button.disabled=true;
  button.textContent="AI जवाब तैयार कर रहा है...";
- result.textContent="कृपया इंतजार करें...";
- const prompt="You are MASTER AI Student Tutor. Help a student of Class "+studentClass+", Stream "+stream+". Explain in a simple, age-appropriate way. Answer in "+language+". Student question: "+question;
+ result.textContent="MASTER AI आपके सवाल का जवाब तैयार कर रहा है...";
+
+ const selectedStream=Number(studentClass)>=11?stream:"Not applicable";
+
+ const hindiInstruction=
+  "उत्तर केवल प्राकृतिक हिन्दी भाषा में देवनागरी लिपि में लिखो। "+
+  "हिन्दी को English अक्षरों में बिल्कुल मत लिखो। "+
+  "Roman Hindi का इस्तेमाल बिल्कुल मत करो। "+
+  "English वाक्यों का इस्तेमाल मत करो। "+
+  "जहाँ संभव हो, अंग्रेजी शब्दों के आसान हिन्दी शब्द लिखो। "+
+  "गणित के सूत्र और जरूरी वैज्ञानिक संकेत वैसे ही रख सकते हो।";
+
+ const englishInstruction=
+  "Write the complete answer in English only. "+
+  "Do not use Hindi sentences or Devanagari script.";
+
+ const languageInstruction=language==="Hindi"
+  ?hindiInstruction
+  :englishInstruction;
+
+ const prompt=
+  "You are MASTER AI Student Tutor. "+
+  languageInstruction+" "+
+  "Student Class: "+studentClass+
+  ". Stream: "+selectedStream+
+  ". Subject: "+subject+
+  ". Answer Language: "+language+
+  ". Explain strictly according to the selected class and subject. "+
+  "Use simple explanations, examples and step-by-step solutions where useful. "+
+  "For school students, keep the answer age-appropriate and educational. "+
+  "Do not give unrelated subject information. "+
+  "Student Question: "+question;
 
  try{
-  const answer=await askAI([
-   {role:"system",content:"You are a patient and helpful school tutor. Explain concepts clearly with simple examples."},
-   {role:"user",content:prompt}
+  let answer=await askAI([
+   {
+    role:"system",
+    content:
+     "You are MASTER AI, a patient school teacher. "+
+     "Always follow the selected answer language. "+
+     "IMPORTANT: When Hindi is selected, write Hindi ONLY in Devanagari script. "+
+     "Never write Roman Hindi or Hindi using English letters. "+
+     "Do not use English sentences in Hindi answers. "+
+     "Explain clearly according to the student's class and subject."
+   },
+   {
+    role:"user",
+    content:prompt
+   }
   ]);
+
+  if(language==="Hindi"){
+   const devanagariCount=(answer.match(/[\u0900-\u097F]/g)||[]).length;
+   const latinCount=(answer.match(/[A-Za-z]/g)||[]).length;
+
+   if(latinCount>25 && latinCount>devanagariCount*0.6){
+    result.textContent="जवाब को हिन्दी अक्षरों में बदला जा रहा है...";
+
+    answer=await askAI([
+     {
+      role:"system",
+      content:
+       "You are an expert Hindi language teacher. "+
+       "Convert the supplied answer into natural, simple Hindi. "+
+       "Write ONLY in Devanagari script. "+
+       "Never use Roman Hindi or English sentences. "+
+       "Preserve all facts, meanings, examples, formulas and steps. "+
+       "Return only the rewritten answer."
+     },
+     {
+      role:"user",
+      content:
+       "इस जवाब को सरल और सही हिन्दी में देवनागरी लिपि में लिखो:\n\n"+
+       answer
+     }
+    ]);
+   }
+  }
+
   result.textContent=answer;
+
  }catch(e){
   result.textContent="AI से कनेक्शन नहीं हो पाया।\n"+e.message;
  }finally{
