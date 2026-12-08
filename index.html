@@ -156,34 +156,14 @@ margin:0 auto 25px;padding:20px;overflow:visible
 #chat .voice-buttons{display:flex;flex-wrap:wrap}
 #chatHistory{display:block}
 
-/* NEW CODING PAGE LAYOUT FIX */
-.page.active:not(.hero){
-justify-content:flex-start;
-}
-
-#coding{
-overflow-y:auto;
-overflow-x:hidden;
-scroll-behavior:auto;
-}
-
-#coding .coding-box{
-margin:0 auto;
-flex-shrink:0;
-}
-
-#coding .coding-actions{
-display:flex;
-flex-wrap:wrap;
-align-items:center;
-}
-
+/* CODING PAGE LAYOUT FIX */
+.page.active:not(.hero){justify-content:flex-start}
+#coding{overflow-y:auto;overflow-x:hidden;scroll-behavior:auto}
+#coding .coding-box{margin:0 auto;flex-shrink:0}
+#coding .coding-actions{display:flex;flex-wrap:wrap;align-items:center}
 #newCodeButton{
-display:inline-flex;
-align-items:center;
-justify-content:center;
-visibility:visible;
-opacity:1;
+display:inline-flex;align-items:center;justify-content:center;
+visibility:visible;opacity:1
 }
 
 @media(max-width:700px){
@@ -579,11 +559,9 @@ const select=document.getElementById("workspaceSelect");
 if(!select)return;
 
 select.innerHTML="";
-
 projectWorkspaces.forEach(project=>{
 select.add(new Option(project.name,project.id));
 });
-
 select.value=activeWorkspaceId;
 }
 
@@ -592,7 +570,6 @@ saveCurrentProjectFile();
 
 const select=document.getElementById("workspaceSelect");
 const selected=projectWorkspaces.find(p=>p.id===select.value);
-
 if(!selected)return;
 
 activeWorkspaceId=selected.id;
@@ -677,8 +654,8 @@ const current=projectWorkspaces.find(p=>p.id===activeWorkspaceId);
 if(!confirm('क्या आप "'+(current?.name||"इस प्रोजेक्ट")+'" को Delete करना चाहते हैं?'))return;
 
 projectWorkspaces=projectWorkspaces.filter(p=>p.id!==activeWorkspaceId);
-
 const next=projectWorkspaces[0];
+
 activeWorkspaceId=next.id;
 projectFiles={...next.files};
 activeProjectFile=next.activeFile||"";
@@ -734,36 +711,68 @@ document.getElementById("codeEditor").value=projectFiles[activeProjectFile]||"";
 saveWorkspaceState();
 }
 
+/* STRICT PROJECT RESPONSE PARSER */
 function parseProjectResponse(answer,projectType,language){
-const raw=cleanCode(answer);
+let raw=cleanCode(answer);
 let parsed=null;
 
-try{parsed=JSON.parse(raw);}
-catch(e){
+/* पहले पूरे जवाब को JSON के रूप में पढ़ें */
+try{
+parsed=JSON.parse(raw);
+}catch(e){
+
+/* अगर AI ने JSON के आसपास अतिरिक्त टेक्स्ट दिया है */
 const first=raw.indexOf("{");
 const last=raw.lastIndexOf("}");
+
 if(first>=0&&last>first){
-try{parsed=JSON.parse(raw.slice(first,last+1));}catch(x){}
+try{
+parsed=JSON.parse(raw.slice(first,last+1));
+}catch(error){
+throw new Error("AI का JSON अधूरा या गलत है। प्रोजेक्ट सेव नहीं किया गया। दोबारा Generate करें।");
 }
+}else{
+throw new Error("AI ने सही JSON फॉर्मेट नहीं दिया। प्रोजेक्ट सेव नहीं किया गया।");
+}
+}
+
+if(!parsed||!Array.isArray(parsed.files)||parsed.files.length===0){
+throw new Error("AI के जवाब में कोई Project Files नहीं मिलीं। दोबारा कोशिश करें।");
 }
 
 const files={};
 
-if(parsed&&Array.isArray(parsed.files)){
-parsed.files.forEach(file=>{
-if(file&&typeof file.path==="string"&&typeof file.content==="string"){
-const path=file.path.replace(/^\/+/,"").replace(/\.\./g,"").trim();
-if(path)files[path]=file.content;
+for(const file of parsed.files){
+
+if(!file||typeof file.path!=="string"||typeof file.content!=="string"){
+throw new Error("प्रोजेक्ट की किसी फाइल का नाम या कोड अधूरा है। प्रोजेक्ट सेव नहीं किया गया।");
 }
-});
+
+let path=file.path.trim().replace(/\\/g,"/");
+
+if(!path||path.startsWith("/")||/^[a-zA-Z]:/.test(path)){
+throw new Error("प्रोजेक्ट में गलत फाइल पाथ मिला: "+path);
+}
+
+const parts=path.split("/").filter(part=>part&&part!==".");
+
+if(parts.some(part=>part==="..")){
+throw new Error("सुरक्षा कारणों से गलत फाइल पाथ स्वीकार नहीं किया गया: "+path);
+}
+
+path=parts.join("/");
+
+if(!path){
+throw new Error("प्रोजेक्ट में एक फाइल का नाम खाली है।");
+}
+
+files[path]=file.content;
 }
 
 if(!Object.keys(files).length){
-const filename=projectType==="Android App"
-?(language==="Java"?"app/src/main/java/com/masterai/app/MainActivity.java":"app/src/main/java/com/masterai/app/MainActivity.kt")
-:"index.html";
-files[filename]=raw;
+throw new Error("प्रोजेक्ट में कोई सही फाइल नहीं मिली।");
 }
+
 return files;
 }
 
@@ -775,7 +784,10 @@ const language=document.getElementById("codeLanguage").value;
 const status=document.getElementById("codingStatus");
 const button=document.getElementById("generateCodeButton");
 
-if(!request){status.textContent="पहले बताइए कि आपको क्या बनाना है।";return;}
+if(!request){
+status.textContent="पहले बताइए कि आपको क्या बनाना है।";
+return;
+}
 
 button.disabled=true;
 button.textContent="प्रोजेक्ट बनाया जा रहा है...";
@@ -784,31 +796,79 @@ status.textContent="MASTER AI पूरा प्रोजेक्ट तैय
 let prompt;
 
 if(projectType==="Android App"){
-prompt=`Create a complete Android Studio project using ${language}. Include Gradle build files, settings.gradle, app/build.gradle, AndroidManifest.xml, source code, resources and all required project files. Make it a coherent buildable Android project. User request: ${request}
-Return ONLY valid JSON in this exact format:
+prompt=`Create a complete Android Studio project using ${language}.
+
+User request: ${request}
+
+Requirements:
+- Include all essential files required for the requested Android project.
+- Include Gradle files, AndroidManifest.xml, source code and required resources.
+- Keep the project practical and reasonably small.
+- Include complete file contents. Never use placeholders such as "rest of code".
+- Do not omit required files.
+- Make sure paths are relative to the project root.
+
+Return ONLY valid JSON in this exact structure:
 {"files":[{"path":"relative/file/path","content":"complete file content"}]}
-No Markdown or explanation.`;
+
+JSON RULES:
+- Escape all newlines inside JSON strings as \\n.
+- Escape quotation marks inside strings as \\"
+- Do not add Markdown code fences.
+- Do not add explanations before or after the JSON.
+- Ensure the JSON is complete and valid.`;
 }else{
-prompt=`Create a complete responsive ${projectType} using HTML, CSS and JavaScript. Include all required files and make index.html the entry page. User request: ${request}
-Return ONLY valid JSON in this exact format:
-{"files":[{"path":"relative/file/path","content":"complete file content"}]}
-No Markdown or explanation.`;
+prompt=`Create a complete, working, responsive ${projectType} using HTML, CSS and JavaScript.
+
+User request: ${request}
+
+Requirements:
+- Create index.html as the main entry file.
+- Create style.css for styling.
+- Create script.js for JavaScript when needed.
+- Include all required files with complete code.
+- Link style.css and script.js correctly from index.html.
+- Make the design modern, attractive and mobile responsive.
+- Make all buttons and features actually work.
+- Do not use placeholder code or write "rest of code".
+- Keep the project reasonably compact but complete.
+- Make sure the website works when its files are placed in the same project folder.
+
+Return ONLY valid JSON in this exact structure:
+{"files":[{"path":"index.html","content":"complete HTML code"},{"path":"style.css","content":"complete CSS code"},{"path":"script.js","content":"complete JavaScript code"}]}
+
+JSON RULES:
+- Escape all newlines inside JSON strings as \\n.
+- Escape quotation marks inside strings as \\"
+- Do not add Markdown code fences.
+- Do not add explanations before or after the JSON.
+- Ensure the JSON is complete and valid.`;
 }
 
 try{
 const answer=await askAI([
-{role:"system",content:"You are MASTER AI Coding Assistant, an expert software developer. Generate complete working projects and return all files in valid JSON."},
+{
+role:"system",
+content:"You are MASTER AI Coding Assistant, an expert software developer. Create complete, functional and reasonably compact projects. Return ONLY valid JSON with a files array. Never return partial JSON, incomplete files, placeholders or explanations. Escape JSON strings correctly."
+},
 {role:"user",content:prompt}
 ]);
 
-projectFiles=parseProjectResponse(answer,projectType,language);
+/* पहले जवाब को जाँचें; गलत होने पर पुरानी फाइलें न बदलें */
+const newFiles=parseProjectResponse(answer,projectType,language);
+
+projectFiles=newFiles;
+activeProjectFile="";
 renderProjectFiles();
 saveWorkspaceState();
-status.textContent="प्रोजेक्ट तैयार है! फाइल चुनें या Download Project ZIP दबाएँ।";
 
-if(projectType!=="Android App")runCode();
+status.textContent="प्रोजेक्ट तैयार है! सभी फाइलें सेव हो गई हैं। Preview चलाएँ या ZIP डाउनलोड करें।";
+
+if(projectType!=="Android App"){
+runCode();
+}
 }catch(e){
-status.textContent="प्रोजेक्ट बनाने में समस्या आई:\n"+e.message;
+status.textContent="प्रोजेक्ट बनाने में समस्या आई:\n"+e.message+"\nआपका पुराना प्रोजेक्ट सुरक्षित रखा गया है। दोबारा Generate करने की कोशिश करें।";
 }
 finally{
 button.disabled=false;
@@ -841,7 +901,10 @@ return;
 }
 }
 
-if(!instruction){status.textContent="बताइए कि प्रोजेक्ट में क्या बदलाव करना है।";return;}
+if(!instruction){
+status.textContent="बताइए कि प्रोजेक्ट में क्या बदलाव करना है।";
+return;
+}
 
 button.disabled=true;
 button.textContent="प्रोजेक्ट Update हो रहा है...";
@@ -851,22 +914,59 @@ const existing=JSON.stringify({
 files:Object.entries(projectFiles).map(([path,content])=>({path,content}))
 });
 
-const prompt=`Modify the complete existing project according to the requested changes. Preserve all existing working features and files unless a change is required. Return the COMPLETE updated project, not a patch. Project type: ${projectType}. Language: ${language}. Existing project JSON: ${existing}. Requested changes: ${instruction}. Return ONLY valid JSON with this exact structure: {"files":[{"path":"relative/file/path","content":"complete file content"}]}. Include all project files needed after the update. No Markdown or explanation.`;
+const prompt=`Modify the complete existing project according to the requested changes.
+
+Project type: ${projectType}
+Language: ${language}
+
+Existing project JSON:
+${existing}
+
+Requested changes:
+${instruction}
+
+Requirements:
+- Preserve all existing working features.
+- Do not remove existing features unless explicitly requested.
+- Return the COMPLETE updated project, not a patch.
+- Include every required project file.
+- Keep all file paths relative.
+- Do not use placeholder code.
+- Keep the project reasonably compact and complete.
+
+Return ONLY valid JSON in this exact structure:
+{"files":[{"path":"relative/file/path","content":"complete file content"}]}
+
+JSON RULES:
+- Escape newlines inside JSON strings as \\n.
+- Escape quotation marks inside strings as \\"
+- No Markdown code fences.
+- No explanation outside the JSON.
+- Ensure the JSON is complete and valid.`;
 
 try{
 const answer=await askAI([
-{role:"system",content:"You are MASTER AI project editor. Update existing software projects while preserving working features. Return complete valid JSON files."},
+{
+role:"system",
+content:"You are MASTER AI project editor. Update existing software projects while preserving all working features. Return complete, valid JSON with all project files. Never return a patch or incomplete JSON."
+},
 {role:"user",content:prompt}
 ]);
 
-projectFiles=parseProjectResponse(answer,projectType,language);
+const updatedFiles=parseProjectResponse(answer,projectType,language);
+
+projectFiles=updatedFiles;
+activeProjectFile="";
 renderProjectFiles();
 saveWorkspaceState();
-status.textContent="पूरा प्रोजेक्ट Update हो गया! ZIP डाउनलोड करके सुरक्षित रखें।";
 
-if(projectType!=="Android App")runCode();
+status.textContent="पूरा प्रोजेक्ट Update हो गया! सभी फाइलें सेव हो गई हैं।";
+
+if(projectType!=="Android App"){
+runCode();
+}
 }catch(e){
-status.textContent="प्रोजेक्ट Update करने में समस्या आई:\n"+e.message;
+status.textContent="प्रोजेक्ट Update करने में समस्या आई:\n"+e.message+"\nपुरानी फाइलें सुरक्षित रखी गई हैं।";
 }
 finally{
 button.disabled=false;
@@ -874,9 +974,78 @@ button.textContent="🛠️ Update Existing Project";
 }
 }
 
+/* LOCAL PROJECT FILE LOOKUP */
+function findProjectFile(reference){
+if(!reference)return null;
+
+let path=reference.trim();
+
+try{
+path=decodeURIComponent(path);
+}catch(e){}
+
+path=path.split("?")[0].split("#")[0].replace(/\\/g,"/");
+path=path.replace(/^\.?\//,"");
+
+if(projectFiles[path]!==undefined){
+return projectFiles[path];
+}
+
+const baseName=path.split("/").pop();
+
+const matchingPath=Object.keys(projectFiles).find(filePath=>
+filePath===path||filePath.split("/").pop()===baseName
+);
+
+return matchingPath?projectFiles[matchingPath]:null;
+}
+
+/* HTML में CSS और JAVASCRIPT जोड़कर PREVIEW चलाएँ */
+function buildPreviewHTML(sourceHTML){
+let html=sourceHTML;
+
+/* Local CSS files को style tag में बदलें */
+html=html.replace(/<link\b[^>]*>/gi,tag=>{
+const relMatch=tag.match(/\brel\s*=\s*["']?([^"'\s>]+)/i);
+const hrefMatch=tag.match(/\bhref\s*=\s*["']([^"']+)["']/i);
+
+if(!relMatch||!hrefMatch)return tag;
+if(!relMatch[1].toLowerCase().includes("stylesheet"))return tag;
+
+const css=findProjectFile(hrefMatch[1]);
+if(css===null)return tag;
+
+const safeCSS=css.replace(/<\/style/gi,"<\\/style");
+
+return "<style>\n"+safeCSS+"\n</style>";
+});
+
+/* Local JavaScript files को script tag में बदलें */
+html=html.replace(/<script\b([^>]*)\bsrc\s*=\s*(["'])(.*?)\2([^>]*)>\s*<\/script>/gi,
+(match,before,quote,src,after)=>{
+
+/* बाहरी CDN या URL को न बदलें */
+if(/^(https?:)?\/\//i.test(src)||src.startsWith("data:"))return match;
+
+const js=findProjectFile(src);
+if(js===null)return match;
+
+const attributes=(before+" "+after)
+.replace(/\s+/g," ")
+.trim();
+
+const safeJS=js.replace(/<\/script/gi,"<\\/script");
+
+return "<script"+(attributes?" "+attributes:"")+">\n"+safeJS+"\n</script>";
+});
+
+return html;
+}
+
 /* RUN WEBSITE PREVIEW */
 function runCode(){
 saveCurrentProjectFile();
+
 const status=document.getElementById("codingStatus");
 const projectType=document.getElementById("projectType").value;
 
@@ -886,15 +1055,24 @@ return;
 }
 
 let html=projectFiles["index.html"];
+
 if(!html){
 const htmlFile=Object.keys(projectFiles).find(name=>name.toLowerCase().endsWith(".html"));
 if(htmlFile)html=projectFiles[htmlFile];
 }
 
-if(!html){status.textContent="इस प्रोजेक्ट में HTML फाइल नहीं मिली।";return;}
+if(!html){
+status.textContent="इस प्रोजेक्ट में HTML फाइल नहीं मिली।";
+return;
+}
 
-document.getElementById("codePreview").srcdoc=html;
-status.textContent="Preview अपडेट हो गया है।";
+try{
+const previewHTML=buildPreviewHTML(html);
+document.getElementById("codePreview").srcdoc=previewHTML;
+status.textContent="Preview अपडेट हो गया है। HTML, CSS और JavaScript को एक साथ लोड किया गया है।";
+}catch(e){
+status.textContent="Preview चलाने में समस्या आई: "+e.message;
+}
 }
 
 /* COPY CODE */
@@ -903,7 +1081,10 @@ saveCurrentProjectFile();
 const code=document.getElementById("codeEditor").value;
 const status=document.getElementById("codingStatus");
 
-if(!code.trim()){status.textContent="कॉपी करने के लिए कोई कोड नहीं है।";return;}
+if(!code.trim()){
+status.textContent="कॉपी करने के लिए कोई कोड नहीं है।";
+return;
+}
 
 try{
 await navigator.clipboard.writeText(code);
@@ -919,10 +1100,14 @@ status.textContent="कोड कॉपी करने की कोशिश �
 /* DOWNLOAD PROJECT ZIP */
 async function downloadProject(){
 saveCurrentProjectFile();
+
 const status=document.getElementById("codingStatus");
 const names=Object.keys(projectFiles);
 
-if(!names.length){status.textContent="पहले प्रोजेक्ट Generate करें।";return;}
+if(!names.length){
+status.textContent="पहले प्रोजेक्ट Generate करें।";
+return;
+}
 
 if(typeof JSZip==="undefined"){
 status.textContent="ZIP सुविधा लोड नहीं हुई। इंटरनेट कनेक्शन जाँचें और पेज Reload करें।";
@@ -932,11 +1117,13 @@ return;
 try{
 status.textContent="आपका Project ZIP तैयार हो रहा है...";
 const zip=new JSZip();
+
 names.forEach(path=>zip.file(path,projectFiles[path]));
 
 const blob=await zip.generateAsync({type:"blob"});
 const url=URL.createObjectURL(blob);
 const link=document.createElement("a");
+
 link.href=url;
 
 const current=projectWorkspaces.find(p=>p.id===activeWorkspaceId);
@@ -946,6 +1133,7 @@ link.download=safeName+".zip";
 document.body.appendChild(link);
 link.click();
 link.remove();
+
 setTimeout(()=>URL.revokeObjectURL(url),1500);
 status.textContent="Project ZIP डाउनलोड शुरू हो गया।";
 }catch(e){
@@ -1029,8 +1217,10 @@ return;
 }
 
 stopSpeaking();
+
 const utterance=new SpeechSynthesisUtterance(lastAIAnswer);
 const gender=document.getElementById("voiceGender").value;
+
 utterance.lang=document.getElementById("voiceLanguage").value;
 utterance.rate=1;
 utterance.pitch=gender==="female"?1.3:gender==="male"?0.75:1;
@@ -1041,6 +1231,7 @@ if(voice)utterance.voice=voice;
 utterance.onstart=()=>document.getElementById("voiceStatus").textContent="MASTER AI जवाब सुना रहा है...";
 utterance.onend=()=>document.getElementById("voiceStatus").textContent="जवाब पूरा हो गया.";
 utterance.onerror=()=>document.getElementById("voiceStatus").textContent="आवाज़ चलाने में समस्या हुई.";
+
 window.speechSynthesis.speak(utterance);
 }
 
@@ -1060,6 +1251,7 @@ return;
 }
 
 if(recognition)recognition.stop();
+
 recognition=new SpeechRecognition();
 recognition.lang=document.getElementById("voiceLanguage").value;
 recognition.continuous=false;
@@ -1086,8 +1278,9 @@ micButton.disabled=false;
 micButton.textContent="🎤 बोलकर पूछें";
 };
 
-try{recognition.start();}
-catch(e){
+try{
+recognition.start();
+}catch(e){
 status.textContent="माइक्रोफोन शुरू नहीं हो पाया। दोबारा कोशिश करें.";
 micButton.disabled=false;
 micButton.textContent="🎤 बोलकर पूछें";
