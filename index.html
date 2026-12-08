@@ -458,37 +458,57 @@ async function askAI(messages){
 }
 
 /* AI CHAT */
+/* AI CHAT */
 async function chatAnswer(){
  const question=document.getElementById("chatQuestion").value.trim();
  const result=document.getElementById("chatResult");
  const button=document.getElementById("chatButton");
- if(!question){result.textContent="कृपया पहले अपना सवाल लिखें।";return;}
+
+ if(!question){
+  result.textContent="कृपया पहले अपना सवाल लिखें।";
+  return;
+ }
 
  button.disabled=true;
  button.textContent="MASTER AI सोच रहा है...";
  result.textContent="कृपया इंतजार करें...";
 
- const system={content:"You are MASTER AI, a helpful and friendly assistant. Answer accurately and clearly. If the user asks in Hindi or Hinglish, reply in natural Hindi using English letters only (Roman Hindi). Never use Devanagari script. Never add English translations to Hindi replies. If the user asks in English, reply in English."
+ const system={
   role:"system",
-  content:"You are MASTER AI, a helpful and friendly assistant. Answer accurately and clearly. Reply in the same language as the user's question, Hindi or English. Remember previous messages. If asked who created MASTER AI, say MD Aftaf Khan."
+  content:"You are MASTER AI, a helpful and friendly assistant. Answer accurately and clearly. Reply in the same language as the user's question. When the user asks in Hindi, write in Hindi using Devanagari script. Remember previous messages. If asked who created MASTER AI, say MD Aftaf Khan."
  };
 
  try{
-  const answer=await askAI([system,...chatMessages.slice(-30),{role:"user",content:question}]);
-  chatMessages.push({role:"user",content:question},{role:"assistant",content:answer});
-  if(chatMessages.length>100)chatMessages=chatMessages.slice(-100);
+  const answer=await askAI([
+   system,
+   ...chatMessages.slice(-30),
+   {role:"user",content:question}
+  ]);
+
+  chatMessages.push(
+   {role:"user",content:question},
+   {role:"assistant",content:answer}
+  );
+
+  if(chatMessages.length>100){
+   chatMessages=chatMessages.slice(-100);
+  }
+
   saveHistory();
   renderHistory();
   lastAIAnswer=answer;
   result.textContent=answer;
   document.getElementById("chatQuestion").value="";
+
  }catch(e){
   result.textContent="माफ़ कीजिए, AI से कनेक्शन नहीं हो पाया।\n"+e.message;
+
  }finally{
   button.disabled=false;
   button.textContent="Ask MASTER AI";
  }
 }
+ 
 
 /* MULTI PROJECT WORKSPACE */
 function createWorkspace(name){
