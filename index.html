@@ -39,17 +39,12 @@ cursor:pointer;font-size:13px
 nav button:hover,nav button.active{
 background:#35e6d0;color:#061522;border-color:#35e6d0
 }
-#app{
-flex:1;min-height:0;width:100%;height:auto;
-overflow:hidden
-}
+#app{flex:1;min-height:0;width:100%;height:auto;overflow:hidden}
 .page{
 display:none;width:100%;height:100%;min-height:0;
 overflow-y:auto;padding:25px 5%
 }
-.page.active{
-display:flex;flex-direction:column;justify-content:center
-}
+.page.active{display:flex;flex-direction:column;justify-content:center}
 .hero{
 text-align:center;
 background:radial-gradient(circle at top,#14516a 0%,transparent 55%),linear-gradient(135deg,#0a1b30,#07111f);
@@ -145,36 +140,21 @@ background:#071727;border:1px solid #286078;
 border-radius:9px;padding:12px;margin-top:10px;
 color:#c9dce9;font-size:13px
 }
-
-/* CHAT BOX DISPLAY FIX */
 #chat.page.active{
-display:block!important;
-width:100%;height:100%;min-height:0;
-overflow-y:auto;overflow-x:hidden;
-padding:20px 5% 35px;
+display:block!important;width:100%;height:100%;min-height:0;
+overflow-y:auto;overflow-x:hidden;padding:20px 5% 35px
 }
-#chat .section-title{
-display:block;width:100%;text-align:center;
-margin:0 auto 20px
-}
+#chat .section-title{display:block;width:100%;text-align:center;margin:0 auto 20px}
 #chat .chat-box{
-display:block;width:100%;max-width:780px;
-height:auto;min-height:200px;
-margin:0 auto 25px;padding:20px;
-overflow:visible
+display:block;width:100%;max-width:780px;height:auto;min-height:200px;
+margin:0 auto 25px;padding:20px;overflow:visible
 }
-#chatQuestion{
-display:block;width:100%;min-height:90px;
-background:#071727;color:white
-}
+#chatQuestion{display:block;width:100%;min-height:90px;background:#071727;color:white}
 #chat .chat-box>p{display:block;margin-bottom:8px}
-#chat .result,#chat .voice-panel,#chat .history-panel{
-display:block;width:100%;visibility:visible
-}
+#chat .result,#chat .voice-panel,#chat .history-panel{display:block;width:100%;visibility:visible}
 #chat .btn{display:inline-block;visibility:visible}
 #chat .voice-buttons{display:flex;flex-wrap:wrap}
 #chatHistory{display:block}
-
 @media(max-width:700px){
 header{justify-content:center;padding:10px 8px;gap:8px}
 .logo{font-size:21px}
@@ -257,7 +237,6 @@ nav button{font-size:11px;padding:8px 9px}
 <textarea id="chatQuestion" placeholder="अपना सवाल यहाँ लिखें..."></textarea>
 <button class="btn" id="chatButton" onclick="chatAnswer()">Ask MASTER AI</button>
 <div class="result" id="chatResult" aria-live="polite">नमस्ते! मैं MASTER AI हूँ। आप मुझसे कुछ भी पूछ सकते हैं।</div>
-
 <div class="voice-panel">
 <h3>🎙️ MASTER AI Voice Chat</h3>
 <label for="voiceGender">अपनी पसंद की आवाज़ चुनें:</label>
@@ -279,7 +258,6 @@ nav button{font-size:11px;padding:8px 9px}
 </div>
 <p class="voice-status" id="voiceStatus">अपनी आवाज़ चुनें और माइक्रोफोन बटन दबाएँ।</p>
 </div>
-
 <div class="history-panel">
 <div class="history-heading">
 <h3>Chat History</h3>
@@ -295,30 +273,43 @@ nav button{font-size:11px;padding:8px 9px}
 <h2 class="section-title">MASTER AI Coding Assistant</h2>
 <div class="coding-box">
 <p class="coding-description">बताइए आपको क्या बनाना है। MASTER AI आपके लिए पूरा प्रोजेक्ट और कोड तैयार करेगा।</p>
+
 <label for="codingRequest">आप क्या बनाना चाहते हैं?</label>
 <textarea id="codingRequest" placeholder="उदाहरण: एक Calculator वेबसाइट बनाओ या Android Notes App बनाओ।"></textarea>
+
 <label for="projectType">प्रोजेक्ट का प्रकार चुनें:</label>
 <select id="projectType">
 <option value="Website">Website</option>
 <option value="Web App">Web App</option>
 <option value="Android App">Android App (Android Studio Project)</option>
 </select>
+
 <label for="codeLanguage">कोड का प्रकार चुनें:</label>
 <select id="codeLanguage">
 <option value="HTML, CSS and JavaScript">HTML + CSS + JavaScript (Live Preview)</option>
 <option value="Kotlin">Android Kotlin</option>
 <option value="Java">Android Java</option>
 </select>
+
 <div class="coding-actions">
 <button class="btn secondary-btn" id="newCodeButton" type="button" onclick="startNewCode()">🆕 New Code</button>
 <button class="btn" id="generateCodeButton" onclick="generateCode()">✨ Generate Project</button>
 </div>
+
+<h3>📁 My Projects</h3>
+<p class="coding-description">अपने पुराने और नए प्रोजेक्ट यहाँ से खोलें।</p>
+<div class="project-files">
+<label for="workspaceSelect">प्रोजेक्ट चुनें:</label>
+<select id="workspaceSelect" onchange="switchWorkspace()"></select>
+</div>
+
 <h3>पुराने Code में बदलाव करें</h3>
 <p class="coding-description">Editor में अपना पुराना कोड रखें या प्रोजेक्ट Generate करें। फिर बदलाव लिखें।</p>
 <label for="editRequest">क्या बदलाव करना है?</label>
 <textarea id="editRequest" placeholder="उदाहरण: Login Page जोड़ो, Design बदलो या Error ठीक करो।"></textarea>
 <button class="btn" id="editCodeButton" onclick="editExistingCode()">🛠️ Update Existing Project</button>
 <p class="coding-status" id="codingStatus" aria-live="polite">आपका प्रोजेक्ट यहाँ तैयार होगा।</p>
+
 <h3>Project Files</h3>
 <div class="project-files">
 <label for="projectFileSelect">फाइल चुनें:</label>
@@ -326,14 +317,18 @@ nav button{font-size:11px;padding:8px 9px}
 <option value="">अभी कोई फाइल नहीं है</option>
 </select>
 </div>
+
 <h3>Code Editor</h3>
 <textarea id="codeEditor" class="code-editor" spellcheck="false" placeholder="AI का बनाया हुआ कोड यहाँ दिखाई देगा। आप इसे बदल भी सकते हैं।" oninput="saveCurrentProjectFile()"></textarea>
+
 <div class="coding-actions">
 <button class="btn" onclick="runCode()">▶ Run Preview</button>
 <button class="btn secondary-btn" onclick="copyCode()">📋 Copy Code</button>
 <button class="btn secondary-btn" onclick="downloadProject()">⬇ Download Project ZIP</button>
 <button class="btn secondary-btn" onclick="clearCode()">Clear Project</button>
+<button class="btn secondary-btn" onclick="deleteCurrentWorkspace()">🗑️ Delete Project</button>
 </div>
+
 <h3>Live Preview</h3>
 <p class="coding-description">आपकी HTML वेबसाइट का Preview यहाँ दिखाई देगा।</p>
 <iframe id="codePreview" class="preview-frame" title="Coding Live Preview" sandbox="allow-scripts"></iframe>
@@ -385,26 +380,27 @@ nav button{font-size:11px;padding:8px 9px}
 <script>
 const API_URL="https://aftaf-ai.mdaftaf2009.workers.dev/";
 const HISTORY_KEY="aftaf_ai_chat_history";
+const WORKSPACE_KEY="master_ai_coding_projects";
+
 let chatMessages=[];
 let lastAIAnswer="";
 let recognition=null;
 
+let projectFiles={};
+let activeProjectFile="";
+let projectWorkspaces=[];
+let activeWorkspaceId="";
+
 /* PAGE SWITCHING */
 function showPage(pageId,button){
 const page=document.getElementById(pageId);
-if(!page){console.error("Page not found:",pageId);return;}
+if(!page)return;
 
-document.querySelectorAll(".page").forEach(p=>{
-p.classList.remove("active");
-});
-
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 page.classList.add("active");
 page.scrollTop=0;
 
-document.querySelectorAll("nav button").forEach(b=>{
-b.classList.remove("active");
-});
-
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
 const navButton=button||document.querySelector('nav button[onclick*="'+pageId+'"]');
 if(navButton)navButton.classList.add("active");
 
@@ -426,9 +422,8 @@ chatMessages=saved.filter(m=>m&&["user","assistant"].includes(m.role)&&typeof m.
 }catch(e){chatMessages=[];}
 
 function saveHistory(){
-try{
-localStorage.setItem(HISTORY_KEY,JSON.stringify(chatMessages));
-}catch(e){console.error("History save error",e);}
+try{localStorage.setItem(HISTORY_KEY,JSON.stringify(chatMessages));}
+catch(e){console.error("History save error",e);}
 }
 
 function renderHistory(){
@@ -491,11 +486,7 @@ async function chatAnswer(){
 const question=document.getElementById("chatQuestion").value.trim();
 const result=document.getElementById("chatResult");
 const button=document.getElementById("chatButton");
-
-if(!question){
-result.textContent="कृपया पहले अपना सवाल लिखें।";
-return;
-}
+if(!question){result.textContent="कृपया पहले अपना सवाल लिखें।";return;}
 
 button.disabled=true;
 button.textContent="MASTER AI सोच रहा है...";
@@ -507,19 +498,9 @@ content:"You are MASTER AI, a helpful and friendly assistant. Answer accurately 
 };
 
 try{
-const answer=await askAI([
-system,
-...chatMessages.slice(-30),
-{role:"user",content:question}
-]);
-
-chatMessages.push(
-{role:"user",content:question},
-{role:"assistant",content:answer}
-);
-
+const answer=await askAI([system,...chatMessages.slice(-30),{role:"user",content:question}]);
+chatMessages.push({role:"user",content:question},{role:"assistant",content:answer});
 if(chatMessages.length>100)chatMessages=chatMessages.slice(-100);
-
 saveHistory();
 renderHistory();
 lastAIAnswer=answer;
@@ -534,10 +515,150 @@ button.textContent="Ask MASTER AI";
 }
 }
 
-/* CODING PROJECT SYSTEM */
-let projectFiles={};
-let activeProjectFile="";
+/* MULTI PROJECT WORKSPACE SYSTEM */
+function createWorkspace(name){
+return{
+id:"project_"+Date.now()+"_"+Math.random().toString(36).slice(2,8),
+name:name||"New Project",
+files:{},
+activeFile:""
+};
+}
 
+function saveWorkspaceState(){
+const workspace=projectWorkspaces.find(p=>p.id===activeWorkspaceId);
+
+if(workspace){
+workspace.files={...projectFiles};
+workspace.activeFile=activeProjectFile;
+}
+
+try{
+localStorage.setItem(WORKSPACE_KEY,JSON.stringify(projectWorkspaces));
+}catch(e){
+const status=document.getElementById("codingStatus");
+if(status)status.textContent="प्रोजेक्ट सेव नहीं हो पाया। Browser Storage भर सकती है। ZIP डाउनलोड करके सुरक्षित रखें।";
+}
+
+renderWorkspaceList();
+}
+
+function renderWorkspaceList(){
+const select=document.getElementById("workspaceSelect");
+if(!select)return;
+
+select.innerHTML="";
+
+projectWorkspaces.forEach(project=>{
+select.add(new Option(project.name,project.id));
+});
+
+select.value=activeWorkspaceId;
+}
+
+function switchWorkspace(){
+saveCurrentProjectFile();
+
+const select=document.getElementById("workspaceSelect");
+const selected=projectWorkspaces.find(p=>p.id===select.value);
+
+if(!selected)return;
+
+activeWorkspaceId=selected.id;
+projectFiles={...selected.files};
+activeProjectFile=selected.activeFile||"";
+
+renderProjectFiles(activeProjectFile);
+document.getElementById("codePreview").srcdoc="";
+document.getElementById("codingStatus").textContent="प्रोजेक्ट खुल गया: "+selected.name;
+renderWorkspaceList();
+}
+
+function initializeWorkspaces(){
+try{
+const saved=JSON.parse(localStorage.getItem(WORKSPACE_KEY)||"[]");
+if(Array.isArray(saved)){
+projectWorkspaces=saved.filter(p=>
+p&&typeof p.id==="string"&&
+typeof p.name==="string"&&
+p.files&&typeof p.files==="object"
+);
+}
+}catch(e){projectWorkspaces=[];}
+
+if(!projectWorkspaces.length){
+const first=createWorkspace("My First Project");
+projectWorkspaces.push(first);
+}
+
+activeWorkspaceId=projectWorkspaces[0].id;
+projectFiles={...projectWorkspaces[0].files};
+activeProjectFile=projectWorkspaces[0].activeFile||"";
+
+renderWorkspaceList();
+renderProjectFiles(activeProjectFile);
+saveWorkspaceState();
+}
+
+function startNewCode(){
+saveCurrentProjectFile();
+
+const projectType=document.getElementById("projectType").value;
+const language=document.getElementById("codeLanguage").value;
+
+const projectName=prompt("नए प्रोजेक्ट का नाम लिखें:","My New Project");
+if(projectName===null)return;
+
+const filename=projectType==="Android App"
+?(language==="Java"
+?"app/src/main/java/com/masterai/app/MainActivity.java"
+:"app/src/main/java/com/masterai/app/MainActivity.kt")
+:"index.html";
+
+const newProject=createWorkspace(projectName.trim()||"New Project");
+newProject.files[filename]="";
+newProject.activeFile=filename;
+
+projectWorkspaces.push(newProject);
+activeWorkspaceId=newProject.id;
+projectFiles={...newProject.files};
+activeProjectFile=filename;
+
+document.getElementById("codingRequest").value="";
+document.getElementById("editRequest").value="";
+document.getElementById("codePreview").srcdoc="";
+
+renderProjectFiles(filename);
+saveWorkspaceState();
+
+document.getElementById("codingStatus").textContent=
+"नया प्रोजेक्ट तैयार है। आपका पुराना प्रोजेक्ट सुरक्षित है।";
+document.getElementById("codeEditor").focus();
+}
+
+function deleteCurrentWorkspace(){
+if(projectWorkspaces.length<=1){
+alert("कम से कम एक प्रोजेक्ट रखना जरूरी है।");
+return;
+}
+
+const current=projectWorkspaces.find(p=>p.id===activeWorkspaceId);
+if(!confirm('क्या आप "'+(current?.name||"इस प्रोजेक्ट")+'" को Delete करना चाहते हैं?'))return;
+
+projectWorkspaces=projectWorkspaces.filter(p=>p.id!==activeWorkspaceId);
+
+const next=projectWorkspaces[0];
+activeWorkspaceId=next.id;
+projectFiles={...next.files};
+activeProjectFile=next.activeFile||"";
+
+renderProjectFiles(activeProjectFile);
+document.getElementById("codePreview").srcdoc="";
+saveWorkspaceState();
+document.getElementById("codingStatus").textContent="प्रोजेक्ट Delete कर दिया गया।";
+}
+
+/* PROJECT FILES */
 function cleanCode(text){
 return String(text||"").trim()
 .replace(/^```[a-zA-Z0-9_-]*\s*/,"")
@@ -548,6 +669,7 @@ function saveCurrentProjectFile(){
 if(activeProjectFile){
 projectFiles[activeProjectFile]=document.getElementById("codeEditor").value;
 }
+saveWorkspaceState();
 }
 
 function switchProjectFile(){
@@ -555,6 +677,7 @@ saveCurrentProjectFile();
 const select=document.getElementById("projectFileSelect");
 activeProjectFile=select.value;
 document.getElementById("codeEditor").value=activeProjectFile?(projectFiles[activeProjectFile]||""):"";
+saveWorkspaceState();
 }
 
 function renderProjectFiles(preferred){
@@ -566,6 +689,7 @@ if(!names.length){
 select.add(new Option("अभी कोई फाइल नहीं है",""));
 activeProjectFile="";
 document.getElementById("codeEditor").value="";
+saveWorkspaceState();
 return;
 }
 
@@ -576,6 +700,7 @@ activeProjectFile=names.includes(preferred)?preferred:
 
 select.value=activeProjectFile;
 document.getElementById("codeEditor").value=projectFiles[activeProjectFile]||"";
+saveWorkspaceState();
 }
 
 function parseProjectResponse(answer,projectType,language){
@@ -611,29 +736,6 @@ files[filename]=raw;
 return files;
 }
 
-/* NEW CODE */
-function startNewCode(){
-const projectType=document.getElementById("projectType").value;
-const language=document.getElementById("codeLanguage").value;
-let filename="index.html";
-
-if(projectType==="Android App"){
-filename=language==="Java"?
-"app/src/main/java/com/masterai/app/MainActivity.java":
-"app/src/main/java/com/masterai/app/MainActivity.kt";
-}
-
-projectFiles={};
-activeProjectFile="";
-document.getElementById("codingRequest").value="";
-document.getElementById("editRequest").value="";
-document.getElementById("codePreview").srcdoc="";
-projectFiles[filename]="";
-renderProjectFiles(filename);
-document.getElementById("codingStatus").textContent="नया Code Editor तैयार है। अब नीचे Editor में अपना नया कोड लिखें।";
-document.getElementById("codeEditor").focus();
-}
-
 /* GENERATE PROJECT */
 async function generateCode(){
 const request=document.getElementById("codingRequest").value.trim();
@@ -642,10 +744,7 @@ const language=document.getElementById("codeLanguage").value;
 const status=document.getElementById("codingStatus");
 const button=document.getElementById("generateCodeButton");
 
-if(!request){
-status.textContent="पहले बताइए कि आपको क्या बनाना है।";
-return;
-}
+if(!request){status.textContent="पहले बताइए कि आपको क्या बनाना है।";return;}
 
 button.disabled=true;
 button.textContent="प्रोजेक्ट बनाया जा रहा है...";
@@ -673,6 +772,7 @@ const answer=await askAI([
 
 projectFiles=parseProjectResponse(answer,projectType,language);
 renderProjectFiles();
+saveWorkspaceState();
 status.textContent="प्रोजेक्ट तैयार है! फाइल चुनें या Download Project ZIP दबाएँ।";
 
 if(projectType!=="Android App")runCode();
@@ -699,9 +799,9 @@ if(!Object.keys(projectFiles).length){
 const current=document.getElementById("codeEditor").value.trim();
 
 if(current){
-const name=projectType==="Android App"?
-(language==="Java"?"MainActivity.java":"MainActivity.kt"):
-"index.html";
+const name=projectType==="Android App"
+?(language==="Java"?"MainActivity.java":"MainActivity.kt")
+:"index.html";
 projectFiles[name]=current;
 renderProjectFiles(name);
 }else{
@@ -710,10 +810,7 @@ return;
 }
 }
 
-if(!instruction){
-status.textContent="बताइए कि प्रोजेक्ट में क्या बदलाव करना है।";
-return;
-}
+if(!instruction){status.textContent="बताइए कि प्रोजेक्ट में क्या बदलाव करना है।";return;}
 
 button.disabled=true;
 button.textContent="प्रोजेक्ट Update हो रहा है...";
@@ -733,6 +830,7 @@ const answer=await askAI([
 
 projectFiles=parseProjectResponse(answer,projectType,language);
 renderProjectFiles();
+saveWorkspaceState();
 status.textContent="पूरा प्रोजेक्ट Update हो गया! ZIP डाउनलोड करके सुरक्षित रखें।";
 
 if(projectType!=="Android App")runCode();
@@ -757,16 +855,12 @@ return;
 }
 
 let html=projectFiles["index.html"];
-
 if(!html){
 const htmlFile=Object.keys(projectFiles).find(name=>name.toLowerCase().endsWith(".html"));
 if(htmlFile)html=projectFiles[htmlFile];
 }
 
-if(!html){
-status.textContent="इस प्रोजेक्ट में HTML फाइल नहीं मिली।";
-return;
-}
+if(!html){status.textContent="इस प्रोजेक्ट में HTML फाइल नहीं मिली।";return;}
 
 document.getElementById("codePreview").srcdoc=html;
 status.textContent="Preview अपडेट हो गया है।";
@@ -778,10 +872,7 @@ saveCurrentProjectFile();
 const code=document.getElementById("codeEditor").value;
 const status=document.getElementById("codingStatus");
 
-if(!code.trim()){
-status.textContent="कॉपी करने के लिए कोई कोड नहीं है।";
-return;
-}
+if(!code.trim()){status.textContent="कॉपी करने के लिए कोई कोड नहीं है।";return;}
 
 try{
 await navigator.clipboard.writeText(code);
@@ -800,10 +891,7 @@ saveCurrentProjectFile();
 const status=document.getElementById("codingStatus");
 const names=Object.keys(projectFiles);
 
-if(!names.length){
-status.textContent="पहले प्रोजेक्ट Generate करें।";
-return;
-}
+if(!names.length){status.textContent="पहले प्रोजेक्ट Generate करें।";return;}
 
 if(typeof JSZip==="undefined"){
 status.textContent="ZIP सुविधा लोड नहीं हुई। इंटरनेट कनेक्शन जाँचें और पेज Reload करें।";
@@ -813,21 +901,20 @@ return;
 try{
 status.textContent="आपका Project ZIP तैयार हो रहा है...";
 const zip=new JSZip();
-
 names.forEach(path=>zip.file(path,projectFiles[path]));
 
 const blob=await zip.generateAsync({type:"blob"});
 const url=URL.createObjectURL(blob);
 const link=document.createElement("a");
-
 link.href=url;
-link.download=(document.getElementById("projectType").value==="Android App"?
-"MASTER-AI-Android-Project":"MASTER-AI-Web-Project")+".zip";
 
+const current=projectWorkspaces.find(p=>p.id===activeWorkspaceId);
+const safeName=(current?.name||"MASTER-AI-Project").replace(/[^a-z0-9-_]/gi,"-");
+
+link.download=safeName+".zip";
 document.body.appendChild(link);
 link.click();
 link.remove();
-
 setTimeout(()=>URL.revokeObjectURL(url),1500);
 status.textContent="Project ZIP डाउनलोड शुरू हो गया।";
 }catch(e){
@@ -836,12 +923,15 @@ status.textContent="ZIP बनाने में समस्या आई: "+e
 }
 
 function clearCode(){
+if(!confirm("क्या आप इस प्रोजेक्ट की सभी फाइलें साफ करना चाहते हैं?"))return;
+
 projectFiles={};
 activeProjectFile="";
 renderProjectFiles();
 document.getElementById("codePreview").srcdoc="";
-document.getElementById("codingStatus").textContent="पूरा Project और Preview साफ कर दिए गए हैं।";
+document.getElementById("codingStatus").textContent="इस प्रोजेक्ट की फाइलें साफ कर दी गई हैं।";
 document.getElementById("editRequest").value="";
+saveWorkspaceState();
 }
 
 /* STUDENT MODE */
@@ -854,7 +944,7 @@ const result=document.getElementById("studyResult");
 const button=document.getElementById("studyButton");
 
 if(!studentClass||!question){
-result.textContent="कृपया अपनी Class चुनें और सवाल लिखें।";
+result.textContent="कृपया अपनी Class चुनें और सवाल लिखें.";
 return;
 }
 
@@ -889,9 +979,9 @@ const matching=voices.filter(v=>v.lang.toLowerCase().startsWith(prefix));
 
 if(gender==="default")return matching[0]||voices[0]||null;
 
-const keywords=gender==="female"?
-["female","woman","girl","svara","swara","heera","veena"]:
-["male","man","boy","madhur","rishi"];
+const keywords=gender==="female"
+?["female","woman","girl","svara","swara","heera","veena"]
+:["male","man","boy","madhur","rishi"];
 
 const preferred=matching.find(v=>keywords.some(word=>v.name.toLowerCase().includes(word)));
 return preferred||matching[0]||voices[0]||null;
@@ -899,20 +989,17 @@ return preferred||matching[0]||voices[0]||null;
 
 function speakLastAnswer(){
 if(!lastAIAnswer){
-document.getElementById("voiceStatus").textContent="पहले AI से कोई सवाल पूछें।";
+document.getElementById("voiceStatus").textContent="पहले AI से कोई सवाल पूछें.";
 return;
 }
-
 if(!("speechSynthesis" in window)){
-document.getElementById("voiceStatus").textContent="आपका ब्राउज़र Voice Output सपोर्ट नहीं करता।";
+document.getElementById("voiceStatus").textContent="आपका ब्राउज़र Voice Output सपोर्ट नहीं करता.";
 return;
 }
 
 stopSpeaking();
-
 const utterance=new SpeechSynthesisUtterance(lastAIAnswer);
 const gender=document.getElementById("voiceGender").value;
-
 utterance.lang=document.getElementById("voiceLanguage").value;
 utterance.rate=1;
 utterance.pitch=gender==="female"?1.3:gender==="male"?0.75:1;
@@ -921,9 +1008,8 @@ const voice=getSelectedVoice();
 if(voice)utterance.voice=voice;
 
 utterance.onstart=()=>document.getElementById("voiceStatus").textContent="MASTER AI जवाब सुना रहा है...";
-utterance.onend=()=>document.getElementById("voiceStatus").textContent="जवाब पूरा हो गया।";
-utterance.onerror=()=>document.getElementById("voiceStatus").textContent="आवाज़ चलाने में समस्या हुई।";
-
+utterance.onend=()=>document.getElementById("voiceStatus").textContent="जवाब पूरा हो गया.";
+utterance.onerror=()=>document.getElementById("voiceStatus").textContent="आवाज़ चलाने में समस्या हुई.";
 window.speechSynthesis.speak(utterance);
 }
 
@@ -938,19 +1024,18 @@ const status=document.getElementById("voiceStatus");
 const micButton=document.getElementById("micButton");
 
 if(!SpeechRecognition){
-status.textContent="आपका ब्राउज़र Voice Input सपोर्ट नहीं करता। Chrome में कोशिश करें।";
+status.textContent="आपका ब्राउज़र Voice Input सपोर्ट नहीं करता। Chrome में कोशिश करें.";
 return;
 }
 
 if(recognition)recognition.stop();
-
 recognition=new SpeechRecognition();
 recognition.lang=document.getElementById("voiceLanguage").value;
 recognition.continuous=false;
 recognition.interimResults=false;
 
 recognition.onstart=()=>{
-status.textContent="🎤 सुन रहा हूँ... अब अपना सवाल बोलिए।";
+status.textContent="🎤 सुन रहा हूँ... अब अपना सवाल बोलिए.";
 micButton.disabled=true;
 micButton.textContent="सुन रहा हूँ...";
 };
@@ -962,7 +1047,7 @@ chatAnswer();
 };
 
 recognition.onerror=event=>{
-status.textContent="माइक्रोफोन में समस्या: "+event.error+". माइक्रोफोन की अनुमति जाँचें।";
+status.textContent="माइक्रोफोन में समस्या: "+event.error+". माइक्रोफोन की अनुमति जाँचें.";
 };
 
 recognition.onend=()=>{
@@ -970,10 +1055,9 @@ micButton.disabled=false;
 micButton.textContent="🎤 बोलकर पूछें";
 };
 
-try{
-recognition.start();
-}catch(e){
-status.textContent="माइक्रोफोन शुरू नहीं हो पाया। दोबारा कोशिश करें।";
+try{recognition.start();}
+catch(e){
+status.textContent="माइक्रोफोन शुरू नहीं हो पाया। दोबारा कोशिश करें.";
 micButton.disabled=false;
 micButton.textContent="🎤 बोलकर पूछें";
 }
@@ -989,16 +1073,16 @@ language.innerHTML='<option value="Kotlin">Android Kotlin</option><option value=
 language.innerHTML='<option value="HTML, CSS and JavaScript">HTML + CSS + JavaScript (Live Preview)</option>';
 }
 
-document.getElementById("codingStatus").textContent="अब "+this.value+" के लिए प्रोजेक्ट तैयार होगा।";
+document.getElementById("codingStatus").textContent="अब "+this.value+" के लिए प्रोजेक्ट तैयार होगा.";
 });
 
 /* INITIAL SETUP */
-const initialProjectType=document.getElementById("projectType");
-
-if(initialProjectType.value!=="Android App"){
-document.getElementById("codeLanguage").innerHTML='<option value="HTML, CSS and JavaScript">HTML + CSS + JavaScript (Live Preview)</option>';
+if(document.getElementById("projectType").value!=="Android App"){
+document.getElementById("codeLanguage").innerHTML=
+'<option value="HTML, CSS and JavaScript">HTML + CSS + JavaScript (Live Preview)</option>';
 }
 
+initializeWorkspaces();
 renderHistory();
 
 if("speechSynthesis" in window){
