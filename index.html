@@ -16,11 +16,11 @@ header{flex-shrink:0;min-height:75px;background:#0a192b;padding:12px 4%;display:
 .logo{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:bold;color:#35e6d0;text-shadow:0 0 15px #16bdb5;white-space:nowrap}
 .brand-mark{width:43px;height:43px;filter:drop-shadow(0 0 9px #35e6d0)}
 nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-nav button{display:inline-flex;align-items:center;justify-content:center;min-height:38px;white-space:nowrap;flex:0 0 auto;background:#102a40;color:#eaf7ff;border:1px solid #20536a;padding:10px 12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13px}
+nav button{min-height:38px;background:#102a40;color:#eaf7ff;border:1px solid #20536a;padding:10px 12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13px}
 nav button:hover,nav button.active{background:#35e6d0;color:#061522;border-color:#35e6d0}
 #app{flex:1;min-height:0;width:100%;overflow:hidden}
 .page{display:none;width:100%;height:100%;min-height:0;overflow-y:auto;padding:25px 5%}
-.page.active{display:flex;flex-direction:column;justify-content:flex-start}
+.page.active{display:flex;flex-direction:column}
 .page.hero.active{justify-content:center}
 .hero{text-align:center;background:radial-gradient(circle at top,#14516a 0%,transparent 55%),linear-gradient(135deg,#0a1b30,#07111f);align-items:center}
 .hero h1{font-size:clamp(35px,6vw,60px);color:#35e6d0;margin-bottom:15px;text-shadow:0 0 25px #159bba}
@@ -54,7 +54,7 @@ footer{text-align:center;background:#0a1b2d;padding:12px;color:#a8c2d1;border-to
 .coding-description{color:#b9cfdd;font-size:14px;margin-bottom:10px}
 .code-editor{min-height:260px;font-family:Consolas,monospace;font-size:13px;line-height:1.5;white-space:pre;overflow:auto;resize:vertical;background:#050e19;color:#9fffe9;border:1px solid #286078}
 .preview-frame{width:100%;height:350px;background:white;border:2px solid #286078;border-radius:10px;margin-top:10px}
-.coding-status{color:#a8c2d1;font-size:13px;margin-top:8px;white-space:pre-wrap}
+.coding-status{color:#a8c2d1;font-size:13px;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
 .code-note{font-size:12px;color:#a8c2d1;margin-top:8px}
 .project-files{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
 .project-files label{color:#b9cfdd;font-size:13px}
@@ -64,14 +64,9 @@ footer{text-align:center;background:#0a1b2d;padding:12px;color:#a8c2d1;border-to
 #chat .section-title{display:block;width:100%;text-align:center;margin:0 auto 20px}
 #chat .chat-box{display:block;width:100%;max-width:780px;margin:0 auto 25px;padding:20px;overflow:visible}
 #chatQuestion{display:block;width:100%;min-height:90px;background:#071727;color:white}
-#chat .chat-box>p{display:block;margin-bottom:8px}
-#chat .result,#chat .voice-panel,#chat .history-panel{display:block;width:100%;visibility:visible}
-#chat .btn{display:inline-block;visibility:visible}
-#chat .voice-buttons{display:flex;flex-wrap:wrap}
-#chatHistory{display:block}
+#chat .result,#chat .voice-panel,#chat .history-panel{display:block;width:100%}
 #coding{overflow-y:auto;overflow-x:hidden}
-#coding .coding-box{flex-shrink:0}
-#newCodeButton{display:inline-flex;align-items:center;justify-content:center;visibility:visible;opacity:1}
+#newCodeButton{display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:700px){
 header{justify-content:center;padding:10px 8px;gap:8px}
 .logo{font-size:21px}
@@ -150,6 +145,7 @@ nav button{font-size:11px;padding:8px 9px}
 <textarea id="chatQuestion" placeholder="अपना सवाल यहाँ लिखें..."></textarea>
 <button class="btn" id="chatButton" onclick="chatAnswer()">Ask MASTER AI</button>
 <div class="result" id="chatResult" aria-live="polite">नमस्ते! मैं MASTER AI हूँ। आप मुझसे कुछ भी पूछ सकते हैं।</div>
+
 <div class="voice-panel">
 <h3>🎙️ MASTER AI Voice Chat</h3>
 <label for="voiceGender">अपनी पसंद की आवाज़ चुनें:</label>
@@ -171,6 +167,7 @@ nav button{font-size:11px;padding:8px 9px}
 </div>
 <p class="voice-status" id="voiceStatus">अपनी आवाज़ चुनें और माइक्रोफोन बटन दबाएँ।</p>
 </div>
+
 <div class="history-panel">
 <div class="history-heading">
 <h3>Chat History</h3>
@@ -224,7 +221,7 @@ nav button{font-size:11px;padding:8px 9px}
 <h3>Project Files</h3>
 <div class="project-files">
 <label for="projectFileSelect">फाइल चुनें:</label>
-<select id="projectFileSelect" onchange="switchProjectFile">
+<select id="projectFileSelect" onchange="switchProjectFile()">
 <option value="">अभी कोई फाइल नहीं है</option>
 </select>
 </div>
@@ -527,10 +524,11 @@ function deleteCurrentWorkspace(){
 }
 
 /* PROJECT FILES */
-function cleanCode(text){
- return String(text||"").trim()
-  .replace(/^```[a-zA-Z0-9_-]*\s*/,"")
-  .replace(/\s*```$/,"").trim();
+function cleanCode(value){
+ let text=String(value||"").trim();
+ text=text.replace(/^```(?:html|json|javascript|js|css|xml|kotlin|java)?\s*/i,"");
+ text=text.replace(/\s*```$/,"");
+ return text.trim();
 }
 
 function saveCurrentProjectFile(){
@@ -566,11 +564,20 @@ function renderProjectFiles(preferred){
  saveWorkspaceState();
 }
 
-/* STRICT PROJECT RESPONSE PARSER */
-function parseProjectResponse(answer){
- let raw=cleanCode(answer);
- let parsed=null;
+/* AI PROJECT RESPONSE PARSER */
+function parseProjectResponse(answer,projectType){
+ const raw=cleanCode(answer);
 
+ // Website के लिए AI से सीधे HTML लिया जाता है।
+ // इससे JSON में पूरा HTML escape करने की जरूरत नहीं पड़ती।
+ if(projectType!=="Android App" && raw.toLowerCase().startsWith("<!doctype html") && raw.toLowerCase().includes("</html>")){
+  return {"index.html":raw};
+ }
+ if(projectType!=="Android App" && raw.toLowerCase().startsWith("<html") && raw.toLowerCase().includes("</html>")){
+  return {"index.html":raw};
+ }
+
+ let parsed=null;
  try{
   parsed=JSON.parse(raw);
  }catch(e){
@@ -580,7 +587,7 @@ function parseProjectResponse(answer){
    try{parsed=JSON.parse(raw.slice(first,last+1));}
    catch(error){throw new Error("AI का JSON अधूरा या गलत है। प्रोजेक्ट सेव नहीं किया गया। दोबारा Generate करें।");}
   }else{
-   throw new Error("AI ने सही JSON फॉर्मेट नहीं दिया। प्रोजेक्ट सेव नहीं किया गया।");
+   throw new Error("AI ने सही HTML या JSON फॉर्मेट नहीं दिया। प्रोजेक्ट सेव नहीं किया गया।");
   }
  }
 
@@ -621,7 +628,6 @@ async function generateCode(){
  status.textContent="MASTER AI पूरा प्रोजेक्ट तैयार कर रहा है...";
 
  let prompt;
-
  if(projectType==="Android App"){
   prompt=`Create a complete Android Studio project using ${language}.
 User request: ${request}
@@ -634,26 +640,25 @@ Return ONLY valid JSON:
 {"files":[{"path":"relative/file/path","content":"complete file content"}]}
 Escape newlines and quotation marks correctly. No Markdown fences or explanations.`;
  }else{
-  prompt=`Create a complete, working, responsive ${projectType} using HTML, CSS and JavaScript.
+  prompt=`Create one complete, working, responsive ${projectType} using HTML, CSS and JavaScript.
 User request: ${request}
 Requirements:
-- Create index.html, style.css and script.js as needed.
-- Link local files correctly.
+- Put all HTML, CSS and JavaScript inside ONE complete index.html file.
+- Use internal <style> and <script> tags.
 - Make the design modern, attractive and mobile responsive.
 - Make all buttons and features work.
 - Include complete compact code. No placeholders.
-Return ONLY valid JSON:
-{"files":[{"path":"index.html","content":"complete HTML code"},{"path":"style.css","content":"complete CSS code"},{"path":"script.js","content":"complete JavaScript code"}]}
-Escape newlines and quotation marks correctly. No Markdown fences or explanations.`;
+- Include <!DOCTYPE html>, <html>, <head>, <body> and closing tags.
+Return ONLY the complete HTML code. No Markdown fences and no explanations.`;
  }
 
  try{
   const answer=await askAI([
-   {role:"system",content:"You are MASTER AI Coding Assistant. Create complete, functional and compact projects. Return ONLY valid JSON with a files array. Never return placeholders or explanations."},
+   {role:"system",content:"You are MASTER AI Coding Assistant. Create complete, functional and compact projects. For Website and Web App, return one complete HTML document only. For Android, return valid JSON with a files array. Never return placeholders or explanations."},
    {role:"user",content:prompt}
   ]);
 
-  const newFiles=parseProjectResponse(answer);
+  const newFiles=parseProjectResponse(answer,projectType);
   projectFiles=newFiles;
   activeProjectFile="";
   renderProjectFiles();
@@ -700,8 +705,9 @@ async function editExistingCode(){
   files:Object.entries(projectFiles).map(([path,content])=>({path,content}))
  });
 
- const prompt=`Modify the complete existing project according to the requested changes.
-Project type: ${projectType}
+ let prompt;
+ if(projectType==="Android App"){
+  prompt=`Modify the complete existing Android project according to the requested changes.
 Language: ${language}
 Existing project JSON:
 ${existing}
@@ -711,18 +717,32 @@ Requirements:
 - Preserve all existing working features.
 - Do not remove features unless explicitly requested.
 - Return the COMPLETE updated project, not a patch.
-- Include every required project file.
-- Use relative file paths and complete code.
+- Include every required project file with complete code.
 Return ONLY valid JSON:
 {"files":[{"path":"relative/file/path","content":"complete file content"}]}
 Escape newlines and quotation marks correctly. No Markdown fences or explanations.`;
+ }else{
+  prompt=`Update this existing website according to the requested changes.
+Existing project files:
+${existing}
+Requested changes:
+${instruction}
+Requirements:
+- Preserve all existing working features.
+- Do not remove features unless explicitly requested.
+- Return one complete HTML document.
+- Put all CSS and JavaScript inside the HTML file.
+- Include complete HTML, CSS and JavaScript. No placeholders.
+Return ONLY the complete HTML code. No Markdown fences or explanations.`;
+ }
 
  try{
   const answer=await askAI([
-   {role:"system",content:"You are MASTER AI project editor. Preserve existing features. Return complete, valid JSON with all project files. Never return a patch or incomplete JSON."},
+   {role:"system",content:"You are MASTER AI project editor. Preserve existing features. For website updates return one complete HTML document. For Android updates return complete valid JSON with all project files. Never return a patch or incomplete code."},
    {role:"user",content:prompt}
   ]);
-  const updatedFiles=parseProjectResponse(answer);
+
+  const updatedFiles=parseProjectResponse(answer,projectType);
   projectFiles=updatedFiles;
   activeProjectFile="";
   renderProjectFiles();
@@ -743,10 +763,9 @@ function findProjectFile(reference){
  let path=reference.trim();
  try{path=decodeURIComponent(path);}catch(e){}
  path=path.split("?")[0].split("#")[0].replace(/\\/g,"/");
- path=path.replace(/^\.?\//,"/");
- path=path.replace(/^\/+/,"");
+ path=path.replace(/^\.?\//,"").replace(/^\/+/,"");
 
- if(projectFiles[path]!==undefined)return projectFiles[path];
+ if(Object.prototype.hasOwnProperty.call(projectFiles,path))return projectFiles[path];
 
  const baseName=path.split("/").pop();
  const matchingPath=Object.keys(projectFiles).find(filePath=>
@@ -755,11 +774,11 @@ function findProjectFile(reference){
  return matchingPath?projectFiles[matchingPath]:null;
 }
 
-/* FIXED PREVIEW BUILDER */
+/* PREVIEW BUILDER: LOCAL CSS AND JS */
 function buildPreviewHTML(sourceHTML){
  let html=sourceHTML;
 
- // Local CSS files को style tag में बदलें
+ // Local CSS files को inline style में बदलें।
  html=html.replace(/<link\b[^>]*>/gi,tag=>{
   const relMatch=tag.match(/\brel\s*=\s*["']?([^"'\s>]+)/i);
   const hrefMatch=tag.match(/\bhref\s*=\s*["']([^"']+)["']/i);
@@ -767,16 +786,18 @@ function buildPreviewHTML(sourceHTML){
   if(!relMatch||!hrefMatch)return tag;
   if(!relMatch[1].toLowerCase().includes("stylesheet"))return tag;
 
-  const css=findProjectFile(hrefMatch[1]);
+  const href=hrefMatch[1];
+  if(/^(https?:)?\/\//i.test(href)||href.startsWith("data:"))return tag;
+
+  const css=findProjectFile(href);
   if(css===null)return tag;
 
-  const safeCSS=css.replace(/<\/style/gi,"<\\/style");
-  return "<style>\n"+safeCSS+"\n</style>";
+  return "<style>\n"+css.replace(/<\/style/gi,"<\\/style")+"\n</style>";
  });
 
- // Local JavaScript files को inline करें
+ // Local JavaScript files को inline करें।
  html=html.replace(
-  /<script\b([^>]*)\bsrc\s*=\s*(["'])(.*?)\2([^>]*)>\s*<\/script>/gi,
+  /<script\b([^>]*?)\bsrc\s*=\s*(["'])(.*?)\2([^>]*)>\s*<\/script>/gi,
   (match,before,quote,src,after)=>{
    if(/^(https?:)?\/\//i.test(src)||src.startsWith("data:"))return match;
 
@@ -785,8 +806,6 @@ function buildPreviewHTML(sourceHTML){
 
    const attributes=(before+" "+after).replace(/\s+/g," ").trim();
    const safeJS=js.replace(/<\/script/gi,"<\\/script");
-
-   // इस तरह closing tag बनाने से मुख्य script बंद नहीं होगा
    const closingScript="<"+"/script";
 
    return "<script"+(attributes?" "+attributes:"")+">\n"+safeJS+"\n"+closingScript;
@@ -835,7 +854,7 @@ async function copyCode(){
  }catch(e){
   const editor=document.getElementById("codeEditor");
   editor.select();
-  document.execCommand("copy");
+  try{document.execCommand("copy");}catch(error){}
   status.textContent="कोड कॉपी करने की कोशिश की गई।";
  }
 }
@@ -969,7 +988,10 @@ function startVoiceInput(){
   return;
  }
 
- if(recognition)recognition.stop();
+ if(recognition){
+  try{recognition.stop();}catch(e){}
+ }
+
  recognition=new SpeechRecognition();
  recognition.lang=document.getElementById("voiceLanguage").value;
  recognition.continuous=false;
