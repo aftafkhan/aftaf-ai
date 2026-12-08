@@ -10,162 +10,68 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{
-width:100%;height:100%;overflow:hidden;
-font-family:Arial,sans-serif;background:#07111f;
-color:#f4f8ff;line-height:1.5
-}
+html,body{width:100%;height:100%;overflow:hidden;font-family:Arial,sans-serif;background:#07111f;color:#f4f8ff;line-height:1.5}
 body{display:flex;flex-direction:column}
-header{
-flex-shrink:0;min-height:75px;background:#0a192b;
-padding:12px 4%;display:flex;justify-content:space-between;
-align-items:center;flex-wrap:wrap;gap:12px;
-border-bottom:1px solid #16465b;position:relative;z-index:10
-}
-.logo{
-display:flex;align-items:center;gap:10px;font-size:25px;
-font-weight:bold;color:#35e6d0;
-text-shadow:0 0 15px #16bdb5;white-space:nowrap
-}
+header{flex-shrink:0;min-height:75px;background:#0a192b;padding:12px 4%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1px solid #16465b;position:relative;z-index:10}
+.logo{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:bold;color:#35e6d0;text-shadow:0 0 15px #16bdb5;white-space:nowrap}
 .brand-mark{width:43px;height:43px;filter:drop-shadow(0 0 9px #35e6d0)}
 nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-nav button{
-display:inline-flex;align-items:center;justify-content:center;
-min-height:38px;white-space:nowrap;flex:0 0 auto;
-background:#102a40;color:#eaf7ff;border:1px solid #20536a;
-padding:10px 12px;border-radius:8px;font-weight:bold;
-cursor:pointer;font-size:13px
-}
-nav button:hover,nav button.active{
-background:#35e6d0;color:#061522;border-color:#35e6d0
-}
-#app{flex:1;min-height:0;width:100%;height:auto;overflow:hidden}
-.page{
-display:none;width:100%;height:100%;min-height:0;
-overflow-y:auto;padding:25px 5%
-}
-.page.active{display:flex;flex-direction:column;justify-content:center}
-.hero{
-text-align:center;
-background:radial-gradient(circle at top,#14516a 0%,transparent 55%),linear-gradient(135deg,#0a1b30,#07111f);
-align-items:center
-}
-.hero h1{
-font-size:clamp(35px,6vw,60px);color:#35e6d0;
-margin-bottom:15px;text-shadow:0 0 25px #159bba
-}
+nav button{display:inline-flex;align-items:center;justify-content:center;min-height:38px;white-space:nowrap;flex:0 0 auto;background:#102a40;color:#eaf7ff;border:1px solid #20536a;padding:10px 12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13px}
+nav button:hover,nav button.active{background:#35e6d0;color:#061522;border-color:#35e6d0}
+#app{flex:1;min-height:0;width:100%;overflow:hidden}
+.page{display:none;width:100%;height:100%;min-height:0;overflow-y:auto;padding:25px 5%}
+.page.active{display:flex;flex-direction:column;justify-content:flex-start}
+.page.hero.active{justify-content:center}
+.hero{text-align:center;background:radial-gradient(circle at top,#14516a 0%,transparent 55%),linear-gradient(135deg,#0a1b30,#07111f);align-items:center}
+.hero h1{font-size:clamp(35px,6vw,60px);color:#35e6d0;margin-bottom:15px;text-shadow:0 0 25px #159bba}
 .hero p{max-width:680px;color:#c9dce9;font-size:18px;margin-bottom:22px}
 .hero-logo{width:120px;height:120px;margin-bottom:18px;filter:drop-shadow(0 0 20px #35e6d0)}
-.btn{
-display:inline-block;background:linear-gradient(90deg,#35e6d0,#36b9ed);
-color:#061522;padding:11px 17px;border-radius:9px;
-font-weight:bold;border:none;cursor:pointer;margin:4px
-}
+.btn{display:inline-block;background:linear-gradient(90deg,#35e6d0,#36b9ed);color:#061522;padding:11px 17px;border-radius:9px;font-weight:bold;border:none;cursor:pointer;margin:4px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .secondary-btn{background:#18364c;color:#eaf7ff;border:1px solid #286078}
 .section-title{text-align:center;color:#35e6d0;font-size:30px;margin-bottom:20px}
-.cards{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-gap:15px;width:100%;max-width:1000px;margin:auto
-}
-.card,.chat-box,.coding-box{
-background:linear-gradient(145deg,#102a40,#0b2033);
-padding:20px;border:1px solid #20536a;border-radius:15px;
-box-shadow:0 8px 25px #0003
-}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;width:100%;max-width:1000px;margin:auto}
+.card,.chat-box,.coding-box{background:linear-gradient(145deg,#102a40,#0b2033);padding:20px;border:1px solid #20536a;border-radius:15px;box-shadow:0 8px 25px #0003}
 .card h3,.coding-box h3{color:#35e6d0;margin-bottom:8px}
 .card p{color:#c9dce9}
-input,select,textarea{
-width:100%;padding:12px;margin:7px 0;border-radius:8px;
-border:1px solid #286078;background:#071727;
-color:white;font-size:15px;outline:none
-}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px solid #286078;background:#071727;color:white;font-size:15px;outline:none}
 textarea{min-height:75px;resize:vertical}
-.result{
-margin-top:12px;padding:14px;background:#071727;
-border:1px solid #19465c;border-radius:9px;
-white-space:pre-wrap;overflow-wrap:anywhere;color:#e0f1fa;
-max-height:220px;overflow-y:auto
-}
-.history-panel,.voice-panel{
-margin-top:14px;padding:14px;background:#0a1b2d;
-border:1px solid #20536a;border-radius:10px
-}
-.history-heading{
-display:flex;justify-content:space-between;align-items:center;
-flex-wrap:wrap;gap:8px;margin-bottom:8px
-}
+.result{margin-top:12px;padding:14px;background:#071727;border:1px solid #19465c;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;color:#e0f1fa;max-height:220px;overflow-y:auto}
+.history-panel,.voice-panel{margin-top:14px;padding:14px;background:#0a1b2d;border:1px solid #20536a;border-radius:10px}
+.history-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .history-heading h3,.voice-panel h3{color:#35e6d0}
-.history-item{
-padding:10px;margin-top:8px;background:#102a40;
-border-radius:8px;overflow-wrap:anywhere
-}
+.history-item{padding:10px;margin-top:8px;background:#102a40;border-radius:8px;overflow-wrap:anywhere}
 .history-item strong{color:#35e6d0}
 .history-item p{white-space:pre-wrap;margin-top:4px}
 .history-empty,.voice-status{color:#a8c2d1;padding:7px 0}
 .voice-buttons,.coding-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .founder{text-align:center;max-width:600px;margin:auto;width:100%}
-.founder img{
-width:145px;height:145px;object-fit:cover;border-radius:50%;
-border:4px solid #35e6d0;margin:12px 0;box-shadow:0 0 25px #35e6d04d
-}
-.instagram{
-display:inline-block;margin-top:12px;padding:10px 18px;
-background:#d94683;color:white;text-decoration:none;
-border-radius:8px;font-weight:bold
-}
-footer{
-text-align:center;background:#0a1b2d;padding:12px;color:#a8c2d1;
-border-top:1px solid #16465b;margin-top:20px
-}
-.coding-box{width:100%;max-width:1050px;margin:auto}
+.founder img{width:145px;height:145px;object-fit:cover;border-radius:50%;border:4px solid #35e6d0;margin:12px 0;box-shadow:0 0 25px #35e6d04d}
+.instagram{display:inline-block;margin-top:12px;padding:10px 18px;background:#d94683;color:white;text-decoration:none;border-radius:8px;font-weight:bold}
+footer{text-align:center;background:#0a1b2d;padding:12px;color:#a8c2d1;border-top:1px solid #16465b;margin-top:20px}
+.coding-box{width:100%;max-width:1050px;margin:0 auto 20px}
 .coding-box h3{margin:12px 0 5px}
 .coding-description{color:#b9cfdd;font-size:14px;margin-bottom:10px}
-.code-editor{
-min-height:260px;font-family:Consolas,monospace;font-size:13px;
-line-height:1.5;white-space:pre;overflow:auto;resize:vertical;
-background:#050e19;color:#9fffe9;border:1px solid #286078
-}
-.preview-frame{
-width:100%;height:350px;background:white;
-border:2px solid #286078;border-radius:10px;margin-top:10px
-}
+.code-editor{min-height:260px;font-family:Consolas,monospace;font-size:13px;line-height:1.5;white-space:pre;overflow:auto;resize:vertical;background:#050e19;color:#9fffe9;border:1px solid #286078}
+.preview-frame{width:100%;height:350px;background:white;border:2px solid #286078;border-radius:10px;margin-top:10px}
 .coding-status{color:#a8c2d1;font-size:13px;margin-top:8px;white-space:pre-wrap}
 .code-note{font-size:12px;color:#a8c2d1;margin-top:8px}
 .project-files{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
 .project-files label{color:#b9cfdd;font-size:13px}
 .project-files select{flex:1;min-width:180px}
-.build-note{
-background:#071727;border:1px solid #286078;
-border-radius:9px;padding:12px;margin-top:10px;
-color:#c9dce9;font-size:13px
-}
-#chat.page.active{
-display:block!important;width:100%;height:100%;min-height:0;
-overflow-y:auto;overflow-x:hidden;padding:20px 5% 35px
-}
+.build-note{background:#071727;border:1px solid #286078;border-radius:9px;padding:12px;margin-top:10px;color:#c9dce9;font-size:13px}
+#chat.page.active{display:block;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;padding:20px 5% 35px}
 #chat .section-title{display:block;width:100%;text-align:center;margin:0 auto 20px}
-#chat .chat-box{
-display:block;width:100%;max-width:780px;height:auto;min-height:200px;
-margin:0 auto 25px;padding:20px;overflow:visible
-}
+#chat .chat-box{display:block;width:100%;max-width:780px;margin:0 auto 25px;padding:20px;overflow:visible}
 #chatQuestion{display:block;width:100%;min-height:90px;background:#071727;color:white}
 #chat .chat-box>p{display:block;margin-bottom:8px}
 #chat .result,#chat .voice-panel,#chat .history-panel{display:block;width:100%;visibility:visible}
 #chat .btn{display:inline-block;visibility:visible}
 #chat .voice-buttons{display:flex;flex-wrap:wrap}
 #chatHistory{display:block}
-
-/* CODING PAGE LAYOUT FIX */
-.page.active:not(.hero){justify-content:flex-start}
-#coding{overflow-y:auto;overflow-x:hidden;scroll-behavior:auto}
-#coding .coding-box{margin:0 auto;flex-shrink:0}
-#coding .coding-actions{display:flex;flex-wrap:wrap;align-items:center}
-#newCodeButton{
-display:inline-flex;align-items:center;justify-content:center;
-visibility:visible;opacity:1
-}
-
+#coding{overflow-y:auto;overflow-x:hidden}
+#coding .coding-box{flex-shrink:0}
+#newCodeButton{display:inline-flex;align-items:center;justify-content:center;visibility:visible;opacity:1}
 @media(max-width:700px){
 header{justify-content:center;padding:10px 8px;gap:8px}
 .logo{font-size:21px}
@@ -173,7 +79,6 @@ header{justify-content:center;padding:10px 8px;gap:8px}
 nav{justify-content:center;gap:5px}
 nav button{font-size:11px;padding:8px 9px}
 .page{padding:15px 4%}
-.page.active{justify-content:flex-start}
 .hero{justify-content:center!important}
 .hero-logo{width:95px;height:95px}
 .hero p{font-size:15px}
@@ -200,16 +105,13 @@ nav button{font-size:11px;padding:8px 9px}
 <path d="M50 5L89 27V73L50 95L11 73V27L50 5Z" stroke="#35e6d0" stroke-width="4"/>
 <path d="M50 18L78 34V66L50 82L22 66V34L50 18Z" stroke="#36b9ed" stroke-width="3"/>
 <path d="M35 64V36H44L50 49L56 36H65V64H57V49L50 62L43 49V64H35Z" fill="#35e6d0"/>
-<circle cx="50" cy="10" r="4" fill="#35e6d0"/>
-<circle cx="90" cy="50" r="4" fill="#36b9ed"/>
-<circle cx="10" cy="50" r="4" fill="#36b9ed"/>
 </svg>
 <span>MASTER AI</span>
 </div>
 <nav>
 <button class="active" onclick="showPage('home',this)">Home</button>
 <button onclick="showPage('features',this)">Features</button>
-<button id="aiChatNav" type="button" onclick="showPage('chat',this)">AI Chat</button>
+<button onclick="showPage('chat',this)">AI Chat</button>
 <button onclick="showPage('coding',this)">Coding</button>
 <button onclick="showPage('student',this)">Student</button>
 <button onclick="showPage('founder',this)">Founder</button>
@@ -298,8 +200,6 @@ nav button{font-size:11px;padding:8px 9px}
 <label for="codeLanguage">कोड का प्रकार चुनें:</label>
 <select id="codeLanguage">
 <option value="HTML, CSS and JavaScript">HTML + CSS + JavaScript (Live Preview)</option>
-<option value="Kotlin">Android Kotlin</option>
-<option value="Java">Android Java</option>
 </select>
 
 <div class="coding-actions">
@@ -324,7 +224,7 @@ nav button{font-size:11px;padding:8px 9px}
 <h3>Project Files</h3>
 <div class="project-files">
 <label for="projectFileSelect">फाइल चुनें:</label>
-<select id="projectFileSelect" onchange="switchProjectFile()">
+<select id="projectFileSelect" onchange="switchProjectFile">
 <option value="">अभी कोई फाइल नहीं है</option>
 </select>
 </div>
@@ -396,7 +296,6 @@ const WORKSPACE_KEY="master_ai_coding_projects";
 let chatMessages=[];
 let lastAIAnswer="";
 let recognition=null;
-
 let projectFiles={};
 let activeProjectFile="";
 let projectWorkspaces=[];
@@ -404,918 +303,729 @@ let activeWorkspaceId="";
 
 /* PAGE SWITCHING */
 function showPage(pageId,button){
-const page=document.getElementById(pageId);
-if(!page)return;
-
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-page.classList.add("active");
-page.scrollTop=0;
-
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-const navButton=button||document.querySelector('nav button[onclick*="'+pageId+'"]');
-if(navButton)navButton.classList.add("active");
-
-if(pageId==="chat"){
-const chatBox=document.querySelector("#chat .chat-box");
-if(chatBox){
-chatBox.style.display="block";
-chatBox.style.visibility="visible";
-}
-}
+ const page=document.getElementById(pageId);
+ if(!page)return;
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ page.classList.add("active");
+ page.scrollTop=0;
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ const navButton=button||document.querySelector('nav button[onclick*="'+pageId+'"]');
+ if(navButton)navButton.classList.add("active");
 }
 
 /* CHAT HISTORY */
 try{
-const saved=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");
-if(Array.isArray(saved)){
-chatMessages=saved.filter(m=>m&&["user","assistant"].includes(m.role)&&typeof m.content==="string");
-}
+ const saved=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");
+ if(Array.isArray(saved)){
+  chatMessages=saved.filter(m=>m&&["user","assistant"].includes(m.role)&&typeof m.content==="string");
+ }
 }catch(e){chatMessages=[];}
 
 function saveHistory(){
-try{localStorage.setItem(HISTORY_KEY,JSON.stringify(chatMessages));}
-catch(e){console.error("History save error",e);}
+ try{localStorage.setItem(HISTORY_KEY,JSON.stringify(chatMessages));}
+ catch(e){console.error("History save error",e);}
 }
 
 function renderHistory(){
-const box=document.getElementById("chatHistory");
-box.innerHTML="";
-if(!chatMessages.length){
-const p=document.createElement("p");
-p.className="history-empty";
-p.textContent="अभी कोई पुरानी बातचीत नहीं है।";
-box.appendChild(p);
-return;
-}
-chatMessages.forEach(m=>{
-const item=document.createElement("div");
-item.className="history-item";
-const label=document.createElement("strong");
-label.textContent=m.role==="user"?"आप:":"MASTER AI:";
-const content=document.createElement("p");
-content.textContent=m.content;
-item.append(label,content);
-box.appendChild(item);
-});
+ const box=document.getElementById("chatHistory");
+ box.innerHTML="";
+ if(!chatMessages.length){
+  const p=document.createElement("p");
+  p.className="history-empty";
+  p.textContent="अभी कोई पुरानी बातचीत नहीं है।";
+  box.appendChild(p);
+  return;
+ }
+ chatMessages.forEach(m=>{
+  const item=document.createElement("div");
+  item.className="history-item";
+  const label=document.createElement("strong");
+  label.textContent=m.role==="user"?"आप:":"MASTER AI:";
+  const content=document.createElement("p");
+  content.textContent=m.content;
+  item.append(label,content);
+  box.appendChild(item);
+ });
 }
 
 function clearHistory(){
-if(!confirm("क्या आप पूरी Chat History मिटाना चाहते हैं?"))return;
-chatMessages=[];
-saveHistory();
-renderHistory();
-document.getElementById("chatResult").textContent="आपकी Chat History मिटा दी गई है।";
+ if(!confirm("क्या आप पूरी Chat History मिटाना चाहते हैं?"))return;
+ chatMessages=[];
+ saveHistory();
+ renderHistory();
+ document.getElementById("chatResult").textContent="आपकी Chat History मिटा दी गई है।";
 }
 
 /* STUDENT CLASSES */
 const classSelect=document.getElementById("studentClass");
 for(let i=1;i<=12;i++){
-const option=document.createElement("option");
-option.value=i;
-option.textContent="Class "+i;
-classSelect.appendChild(option);
+ const option=document.createElement("option");
+ option.value=i;
+ option.textContent="Class "+i;
+ classSelect.appendChild(option);
 }
 
 /* AI CONNECTION */
 async function askAI(messages){
-const response=await fetch(API_URL,{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({messages})
-});
-let data;
-try{data=await response.json();}
-catch(e){throw new Error("AI सर्वर से सही जवाब नहीं मिला।");}
-if(!response.ok)throw new Error(data.error?.message||data.error||"AI service में समस्या आई है।");
-const answer=data.choices?.[0]?.message?.content;
-if(!answer)throw new Error("AI से जवाब नहीं मिला।");
-return answer;
+ const response=await fetch(API_URL,{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({messages})
+ });
+ let data;
+ try{data=await response.json();}
+ catch(e){throw new Error("AI सर्वर से सही जवाब नहीं मिला।");}
+ if(!response.ok)throw new Error(data.error?.message||data.error||"AI service में समस्या आई है।");
+ const answer=data.choices?.[0]?.message?.content;
+ if(!answer)throw new Error("AI से जवाब नहीं मिला।");
+ return answer;
 }
 
 /* AI CHAT */
 async function chatAnswer(){
-const question=document.getElementById("chatQuestion").value.trim();
-const result=document.getElementById("chatResult");
-const button=document.getElementById("chatButton");
-if(!question){result.textContent="कृपया पहले अपना सवाल लिखें।";return;}
+ const question=document.getElementById("chatQuestion").value.trim();
+ const result=document.getElementById("chatResult");
+ const button=document.getElementById("chatButton");
+ if(!question){result.textContent="कृपया पहले अपना सवाल लिखें।";return;}
 
-button.disabled=true;
-button.textContent="MASTER AI सोच रहा है...";
-result.textContent="कृपया इंतजार करें...";
+ button.disabled=true;
+ button.textContent="MASTER AI सोच रहा है...";
+ result.textContent="कृपया इंतजार करें...";
 
-const system={
-role:"system",
-content:"You are MASTER AI, a helpful and friendly assistant. Answer accurately and clearly. Reply in the same language as the user's question, Hindi or English. Remember previous messages. If asked who created MASTER AI, say MD Aftaf Khan."
-};
+ const system={
+  role:"system",
+  content:"You are MASTER AI, a helpful and friendly assistant. Answer accurately and clearly. Reply in the same language as the user's question, Hindi or English. Remember previous messages. If asked who created MASTER AI, say MD Aftaf Khan."
+ };
 
-try{
-const answer=await askAI([system,...chatMessages.slice(-30),{role:"user",content:question}]);
-chatMessages.push({role:"user",content:question},{role:"assistant",content:answer});
-if(chatMessages.length>100)chatMessages=chatMessages.slice(-100);
-saveHistory();
-renderHistory();
-lastAIAnswer=answer;
-result.textContent=answer;
-document.getElementById("chatQuestion").value="";
-}catch(e){
-result.textContent="माफ़ कीजिए, AI से कनेक्शन नहीं हो पाया।\n"+e.message;
+ try{
+  const answer=await askAI([system,...chatMessages.slice(-30),{role:"user",content:question}]);
+  chatMessages.push({role:"user",content:question},{role:"assistant",content:answer});
+  if(chatMessages.length>100)chatMessages=chatMessages.slice(-100);
+  saveHistory();
+  renderHistory();
+  lastAIAnswer=answer;
+  result.textContent=answer;
+  document.getElementById("chatQuestion").value="";
+ }catch(e){
+  result.textContent="माफ़ कीजिए, AI से कनेक्शन नहीं हो पाया।\n"+e.message;
+ }finally{
+  button.disabled=false;
+  button.textContent="Ask MASTER AI";
+ }
 }
-finally{
-button.disabled=false;
-button.textContent="Ask MASTER AI";
-}
-}
 
-/* MULTI PROJECT WORKSPACE SYSTEM */
+/* MULTI PROJECT WORKSPACE */
 function createWorkspace(name){
-return{
-id:"project_"+Date.now()+"_"+Math.random().toString(36).slice(2,8),
-name:name||"New Project",
-files:{},
-activeFile:""
-};
+ return{
+  id:"project_"+Date.now()+"_"+Math.random().toString(36).slice(2,8),
+  name:name||"New Project",
+  files:{},
+  activeFile:""
+ };
 }
 
 function saveWorkspaceState(){
-const workspace=projectWorkspaces.find(p=>p.id===activeWorkspaceId);
-
-if(workspace){
-workspace.files={...projectFiles};
-workspace.activeFile=activeProjectFile;
-}
-
-try{
-localStorage.setItem(WORKSPACE_KEY,JSON.stringify(projectWorkspaces));
-}catch(e){
-const status=document.getElementById("codingStatus");
-if(status)status.textContent="प्रोजेक्ट सेव नहीं हो पाया। Browser Storage भर सकती है। ZIP डाउनलोड करके सुरक्षित रखें।";
-}
-
-renderWorkspaceList();
+ const workspace=projectWorkspaces.find(p=>p.id===activeWorkspaceId);
+ if(workspace){
+  workspace.files={...projectFiles};
+  workspace.activeFile=activeProjectFile;
+ }
+ try{
+  localStorage.setItem(WORKSPACE_KEY,JSON.stringify(projectWorkspaces));
+ }catch(e){
+  const status=document.getElementById("codingStatus");
+  if(status)status.textContent="प्रोजेक्ट सेव नहीं हो पाया। ZIP डाउनलोड करके सुरक्षित रखें।";
+ }
+ renderWorkspaceList();
 }
 
 function renderWorkspaceList(){
-const select=document.getElementById("workspaceSelect");
-if(!select)return;
-
-select.innerHTML="";
-projectWorkspaces.forEach(project=>{
-select.add(new Option(project.name,project.id));
-});
-select.value=activeWorkspaceId;
+ const select=document.getElementById("workspaceSelect");
+ if(!select)return;
+ select.innerHTML="";
+ projectWorkspaces.forEach(project=>select.add(new Option(project.name,project.id)));
+ select.value=activeWorkspaceId;
 }
 
 function switchWorkspace(){
-saveCurrentProjectFile();
-
-const select=document.getElementById("workspaceSelect");
-const selected=projectWorkspaces.find(p=>p.id===select.value);
-if(!selected)return;
-
-activeWorkspaceId=selected.id;
-projectFiles={...selected.files};
-activeProjectFile=selected.activeFile||"";
-
-renderProjectFiles(activeProjectFile);
-document.getElementById("codePreview").srcdoc="";
-document.getElementById("codingStatus").textContent="प्रोजेक्ट खुल गया: "+selected.name;
-renderWorkspaceList();
+ saveCurrentProjectFile();
+ const select=document.getElementById("workspaceSelect");
+ const selected=projectWorkspaces.find(p=>p.id===select.value);
+ if(!selected)return;
+ activeWorkspaceId=selected.id;
+ projectFiles={...selected.files};
+ activeProjectFile=selected.activeFile||"";
+ renderProjectFiles(activeProjectFile);
+ document.getElementById("codePreview").srcdoc="";
+ document.getElementById("codingStatus").textContent="प्रोजेक्ट खुल गया: "+selected.name;
+ renderWorkspaceList();
 }
 
 function initializeWorkspaces(){
-try{
-const saved=JSON.parse(localStorage.getItem(WORKSPACE_KEY)||"[]");
-if(Array.isArray(saved)){
-projectWorkspaces=saved.filter(p=>
-p&&typeof p.id==="string"&&
-typeof p.name==="string"&&
-p.files&&typeof p.files==="object"
-);
-}
-}catch(e){projectWorkspaces=[];}
+ try{
+  const saved=JSON.parse(localStorage.getItem(WORKSPACE_KEY)||"[]");
+  if(Array.isArray(saved)){
+   projectWorkspaces=saved.filter(p=>p&&typeof p.id==="string"&&typeof p.name==="string"&&p.files&&typeof p.files==="object");
+  }
+ }catch(e){projectWorkspaces=[];}
 
-if(!projectWorkspaces.length){
-const first=createWorkspace("My First Project");
-projectWorkspaces.push(first);
-}
+ if(!projectWorkspaces.length)projectWorkspaces.push(createWorkspace("My First Project"));
 
-activeWorkspaceId=projectWorkspaces[0].id;
-projectFiles={...projectWorkspaces[0].files};
-activeProjectFile=projectWorkspaces[0].activeFile||"";
-
-renderWorkspaceList();
-renderProjectFiles(activeProjectFile);
-saveWorkspaceState();
+ activeWorkspaceId=projectWorkspaces[0].id;
+ projectFiles={...projectWorkspaces[0].files};
+ activeProjectFile=projectWorkspaces[0].activeFile||"";
+ renderWorkspaceList();
+ renderProjectFiles(activeProjectFile);
+ saveWorkspaceState();
 }
 
 function startNewCode(){
-saveCurrentProjectFile();
+ saveCurrentProjectFile();
+ const projectType=document.getElementById("projectType").value;
+ const language=document.getElementById("codeLanguage").value;
+ const projectName=prompt("नए प्रोजेक्ट का नाम लिखें:","My New Project");
+ if(projectName===null)return;
 
-const projectType=document.getElementById("projectType").value;
-const language=document.getElementById("codeLanguage").value;
+ const filename=projectType==="Android App"
+  ?(language==="Java"?"app/src/main/java/com/masterai/app/MainActivity.java":"app/src/main/java/com/masterai/app/MainActivity.kt")
+  :"index.html";
 
-const projectName=prompt("नए प्रोजेक्ट का नाम लिखें:","My New Project");
-if(projectName===null)return;
+ const newProject=createWorkspace(projectName.trim()||"New Project");
+ newProject.files[filename]="";
+ newProject.activeFile=filename;
+ projectWorkspaces.push(newProject);
+ activeWorkspaceId=newProject.id;
+ projectFiles={...newProject.files};
+ activeProjectFile=filename;
 
-const filename=projectType==="Android App"
-?(language==="Java"
-?"app/src/main/java/com/masterai/app/MainActivity.java"
-:"app/src/main/java/com/masterai/app/MainActivity.kt")
-:"index.html";
-
-const newProject=createWorkspace(projectName.trim()||"New Project");
-newProject.files[filename]="";
-newProject.activeFile=filename;
-
-projectWorkspaces.push(newProject);
-activeWorkspaceId=newProject.id;
-projectFiles={...newProject.files};
-activeProjectFile=filename;
-
-document.getElementById("codingRequest").value="";
-document.getElementById("editRequest").value="";
-document.getElementById("codePreview").srcdoc="";
-
-renderProjectFiles(filename);
-saveWorkspaceState();
-
-document.getElementById("codingStatus").textContent=
-"नया प्रोजेक्ट तैयार है। आपका पुराना प्रोजेक्ट सुरक्षित है।";
-document.getElementById("codeEditor").focus();
+ document.getElementById("codingRequest").value="";
+ document.getElementById("editRequest").value="";
+ document.getElementById("codePreview").srcdoc="";
+ renderProjectFiles(filename);
+ saveWorkspaceState();
+ document.getElementById("codingStatus").textContent="नया प्रोजेक्ट तैयार है। आपका पुराना प्रोजेक्ट सुरक्षित है।";
+ document.getElementById("codeEditor").focus();
 }
 
 function deleteCurrentWorkspace(){
-if(projectWorkspaces.length<=1){
-alert("कम से कम एक प्रोजेक्ट रखना जरूरी है।");
-return;
-}
+ if(projectWorkspaces.length<=1){
+  alert("कम से कम एक प्रोजेक्ट रखना जरूरी है।");
+  return;
+ }
+ const current=projectWorkspaces.find(p=>p.id===activeWorkspaceId);
+ if(!confirm('क्या आप "'+(current?.name||"इस प्रोजेक्ट")+'" को Delete करना चाहते हैं?'))return;
 
-const current=projectWorkspaces.find(p=>p.id===activeWorkspaceId);
-if(!confirm('क्या आप "'+(current?.name||"इस प्रोजेक्ट")+'" को Delete करना चाहते हैं?'))return;
-
-projectWorkspaces=projectWorkspaces.filter(p=>p.id!==activeWorkspaceId);
-const next=projectWorkspaces[0];
-
-activeWorkspaceId=next.id;
-projectFiles={...next.files};
-activeProjectFile=next.activeFile||"";
-
-renderProjectFiles(activeProjectFile);
-document.getElementById("codePreview").srcdoc="";
-saveWorkspaceState();
-document.getElementById("codingStatus").textContent="प्रोजेक्ट Delete कर दिया गया।";
+ projectWorkspaces=projectWorkspaces.filter(p=>p.id!==activeWorkspaceId);
+ const next=projectWorkspaces[0];
+ activeWorkspaceId=next.id;
+ projectFiles={...next.files};
+ activeProjectFile=next.activeFile||"";
+ renderProjectFiles(activeProjectFile);
+ document.getElementById("codePreview").srcdoc="";
+ saveWorkspaceState();
+ document.getElementById("codingStatus").textContent="प्रोजेक्ट Delete कर दिया गया।";
 }
 
 /* PROJECT FILES */
 function cleanCode(text){
-return String(text||"").trim()
-.replace(/^```[a-zA-Z0-9_-]*\s*/,"")
-.replace(/\s*```$/,"").trim();
+ return String(text||"").trim()
+  .replace(/^```[a-zA-Z0-9_-]*\s*/,"")
+  .replace(/\s*```$/,"").trim();
 }
 
 function saveCurrentProjectFile(){
-if(activeProjectFile){
-projectFiles[activeProjectFile]=document.getElementById("codeEditor").value;
-}
-saveWorkspaceState();
+ if(activeProjectFile){
+  projectFiles[activeProjectFile]=document.getElementById("codeEditor").value;
+ }
+ saveWorkspaceState();
 }
 
 function switchProjectFile(){
-saveCurrentProjectFile();
-const select=document.getElementById("projectFileSelect");
-activeProjectFile=select.value;
-document.getElementById("codeEditor").value=activeProjectFile?(projectFiles[activeProjectFile]||""):"";
-saveWorkspaceState();
+ saveCurrentProjectFile();
+ const select=document.getElementById("projectFileSelect");
+ activeProjectFile=select.value;
+ document.getElementById("codeEditor").value=activeProjectFile?(projectFiles[activeProjectFile]||""):"";
+ saveWorkspaceState();
 }
 
 function renderProjectFiles(preferred){
-const select=document.getElementById("projectFileSelect");
-const names=Object.keys(projectFiles).sort();
-select.innerHTML="";
-
-if(!names.length){
-select.add(new Option("अभी कोई फाइल नहीं है",""));
-activeProjectFile="";
-document.getElementById("codeEditor").value="";
-saveWorkspaceState();
-return;
-}
-
-names.forEach(name=>select.add(new Option(name,name)));
-
-activeProjectFile=names.includes(preferred)?preferred:
-(names.includes(activeProjectFile)?activeProjectFile:names[0]);
-
-select.value=activeProjectFile;
-document.getElementById("codeEditor").value=projectFiles[activeProjectFile]||"";
-saveWorkspaceState();
+ const select=document.getElementById("projectFileSelect");
+ const names=Object.keys(projectFiles).sort();
+ select.innerHTML="";
+ if(!names.length){
+  select.add(new Option("अभी कोई फाइल नहीं है",""));
+  activeProjectFile="";
+  document.getElementById("codeEditor").value="";
+  saveWorkspaceState();
+  return;
+ }
+ names.forEach(name=>select.add(new Option(name,name)));
+ activeProjectFile=names.includes(preferred)?preferred:(names.includes(activeProjectFile)?activeProjectFile:names[0]);
+ select.value=activeProjectFile;
+ document.getElementById("codeEditor").value=projectFiles[activeProjectFile]||"";
+ saveWorkspaceState();
 }
 
 /* STRICT PROJECT RESPONSE PARSER */
-function parseProjectResponse(answer,projectType,language){
-let raw=cleanCode(answer);
-let parsed=null;
+function parseProjectResponse(answer){
+ let raw=cleanCode(answer);
+ let parsed=null;
 
-/* पहले पूरे जवाब को JSON के रूप में पढ़ें */
-try{
-parsed=JSON.parse(raw);
-}catch(e){
+ try{
+  parsed=JSON.parse(raw);
+ }catch(e){
+  const first=raw.indexOf("{");
+  const last=raw.lastIndexOf("}");
+  if(first>=0&&last>first){
+   try{parsed=JSON.parse(raw.slice(first,last+1));}
+   catch(error){throw new Error("AI का JSON अधूरा या गलत है। प्रोजेक्ट सेव नहीं किया गया। दोबारा Generate करें।");}
+  }else{
+   throw new Error("AI ने सही JSON फॉर्मेट नहीं दिया। प्रोजेक्ट सेव नहीं किया गया।");
+  }
+ }
 
-/* अगर AI ने JSON के आसपास अतिरिक्त टेक्स्ट दिया है */
-const first=raw.indexOf("{");
-const last=raw.lastIndexOf("}");
+ if(!parsed||!Array.isArray(parsed.files)||parsed.files.length===0){
+  throw new Error("AI के जवाब में कोई Project Files नहीं मिलीं।");
+ }
 
-if(first>=0&&last>first){
-try{
-parsed=JSON.parse(raw.slice(first,last+1));
-}catch(error){
-throw new Error("AI का JSON अधूरा या गलत है। प्रोजेक्ट सेव नहीं किया गया। दोबारा Generate करें।");
-}
-}else{
-throw new Error("AI ने सही JSON फॉर्मेट नहीं दिया। प्रोजेक्ट सेव नहीं किया गया।");
-}
-}
-
-if(!parsed||!Array.isArray(parsed.files)||parsed.files.length===0){
-throw new Error("AI के जवाब में कोई Project Files नहीं मिलीं। दोबारा कोशिश करें।");
-}
-
-const files={};
-
-for(const file of parsed.files){
-
-if(!file||typeof file.path!=="string"||typeof file.content!=="string"){
-throw new Error("प्रोजेक्ट की किसी फाइल का नाम या कोड अधूरा है। प्रोजेक्ट सेव नहीं किया गया।");
-}
-
-let path=file.path.trim().replace(/\\/g,"/");
-
-if(!path||path.startsWith("/")||/^[a-zA-Z]:/.test(path)){
-throw new Error("प्रोजेक्ट में गलत फाइल पाथ मिला: "+path);
-}
-
-const parts=path.split("/").filter(part=>part&&part!==".");
-
-if(parts.some(part=>part==="..")){
-throw new Error("सुरक्षा कारणों से गलत फाइल पाथ स्वीकार नहीं किया गया: "+path);
-}
-
-path=parts.join("/");
-
-if(!path){
-throw new Error("प्रोजेक्ट में एक फाइल का नाम खाली है।");
-}
-
-files[path]=file.content;
-}
-
-if(!Object.keys(files).length){
-throw new Error("प्रोजेक्ट में कोई सही फाइल नहीं मिली।");
-}
-
-return files;
+ const files={};
+ for(const file of parsed.files){
+  if(!file||typeof file.path!=="string"||typeof file.content!=="string"){
+   throw new Error("प्रोजेक्ट की किसी फाइल का नाम या कोड अधूरा है।");
+  }
+  let path=file.path.trim().replace(/\\/g,"/");
+  if(!path||path.startsWith("/")||/^[a-zA-Z]:/.test(path)){
+   throw new Error("प्रोजेक्ट में गलत फाइल पाथ मिला: "+path);
+  }
+  const parts=path.split("/").filter(part=>part&&part!==".");
+  if(parts.some(part=>part===".."))throw new Error("गलत फाइल पाथ स्वीकार नहीं किया गया: "+path);
+  path=parts.join("/");
+  if(!path)throw new Error("फाइल का नाम खाली है।");
+  files[path]=file.content;
+ }
+ return files;
 }
 
 /* GENERATE PROJECT */
 async function generateCode(){
-const request=document.getElementById("codingRequest").value.trim();
-const projectType=document.getElementById("projectType").value;
-const language=document.getElementById("codeLanguage").value;
-const status=document.getElementById("codingStatus");
-const button=document.getElementById("generateCodeButton");
+ const request=document.getElementById("codingRequest").value.trim();
+ const projectType=document.getElementById("projectType").value;
+ const language=document.getElementById("codeLanguage").value;
+ const status=document.getElementById("codingStatus");
+ const button=document.getElementById("generateCodeButton");
 
-if(!request){
-status.textContent="पहले बताइए कि आपको क्या बनाना है।";
-return;
-}
+ if(!request){status.textContent="पहले बताइए कि आपको क्या बनाना है।";return;}
 
-button.disabled=true;
-button.textContent="प्रोजेक्ट बनाया जा रहा है...";
-status.textContent="MASTER AI पूरा प्रोजेक्ट तैयार कर रहा है...";
+ button.disabled=true;
+ button.textContent="प्रोजेक्ट बनाया जा रहा है...";
+ status.textContent="MASTER AI पूरा प्रोजेक्ट तैयार कर रहा है...";
 
-let prompt;
+ let prompt;
 
-if(projectType==="Android App"){
-prompt=`Create a complete Android Studio project using ${language}.
-
+ if(projectType==="Android App"){
+  prompt=`Create a complete Android Studio project using ${language}.
 User request: ${request}
-
 Requirements:
-- Include all essential files required for the requested Android project.
-- Include Gradle files, AndroidManifest.xml, source code and required resources.
+- Include essential Gradle files, AndroidManifest.xml, source code and resources.
 - Keep the project practical and reasonably small.
-- Include complete file contents. Never use placeholders such as "rest of code".
-- Do not omit required files.
-- Make sure paths are relative to the project root.
-
-Return ONLY valid JSON in this exact structure:
+- Include complete file contents. Never use placeholders.
+- Use relative file paths.
+Return ONLY valid JSON:
 {"files":[{"path":"relative/file/path","content":"complete file content"}]}
-
-JSON RULES:
-- Escape all newlines inside JSON strings as \\n.
-- Escape quotation marks inside strings as \\"
-- Do not add Markdown code fences.
-- Do not add explanations before or after the JSON.
-- Ensure the JSON is complete and valid.`;
-}else{
-prompt=`Create a complete, working, responsive ${projectType} using HTML, CSS and JavaScript.
-
+Escape newlines and quotation marks correctly. No Markdown fences or explanations.`;
+ }else{
+  prompt=`Create a complete, working, responsive ${projectType} using HTML, CSS and JavaScript.
 User request: ${request}
-
 Requirements:
-- Create index.html as the main entry file.
-- Create style.css for styling.
-- Create script.js for JavaScript when needed.
-- Include all required files with complete code.
-- Link style.css and script.js correctly from index.html.
+- Create index.html, style.css and script.js as needed.
+- Link local files correctly.
 - Make the design modern, attractive and mobile responsive.
-- Make all buttons and features actually work.
-- Do not use placeholder code or write "rest of code".
-- Keep the project reasonably compact but complete.
-- Make sure the website works when its files are placed in the same project folder.
-
-Return ONLY valid JSON in this exact structure:
+- Make all buttons and features work.
+- Include complete compact code. No placeholders.
+Return ONLY valid JSON:
 {"files":[{"path":"index.html","content":"complete HTML code"},{"path":"style.css","content":"complete CSS code"},{"path":"script.js","content":"complete JavaScript code"}]}
+Escape newlines and quotation marks correctly. No Markdown fences or explanations.`;
+ }
 
-JSON RULES:
-- Escape all newlines inside JSON strings as \\n.
-- Escape quotation marks inside strings as \\"
-- Do not add Markdown code fences.
-- Do not add explanations before or after the JSON.
-- Ensure the JSON is complete and valid.`;
-}
+ try{
+  const answer=await askAI([
+   {role:"system",content:"You are MASTER AI Coding Assistant. Create complete, functional and compact projects. Return ONLY valid JSON with a files array. Never return placeholders or explanations."},
+   {role:"user",content:prompt}
+  ]);
 
-try{
-const answer=await askAI([
-{
-role:"system",
-content:"You are MASTER AI Coding Assistant, an expert software developer. Create complete, functional and reasonably compact projects. Return ONLY valid JSON with a files array. Never return partial JSON, incomplete files, placeholders or explanations. Escape JSON strings correctly."
-},
-{role:"user",content:prompt}
-]);
+  const newFiles=parseProjectResponse(answer);
+  projectFiles=newFiles;
+  activeProjectFile="";
+  renderProjectFiles();
+  saveWorkspaceState();
+  status.textContent="प्रोजेक्ट तैयार है! सभी फाइलें सेव हो गई हैं। Preview चलाएँ या ZIP डाउनलोड करें।";
+  if(projectType!=="Android App")runCode();
 
-/* पहले जवाब को जाँचें; गलत होने पर पुरानी फाइलें न बदलें */
-const newFiles=parseProjectResponse(answer,projectType,language);
-
-projectFiles=newFiles;
-activeProjectFile="";
-renderProjectFiles();
-saveWorkspaceState();
-
-status.textContent="प्रोजेक्ट तैयार है! सभी फाइलें सेव हो गई हैं। Preview चलाएँ या ZIP डाउनलोड करें।";
-
-if(projectType!=="Android App"){
-runCode();
-}
-}catch(e){
-status.textContent="प्रोजेक्ट बनाने में समस्या आई:\n"+e.message+"\nआपका पुराना प्रोजेक्ट सुरक्षित रखा गया है। दोबारा Generate करने की कोशिश करें।";
-}
-finally{
-button.disabled=false;
-button.textContent="✨ Generate Project";
-}
+ }catch(e){
+  status.textContent="प्रोजेक्ट बनाने में समस्या आई:\n"+e.message+"\nआपका पुराना प्रोजेक्ट सुरक्षित रखा गया है।";
+ }finally{
+  button.disabled=false;
+  button.textContent="✨ Generate Project";
+ }
 }
 
 /* UPDATE EXISTING PROJECT */
 async function editExistingCode(){
-saveCurrentProjectFile();
+ saveCurrentProjectFile();
+ const instruction=document.getElementById("editRequest").value.trim();
+ const status=document.getElementById("codingStatus");
+ const button=document.getElementById("editCodeButton");
+ const projectType=document.getElementById("projectType").value;
+ const language=document.getElementById("codeLanguage").value;
 
-const instruction=document.getElementById("editRequest").value.trim();
-const status=document.getElementById("codingStatus");
-const button=document.getElementById("editCodeButton");
-const projectType=document.getElementById("projectType").value;
-const language=document.getElementById("codeLanguage").value;
+ if(!Object.keys(projectFiles).length){
+  const current=document.getElementById("codeEditor").value.trim();
+  if(current){
+   const name=projectType==="Android App"?(language==="Java"?"MainActivity.java":"MainActivity.kt"):"index.html";
+   projectFiles[name]=current;
+   renderProjectFiles(name);
+  }else{
+   status.textContent="पहले कोई कोड Generate करें या Code Editor में पुराना कोड डालें।";
+   return;
+  }
+ }
 
-if(!Object.keys(projectFiles).length){
-const current=document.getElementById("codeEditor").value.trim();
+ if(!instruction){status.textContent="बताइए कि प्रोजेक्ट में क्या बदलाव करना है।";return;}
 
-if(current){
-const name=projectType==="Android App"
-?(language==="Java"?"MainActivity.java":"MainActivity.kt")
-:"index.html";
-projectFiles[name]=current;
-renderProjectFiles(name);
-}else{
-status.textContent="पहले कोई कोड Generate करें या Code Editor में पुराना कोड डालें।";
-return;
-}
-}
+ button.disabled=true;
+ button.textContent="प्रोजेक्ट Update हो रहा है...";
+ status.textContent="MASTER AI सभी मौजूदा फाइलों को अपडेट कर रहा है...";
 
-if(!instruction){
-status.textContent="बताइए कि प्रोजेक्ट में क्या बदलाव करना है।";
-return;
-}
+ const existing=JSON.stringify({
+  files:Object.entries(projectFiles).map(([path,content])=>({path,content}))
+ });
 
-button.disabled=true;
-button.textContent="प्रोजेक्ट Update हो रहा है...";
-status.textContent="MASTER AI सभी मौजूदा फाइलों को अपडेट कर रहा है...";
-
-const existing=JSON.stringify({
-files:Object.entries(projectFiles).map(([path,content])=>({path,content}))
-});
-
-const prompt=`Modify the complete existing project according to the requested changes.
-
+ const prompt=`Modify the complete existing project according to the requested changes.
 Project type: ${projectType}
 Language: ${language}
-
 Existing project JSON:
 ${existing}
-
 Requested changes:
 ${instruction}
-
 Requirements:
 - Preserve all existing working features.
-- Do not remove existing features unless explicitly requested.
+- Do not remove features unless explicitly requested.
 - Return the COMPLETE updated project, not a patch.
 - Include every required project file.
-- Keep all file paths relative.
-- Do not use placeholder code.
-- Keep the project reasonably compact and complete.
-
-Return ONLY valid JSON in this exact structure:
+- Use relative file paths and complete code.
+Return ONLY valid JSON:
 {"files":[{"path":"relative/file/path","content":"complete file content"}]}
+Escape newlines and quotation marks correctly. No Markdown fences or explanations.`;
 
-JSON RULES:
-- Escape newlines inside JSON strings as \\n.
-- Escape quotation marks inside strings as \\"
-- No Markdown code fences.
-- No explanation outside the JSON.
-- Ensure the JSON is complete and valid.`;
-
-try{
-const answer=await askAI([
-{
-role:"system",
-content:"You are MASTER AI project editor. Update existing software projects while preserving all working features. Return complete, valid JSON with all project files. Never return a patch or incomplete JSON."
-},
-{role:"user",content:prompt}
-]);
-
-const updatedFiles=parseProjectResponse(answer,projectType,language);
-
-projectFiles=updatedFiles;
-activeProjectFile="";
-renderProjectFiles();
-saveWorkspaceState();
-
-status.textContent="पूरा प्रोजेक्ट Update हो गया! सभी फाइलें सेव हो गई हैं।";
-
-if(projectType!=="Android App"){
-runCode();
-}
-}catch(e){
-status.textContent="प्रोजेक्ट Update करने में समस्या आई:\n"+e.message+"\nपुरानी फाइलें सुरक्षित रखी गई हैं।";
-}
-finally{
-button.disabled=false;
-button.textContent="🛠️ Update Existing Project";
-}
+ try{
+  const answer=await askAI([
+   {role:"system",content:"You are MASTER AI project editor. Preserve existing features. Return complete, valid JSON with all project files. Never return a patch or incomplete JSON."},
+   {role:"user",content:prompt}
+  ]);
+  const updatedFiles=parseProjectResponse(answer);
+  projectFiles=updatedFiles;
+  activeProjectFile="";
+  renderProjectFiles();
+  saveWorkspaceState();
+  status.textContent="पूरा प्रोजेक्ट Update हो गया! सभी फाइलें सेव हो गई हैं।";
+  if(projectType!=="Android App")runCode();
+ }catch(e){
+  status.textContent="प्रोजेक्ट Update करने में समस्या आई:\n"+e.message+"\nपुरानी फाइलें सुरक्षित रखी गई हैं।";
+ }finally{
+  button.disabled=false;
+  button.textContent="🛠️ Update Existing Project";
+ }
 }
 
 /* LOCAL PROJECT FILE LOOKUP */
 function findProjectFile(reference){
-if(!reference)return null;
+ if(!reference)return null;
+ let path=reference.trim();
+ try{path=decodeURIComponent(path);}catch(e){}
+ path=path.split("?")[0].split("#")[0].replace(/\\/g,"/");
+ path=path.replace(/^\.?\//,"/");
+ path=path.replace(/^\/+/,"");
 
-let path=reference.trim();
+ if(projectFiles[path]!==undefined)return projectFiles[path];
 
-try{
-path=decodeURIComponent(path);
-}catch(e){}
-
-path=path.split("?")[0].split("#")[0].replace(/\\/g,"/");
-path=path.replace(/^\.?\//,"");
-
-if(projectFiles[path]!==undefined){
-return projectFiles[path];
+ const baseName=path.split("/").pop();
+ const matchingPath=Object.keys(projectFiles).find(filePath=>
+  filePath===path||filePath.split("/").pop()===baseName
+ );
+ return matchingPath?projectFiles[matchingPath]:null;
 }
 
-const baseName=path.split("/").pop();
-
-const matchingPath=Object.keys(projectFiles).find(filePath=>
-filePath===path||filePath.split("/").pop()===baseName
-);
-
-return matchingPath?projectFiles[matchingPath]:null;
-}
-
-/* HTML में CSS और JAVASCRIPT जोड़कर PREVIEW चलाएँ */
+/* FIXED PREVIEW BUILDER */
 function buildPreviewHTML(sourceHTML){
-let html=sourceHTML;
+ let html=sourceHTML;
 
-/* Local CSS files को style tag में बदलें */
-html=html.replace(/<link\b[^>]*>/gi,tag=>{
-const relMatch=tag.match(/\brel\s*=\s*["']?([^"'\s>]+)/i);
-const hrefMatch=tag.match(/\bhref\s*=\s*["']([^"']+)["']/i);
+ // Local CSS files को style tag में बदलें
+ html=html.replace(/<link\b[^>]*>/gi,tag=>{
+  const relMatch=tag.match(/\brel\s*=\s*["']?([^"'\s>]+)/i);
+  const hrefMatch=tag.match(/\bhref\s*=\s*["']([^"']+)["']/i);
 
-if(!relMatch||!hrefMatch)return tag;
-if(!relMatch[1].toLowerCase().includes("stylesheet"))return tag;
+  if(!relMatch||!hrefMatch)return tag;
+  if(!relMatch[1].toLowerCase().includes("stylesheet"))return tag;
 
-const css=findProjectFile(hrefMatch[1]);
-if(css===null)return tag;
+  const css=findProjectFile(hrefMatch[1]);
+  if(css===null)return tag;
 
-const safeCSS=css.replace(/<\/style/gi,"<\\/style");
+  const safeCSS=css.replace(/<\/style/gi,"<\\/style");
+  return "<style>\n"+safeCSS+"\n</style>";
+ });
 
-return "<style>\n"+safeCSS+"\n</style>";
-});
+ // Local JavaScript files को inline करें
+ html=html.replace(
+  /<script\b([^>]*)\bsrc\s*=\s*(["'])(.*?)\2([^>]*)>\s*<\/script>/gi,
+  (match,before,quote,src,after)=>{
+   if(/^(https?:)?\/\//i.test(src)||src.startsWith("data:"))return match;
 
-/* Local JavaScript files को script tag में बदलें */
-html=html.replace(/<script\b([^>]*)\bsrc\s*=\s*(["'])(.*?)\2([^>]*)>\s*<\/script>/gi,
-(match,before,quote,src,after)=>{
+   const js=findProjectFile(src);
+   if(js===null)return match;
 
-/* बाहरी CDN या URL को न बदलें */
-if(/^(https?:)?\/\//i.test(src)||src.startsWith("data:"))return match;
+   const attributes=(before+" "+after).replace(/\s+/g," ").trim();
+   const safeJS=js.replace(/<\/script/gi,"<\\/script");
 
-const js=findProjectFile(src);
-if(js===null)return match;
+   // इस तरह closing tag बनाने से मुख्य script बंद नहीं होगा
+   const closingScript="<"+"/script";
 
-const attributes=(before+" "+after)
-.replace(/\s+/g," ")
-.trim();
+   return "<script"+(attributes?" "+attributes:"")+">\n"+safeJS+"\n"+closingScript;
+  }
+ );
 
-const safeJS=js.replace(/<\/script/gi,"<\\/script");
-
-return "<script"+(attributes?" "+attributes:"")+">\n"+safeJS+"\n</script>";
-});
-
-return html;
+ return html;
 }
 
 /* RUN WEBSITE PREVIEW */
 function runCode(){
-saveCurrentProjectFile();
+ saveCurrentProjectFile();
+ const status=document.getElementById("codingStatus");
+ const projectType=document.getElementById("projectType").value;
 
-const status=document.getElementById("codingStatus");
-const projectType=document.getElementById("projectType").value;
+ if(projectType==="Android App"){
+  status.textContent="Android App कोड Android Studio Project है। इसे ब्राउज़र Preview में Run नहीं किया जा सकता। ZIP डाउनलोड करके Android Studio में खोलें।";
+  return;
+ }
 
-if(projectType==="Android App"){
-status.textContent="Android App कोड Android Studio Project है। इसे ब्राउज़र Preview में Run नहीं किया जा सकता। ZIP डाउनलोड करके Android Studio में खोलें।";
-return;
-}
+ let html=projectFiles["index.html"];
+ if(!html){
+  const htmlFile=Object.keys(projectFiles).find(name=>name.toLowerCase().endsWith(".html"));
+  if(htmlFile)html=projectFiles[htmlFile];
+ }
+ if(!html){status.textContent="इस प्रोजेक्ट में HTML फाइल नहीं मिली।";return;}
 
-let html=projectFiles["index.html"];
-
-if(!html){
-const htmlFile=Object.keys(projectFiles).find(name=>name.toLowerCase().endsWith(".html"));
-if(htmlFile)html=projectFiles[htmlFile];
-}
-
-if(!html){
-status.textContent="इस प्रोजेक्ट में HTML फाइल नहीं मिली।";
-return;
-}
-
-try{
-const previewHTML=buildPreviewHTML(html);
-document.getElementById("codePreview").srcdoc=previewHTML;
-status.textContent="Preview अपडेट हो गया है। HTML, CSS और JavaScript को एक साथ लोड किया गया है।";
-}catch(e){
-status.textContent="Preview चलाने में समस्या आई: "+e.message;
-}
+ try{
+  const previewHTML=buildPreviewHTML(html);
+  document.getElementById("codePreview").srcdoc=previewHTML;
+  status.textContent="Preview अपडेट हो गया है। HTML, CSS और JavaScript लोड किए गए हैं।";
+ }catch(e){
+  status.textContent="Preview चलाने में समस्या आई: "+e.message;
+ }
 }
 
 /* COPY CODE */
 async function copyCode(){
-saveCurrentProjectFile();
-const code=document.getElementById("codeEditor").value;
-const status=document.getElementById("codingStatus");
-
-if(!code.trim()){
-status.textContent="कॉपी करने के लिए कोई कोड नहीं है।";
-return;
-}
-
-try{
-await navigator.clipboard.writeText(code);
-status.textContent="चुनी हुई फाइल का कोड कॉपी हो गया!";
-}catch(e){
-const editor=document.getElementById("codeEditor");
-editor.select();
-document.execCommand("copy");
-status.textContent="कोड कॉपी करने की कोशिश की गई।";
-}
+ saveCurrentProjectFile();
+ const code=document.getElementById("codeEditor").value;
+ const status=document.getElementById("codingStatus");
+ if(!code.trim()){status.textContent="कॉपी करने के लिए कोई कोड नहीं है।";return;}
+ try{
+  await navigator.clipboard.writeText(code);
+  status.textContent="चुनी हुई फाइल का कोड कॉपी हो गया!";
+ }catch(e){
+  const editor=document.getElementById("codeEditor");
+  editor.select();
+  document.execCommand("copy");
+  status.textContent="कोड कॉपी करने की कोशिश की गई।";
+ }
 }
 
 /* DOWNLOAD PROJECT ZIP */
 async function downloadProject(){
-saveCurrentProjectFile();
+ saveCurrentProjectFile();
+ const status=document.getElementById("codingStatus");
+ const names=Object.keys(projectFiles);
+ if(!names.length){status.textContent="पहले प्रोजेक्ट Generate करें।";return;}
+ if(typeof JSZip==="undefined"){status.textContent="ZIP सुविधा लोड नहीं हुई। इंटरनेट कनेक्शन जाँचें और पेज Reload करें।";return;}
 
-const status=document.getElementById("codingStatus");
-const names=Object.keys(projectFiles);
-
-if(!names.length){
-status.textContent="पहले प्रोजेक्ट Generate करें।";
-return;
-}
-
-if(typeof JSZip==="undefined"){
-status.textContent="ZIP सुविधा लोड नहीं हुई। इंटरनेट कनेक्शन जाँचें और पेज Reload करें।";
-return;
-}
-
-try{
-status.textContent="आपका Project ZIP तैयार हो रहा है...";
-const zip=new JSZip();
-
-names.forEach(path=>zip.file(path,projectFiles[path]));
-
-const blob=await zip.generateAsync({type:"blob"});
-const url=URL.createObjectURL(blob);
-const link=document.createElement("a");
-
-link.href=url;
-
-const current=projectWorkspaces.find(p=>p.id===activeWorkspaceId);
-const safeName=(current?.name||"MASTER-AI-Project").replace(/[^a-z0-9-_]/gi,"-");
-
-link.download=safeName+".zip";
-document.body.appendChild(link);
-link.click();
-link.remove();
-
-setTimeout(()=>URL.revokeObjectURL(url),1500);
-status.textContent="Project ZIP डाउनलोड शुरू हो गया।";
-}catch(e){
-status.textContent="ZIP बनाने में समस्या आई: "+e.message;
-}
+ try{
+  status.textContent="आपका Project ZIP तैयार हो रहा है...";
+  const zip=new JSZip();
+  names.forEach(path=>zip.file(path,projectFiles[path]));
+  const blob=await zip.generateAsync({type:"blob"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  const current=projectWorkspaces.find(p=>p.id===activeWorkspaceId);
+  const safeName=(current?.name||"MASTER-AI-Project").replace(/[^a-z0-9-_]/gi,"-");
+  link.download=safeName+".zip";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  status.textContent="Project ZIP डाउनलोड शुरू हो गया।";
+ }catch(e){
+  status.textContent="ZIP बनाने में समस्या आई: "+e.message;
+ }
 }
 
 function clearCode(){
-if(!confirm("क्या आप इस प्रोजेक्ट की सभी फाइलें साफ करना चाहते हैं?"))return;
-
-projectFiles={};
-activeProjectFile="";
-renderProjectFiles();
-document.getElementById("codePreview").srcdoc="";
-document.getElementById("codingStatus").textContent="इस प्रोजेक्ट की फाइलें साफ कर दी गई हैं।";
-document.getElementById("editRequest").value="";
-saveWorkspaceState();
+ if(!confirm("क्या आप इस प्रोजेक्ट की सभी फाइलें साफ करना चाहते हैं?"))return;
+ projectFiles={};
+ activeProjectFile="";
+ renderProjectFiles();
+ document.getElementById("codePreview").srcdoc="";
+ document.getElementById("codingStatus").textContent="इस प्रोजेक्ट की फाइलें साफ कर दी गई हैं।";
+ document.getElementById("editRequest").value="";
+ saveWorkspaceState();
 }
 
 /* STUDENT MODE */
 async function studyAnswer(){
-const studentClass=document.getElementById("studentClass").value;
-const stream=document.getElementById("stream").value;
-const language=document.getElementById("language").value;
-const question=document.getElementById("studyQuestion").value.trim();
-const result=document.getElementById("studyResult");
-const button=document.getElementById("studyButton");
+ const studentClass=document.getElementById("studentClass").value;
+ const stream=document.getElementById("stream").value;
+ const language=document.getElementById("language").value;
+ const question=document.getElementById("studyQuestion").value.trim();
+ const result=document.getElementById("studyResult");
+ const button=document.getElementById("studyButton");
 
-if(!studentClass||!question){
-result.textContent="कृपया अपनी Class चुनें और सवाल लिखें.";
-return;
-}
+ if(!studentClass||!question){result.textContent="कृपया अपनी Class चुनें और सवाल लिखें।";return;}
 
-button.disabled=true;
-button.textContent="AI जवाब तैयार कर रहा है...";
-result.textContent="कृपया इंतजार करें...";
+ button.disabled=true;
+ button.textContent="AI जवाब तैयार कर रहा है...";
+ result.textContent="कृपया इंतजार करें...";
+ const prompt="You are MASTER AI Student Tutor. Help a student of Class "+studentClass+", Stream "+stream+". Explain in a simple, age-appropriate way. Answer in "+language+". Student question: "+question;
 
-const prompt="You are MASTER AI Student Tutor. Help a student of Class "+studentClass+", Stream "+stream+". Explain in a simple, age-appropriate way. Answer in "+language+". Student question: "+question;
-
-try{
-const answer=await askAI([
-{role:"system",content:"You are a patient and helpful school tutor. Explain concepts clearly with simple examples."},
-{role:"user",content:prompt}
-]);
-result.textContent=answer;
-}catch(e){
-result.textContent="AI से कनेक्शन नहीं हो पाया।\n"+e.message;
-}
-finally{
-button.disabled=false;
-button.textContent="Get AI Answer";
-}
+ try{
+  const answer=await askAI([
+   {role:"system",content:"You are a patient and helpful school tutor. Explain concepts clearly with simple examples."},
+   {role:"user",content:prompt}
+  ]);
+  result.textContent=answer;
+ }catch(e){
+  result.textContent="AI से कनेक्शन नहीं हो पाया।\n"+e.message;
+ }finally{
+  button.disabled=false;
+  button.textContent="Get AI Answer";
+ }
 }
 
 /* VOICE SELECTION */
 function getSelectedVoice(){
-const voices=window.speechSynthesis.getVoices();
-const language=document.getElementById("voiceLanguage").value;
-const gender=document.getElementById("voiceGender").value;
-const prefix=language.split("-")[0].toLowerCase();
-const matching=voices.filter(v=>v.lang.toLowerCase().startsWith(prefix));
+ const voices=window.speechSynthesis.getVoices();
+ const language=document.getElementById("voiceLanguage").value;
+ const gender=document.getElementById("voiceGender").value;
+ const prefix=language.split("-")[0].toLowerCase();
+ const matching=voices.filter(v=>v.lang.toLowerCase().startsWith(prefix));
 
-if(gender==="default")return matching[0]||voices[0]||null;
+ if(gender==="default")return matching[0]||voices[0]||null;
 
-const keywords=gender==="female"
-?["female","woman","girl","svara","swara","heera","veena"]
-:["male","man","boy","madhur","rishi"];
+ const keywords=gender==="female"
+  ?["female","woman","girl","svara","swara","heera","veena"]
+  :["male","man","boy","madhur","rishi"];
 
-const preferred=matching.find(v=>keywords.some(word=>v.name.toLowerCase().includes(word)));
-return preferred||matching[0]||voices[0]||null;
+ const preferred=matching.find(v=>keywords.some(word=>v.name.toLowerCase().includes(word)));
+ return preferred||matching[0]||voices[0]||null;
 }
 
 function speakLastAnswer(){
-if(!lastAIAnswer){
-document.getElementById("voiceStatus").textContent="पहले AI से कोई सवाल पूछें.";
-return;
-}
-if(!("speechSynthesis" in window)){
-document.getElementById("voiceStatus").textContent="आपका ब्राउज़र Voice Output सपोर्ट नहीं करता.";
-return;
-}
+ if(!lastAIAnswer){
+  document.getElementById("voiceStatus").textContent="पहले AI से कोई सवाल पूछें।";
+  return;
+ }
+ if(!("speechSynthesis" in window)){
+  document.getElementById("voiceStatus").textContent="आपका ब्राउज़र Voice Output सपोर्ट नहीं करता।";
+  return;
+ }
 
-stopSpeaking();
+ stopSpeaking();
+ const utterance=new SpeechSynthesisUtterance(lastAIAnswer);
+ const gender=document.getElementById("voiceGender").value;
+ utterance.lang=document.getElementById("voiceLanguage").value;
+ utterance.rate=1;
+ utterance.pitch=gender==="female"?1.3:gender==="male"?0.75:1;
 
-const utterance=new SpeechSynthesisUtterance(lastAIAnswer);
-const gender=document.getElementById("voiceGender").value;
+ const voice=getSelectedVoice();
+ if(voice)utterance.voice=voice;
 
-utterance.lang=document.getElementById("voiceLanguage").value;
-utterance.rate=1;
-utterance.pitch=gender==="female"?1.3:gender==="male"?0.75:1;
-
-const voice=getSelectedVoice();
-if(voice)utterance.voice=voice;
-
-utterance.onstart=()=>document.getElementById("voiceStatus").textContent="MASTER AI जवाब सुना रहा है...";
-utterance.onend=()=>document.getElementById("voiceStatus").textContent="जवाब पूरा हो गया.";
-utterance.onerror=()=>document.getElementById("voiceStatus").textContent="आवाज़ चलाने में समस्या हुई.";
-
-window.speechSynthesis.speak(utterance);
+ utterance.onstart=()=>document.getElementById("voiceStatus").textContent="MASTER AI जवाब सुना रहा है...";
+ utterance.onend=()=>document.getElementById("voiceStatus").textContent="जवाब पूरा हो गया।";
+ utterance.onerror=()=>document.getElementById("voiceStatus").textContent="आवाज़ चलाने में समस्या हुई।";
+ window.speechSynthesis.speak(utterance);
 }
 
 function stopSpeaking(){
-if("speechSynthesis" in window)window.speechSynthesis.cancel();
+ if("speechSynthesis" in window)window.speechSynthesis.cancel();
 }
 
 /* MICROPHONE INPUT */
 function startVoiceInput(){
-const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-const status=document.getElementById("voiceStatus");
-const micButton=document.getElementById("micButton");
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const status=document.getElementById("voiceStatus");
+ const micButton=document.getElementById("micButton");
 
-if(!SpeechRecognition){
-status.textContent="आपका ब्राउज़र Voice Input सपोर्ट नहीं करता। Chrome में कोशिश करें.";
-return;
-}
+ if(!SpeechRecognition){
+  status.textContent="आपका ब्राउज़र Voice Input सपोर्ट नहीं करता। Chrome में कोशिश करें।";
+  return;
+ }
 
-if(recognition)recognition.stop();
+ if(recognition)recognition.stop();
+ recognition=new SpeechRecognition();
+ recognition.lang=document.getElementById("voiceLanguage").value;
+ recognition.continuous=false;
+ recognition.interimResults=false;
 
-recognition=new SpeechRecognition();
-recognition.lang=document.getElementById("voiceLanguage").value;
-recognition.continuous=false;
-recognition.interimResults=false;
+ recognition.onstart=()=>{
+  status.textContent="🎤 सुन रहा हूँ... अब अपना सवाल बोलिए।";
+  micButton.disabled=true;
+  micButton.textContent="सुन रहा हूँ...";
+ };
 
-recognition.onstart=()=>{
-status.textContent="🎤 सुन रहा हूँ... अब अपना सवाल बोलिए.";
-micButton.disabled=true;
-micButton.textContent="सुन रहा हूँ...";
-};
+ recognition.onresult=event=>{
+  document.getElementById("chatQuestion").value=event.results[0][0].transcript;
+  status.textContent="सवाल समझ लिया। AI जवाब तैयार कर रहा है...";
+  chatAnswer();
+ };
 
-recognition.onresult=event=>{
-document.getElementById("chatQuestion").value=event.results[0][0].transcript;
-status.textContent="सवाल समझ लिया। AI जवाब तैयार कर रहा है...";
-chatAnswer();
-};
+ recognition.onerror=event=>{
+  status.textContent="माइक्रोफोन में समस्या: "+event.error+". माइक्रोफोन की अनुमति जाँचें।";
+ };
 
-recognition.onerror=event=>{
-status.textContent="माइक्रोफोन में समस्या: "+event.error+". माइक्रोफोन की अनुमति जाँचें.";
-};
+ recognition.onend=()=>{
+  micButton.disabled=false;
+  micButton.textContent="🎤 बोलकर पूछें";
+ };
 
-recognition.onend=()=>{
-micButton.disabled=false;
-micButton.textContent="🎤 बोलकर पूछें";
-};
-
-try{
-recognition.start();
-}catch(e){
-status.textContent="माइक्रोफोन शुरू नहीं हो पाया। दोबारा कोशिश करें.";
-micButton.disabled=false;
-micButton.textContent="🎤 बोलकर पूछें";
-}
+ try{recognition.start();}
+ catch(e){
+  status.textContent="माइक्रोफोन शुरू नहीं हो पाया। दोबारा कोशिश करें।";
+  micButton.disabled=false;
+  micButton.textContent="🎤 बोलकर पूछें";
+ }
 }
 
 /* PROJECT TYPE OPTIONS */
 document.getElementById("projectType").addEventListener("change",function(){
-const language=document.getElementById("codeLanguage");
-
-if(this.value==="Android App"){
-language.innerHTML='<option value="Kotlin">Android Kotlin</option><option value="Java">Android Java</option>';
-}else{
-language.innerHTML='<option value="HTML, CSS and JavaScript">HTML + CSS + JavaScript (Live Preview)</option>';
-}
-
-document.getElementById("codingStatus").textContent="अब "+this.value+" के लिए प्रोजेक्ट तैयार होगा.";
+ const language=document.getElementById("codeLanguage");
+ if(this.value==="Android App"){
+  language.innerHTML='<option value="Kotlin">Android Kotlin</option><option value="Java">Android Java</option>';
+ }else{
+  language.innerHTML='<option value="HTML, CSS and JavaScript">HTML + CSS + JavaScript (Live Preview)</option>';
+ }
+ document.getElementById("codingStatus").textContent="अब "+this.value+" के लिए प्रोजेक्ट तैयार होगा।";
 });
 
 /* INITIAL SETUP */
-if(document.getElementById("projectType").value!=="Android App"){
-document.getElementById("codeLanguage").innerHTML=
-'<option value="HTML, CSS and JavaScript">HTML + CSS + JavaScript (Live Preview)</option>';
-}
-
 initializeWorkspaces();
 renderHistory();
 
 if("speechSynthesis" in window){
-window.speechSynthesis.getVoices();
-window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();
+ window.speechSynthesis.getVoices();
+ window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();
 }
 
 document.getElementById("chatQuestion").addEventListener("keydown",event=>{
-if(event.ctrlKey&&event.key==="Enter")chatAnswer();
+ if(event.ctrlKey&&event.key==="Enter")chatAnswer();
 });
 </script>
 </body>
