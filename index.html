@@ -461,7 +461,8 @@ async function askAI(messages){
 
 
  
-/* UPDATED AI CHAT - HINDI DEVANAGARI FIX */
+
+/* UPDATED AI CHAT - ALWAYS HINDI DEVANAGARI */
 async function chatAnswer(){
  const question=document.getElementById("chatQuestion").value.trim();
  const result=document.getElementById("chatResult");
@@ -476,18 +477,23 @@ async function chatAnswer(){
  button.textContent="MASTER AI सोच रहा है...";
  result.textContent="कृपया इंतजार करें...";
 
+ const isHindiQuestion=
+  /[\u0900-\u097F]/.test(question) ||
+  /\b(kya|kaise|kyu|kyon|hai|hain|ho|mera|meri|mujhe|aap|tum|ka|ki|ke|ko|se|mein|me|batao|samjhao|karo|kar|chahiye|kab|kahan|kitna|kitne|kaun|nahi|nahin|aur|bata|likho|karna)\b/i.test(question);
+
+ const asksEnglish=
+  /\b(in english|english mein|english me|answer in english|reply in english)\b/i.test(question);
+
  const system={
   role:"system",
   content:
    "You are MASTER AI, a helpful and friendly assistant. "+
    "Answer accurately, clearly and naturally. "+
-   "IMPORTANT HINDI LANGUAGE RULE: "+
-   "Whenever the user asks in Hindi, ALWAYS reply in Hindi using Devanagari script. "+
-   "This rule applies even if the user types Hindi using English letters (Roman Hindi). "+
-   "Never reply in Roman Hindi. Never copy the user's typing script. "+
+   "When the user asks in Hindi, including Roman Hindi, answer in natural Hindi using Devanagari script. "+
+   "Never write Hindi using English letters. "+
+   "Keep necessary technical terms, code, URLs and formulas unchanged. "+
    "If the user asks in English, reply in English. "+
    "If the user explicitly requests English, answer in English. "+
-   "Remember previous messages, but always follow these language rules. "+
    "If asked who created MASTER AI, say MD Aftaf Khan."
  };
 
@@ -498,39 +504,26 @@ async function chatAnswer(){
    {role:"user",content:question}
   ]);
 
-  const isHindiQuestion=
-   /[\u0900-\u097F]/.test(question) ||
-   /\b(kya|kaise|kyu|kyon|hai|hain|ho|mera|meri|mujhe|aap|tum|ka|ki|ke|ko|se|mein|me|batao|samjhao|karo|kar|chahiye|kab|kahan|kitna|kitne|kaun|nahi|nahin)\b/i.test(question);
-
-  const asksEnglish=
-   /\b(in english|english mein|english me|answer in english|reply in english)\b/i.test(question);
-
   if(isHindiQuestion && !asksEnglish){
-   const devanagariCount=(answer.match(/[\u0900-\u097F]/g)||[]).length;
-   const latinCount=(answer.match(/[A-Za-z]/g)||[]).length;
+   result.textContent="जवाब हिन्दी में लिखा जा रहा है...";
 
-   if(latinCount>25 && latinCount>devanagariCount*0.6){
-    result.textContent="जवाब को हिन्दी अक्षरों में बदला जा रहा है...";
-
-    answer=await askAI([
-     {
-      role:"system",
-      content:
-       "You are an expert Hindi language teacher. "+
-       "Convert the supplied answer into natural, simple Hindi. "+
-       "Write ONLY in Devanagari script. "+
-       "Never use Roman Hindi. "+
-       "Preserve all facts, meanings, examples, formulas and steps. "+
-       "Return only the rewritten answer."
-     },
-     {
-      role:"user",
-      content:
-       "इस जवाब को सरल और सही हिन्दी में देवनागरी लिपि में लिखो:\n\n"+
-       answer
-     }
-    ]);
-   }
+   answer=await askAI([
+    {
+     role:"system",
+     content:
+      "You are an expert Hindi language editor. "+
+      "Rewrite the complete supplied answer in natural, clear Hindi using Devanagari script. "+
+      "Convert every Roman Hindi word and Hindi sentence into Devanagari. "+
+      "Do not write Hindi in English letters. "+
+      "Keep necessary English technical terms, programming code, URLs and mathematical formulas unchanged. "+
+      "Preserve all facts, meanings, examples and steps. "+
+      "Return only the corrected answer."
+    },
+    {
+     role:"user",
+     content:"इस जवाब को सही और सरल देवनागरी हिन्दी में लिखो। जरूरी तकनीकी शब्द, कोड, यूआरएल और सूत्र न बदलो:\n\n"+answer
+    }
+   ]);
   }
 
   chatMessages.push(
