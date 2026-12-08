@@ -148,6 +148,118 @@ nav button{font-size:11px;padding:8px 9px}
 @keyframes scanMove {
   from { top: 0; }
   to { top: 100%; }
+}/* MASTER AI ROBOT ANIMATION */
+.ai-animation {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 30px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-orbit {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 2px solid #00eaff;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #00eaff;
+  animation: orbit 5s linear infinite;
+}
+
+.ai-orbit.two {
+  width: 150px;
+  height: 150px;
+  border-color: #8b5cf6;
+  animation: orbit 3s linear infinite reverse;
+}
+
+.ai-robot {
+  position: relative;
+  width: 100px;
+  height: 110px;
+  background: linear-gradient(145deg, #00eaff, #1455a5);
+  border-radius: 35px 35px 28px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 30px #00eaff;
+  animation: robotFloat 2s ease-in-out infinite;
+  z-index: 2;
+}
+
+.ai-robot-face {
+  width: 75px;
+  height: 55px;
+  background: #07111f;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+
+.ai-eye {
+  width: 10px;
+  height: 15px;
+  background: #00f7ff;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #00f7ff;
+  animation: blink 3s infinite;
+}
+
+.ai-crown {
+  position: absolute;
+  top: -28px;
+  font-size: 30px;
+  animation: crownFloat 2s ease-in-out infinite;
+}
+
+.ai-light {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #00f7ff;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #00f7ff;
+  animation: lightMove 3s ease-in-out infinite;
+}
+
+.ai-light.one {
+  top: 20px;
+  left: 25px;
+}
+
+.ai-light.two {
+  bottom: 25px;
+  right: 20px;
+  animation-delay: 1s;
+}
+
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes robotFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes crownFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes blink {
+  0%, 45%, 50%, 100% { transform: scaleY(1); }
+  47%, 49% { transform: scaleY(0.1); }
+}
+
+@keyframes lightMove {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-15px) scale(1.5); }
 }</style>
 </head>
 
