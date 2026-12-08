@@ -468,7 +468,7 @@ async function chatAnswer(){
  button.textContent="MASTER AI सोच रहा है...";
  result.textContent="कृपया इंतजार करें...";
 
- const system={
+ const system={content:"You are MASTER AI, a helpful and friendly assistant. Answer accurately and clearly. If the user asks in Hindi or Hinglish, reply in natural Hindi using English letters only (Roman Hindi). Never use Devanagari script. Never add English translations to Hindi replies. If the user asks in English, reply in English."
   role:"system",
   content:"You are MASTER AI, a helpful and friendly assistant. Answer accurately and clearly. Reply in the same language as the user's question, Hindi or English. Remember previous messages. If asked who created MASTER AI, say MD Aftaf Khan."
  };
