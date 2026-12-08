@@ -467,6 +467,16 @@ async function chatAnswer(){
  if(!question){
   result.textContent="कृपया पहले अपना सवाल लिखें।";
   return;
+ 
+/* UPDATED AI CHAT - HINDI DEVANAGARI FIX */
+async function chatAnswer(){
+ const question=document.getElementById("chatQuestion").value.trim();
+ const result=document.getElementById("chatResult");
+ const button=document.getElementById("chatButton");
+
+ if(!question){
+  result.textContent="कृपया पहले अपना सवाल लिखें।";
+  return;
  }
 
  button.disabled=true;
@@ -475,15 +485,60 @@ async function chatAnswer(){
 
  const system={
   role:"system",
-  content:"You are MASTER AI, a helpful and friendly assistant. Answer accurately and clearly. Reply in the same language as the user's question. When the user asks in Hindi, write in Hindi using Devanagari script. Remember previous messages. If asked who created MASTER AI, say MD Aftaf Khan."
+  content:
+   "You are MASTER AI, a helpful and friendly assistant. "+
+   "Answer accurately, clearly and naturally. "+
+   "IMPORTANT HINDI LANGUAGE RULE: "+
+   "Whenever the user asks in Hindi, ALWAYS reply in Hindi using Devanagari script. "+
+   "This rule applies even if the user types Hindi using English letters (Roman Hindi). "+
+   "Never reply in Roman Hindi. Never copy the user's typing script. "+
+   "If the user asks in English, reply in English. "+
+   "If the user explicitly requests English, answer in English. "+
+   "Remember previous messages, but always follow these language rules. "+
+   "If asked who created MASTER AI, say MD Aftaf Khan."
  };
 
  try{
-  const answer=await askAI([
+  let answer=await askAI([
    system,
    ...chatMessages.slice(-30),
    {role:"user",content:question}
   ]);
+
+  const isHindiQuestion=
+   /[\u0900-\u097F]/.test(question) ||
+   /\b(kya|kaise|kyu|kyon|hai|hain|ho|mera|meri|mujhe|aap|tum|ka|ki|ke|ko|se|mein|me|batao|samjhao|karo|kar|chahiye|kab|kahan|kitna|kitne|kaun|nahi|nahin)\b/i.test(question);
+
+  const asksEnglish=
+   /\b(in english|english mein|english me|answer in english|reply in english)\b/i.test(question);
+
+  if(isHindiQuestion && !asksEnglish){
+   const devanagariCount=(answer.match(/[\u0900-\u097F]/g)||[]).length;
+   const latinCount=(answer.match(/[A-Za-z]/g)||[]).length;
+
+   if(latinCount>25 && latinCount>devanagariCount*0.6){
+    result.textContent="जवाब को हिन्दी अक्षरों में बदला जा रहा है...";
+
+    answer=await askAI([
+     {
+      role:"system",
+      content:
+       "You are an expert Hindi language teacher. "+
+       "Convert the supplied answer into natural, simple Hindi. "+
+       "Write ONLY in Devanagari script. "+
+       "Never use Roman Hindi. "+
+       "Preserve all facts, meanings, examples, formulas and steps. "+
+       "Return only the rewritten answer."
+     },
+     {
+      role:"user",
+      content:
+       "इस जवाब को सरल और सही हिन्दी में देवनागरी लिपि में लिखो:\n\n"+
+       answer
+     }
+    ]);
+   }
+  }
 
   chatMessages.push(
    {role:"user",content:question},
@@ -508,7 +563,7 @@ async function chatAnswer(){
   button.textContent="Ask MASTER AI";
  }
 }
- 
+
 
 /* MULTI PROJECT WORKSPACE */
 function createWorkspace(name){
