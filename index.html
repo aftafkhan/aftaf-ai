@@ -383,7 +383,9 @@ let projectWorkspaces=[];
 let activeWorkspaceId="";
 
 /* PAGE SWITCHING */
-function showPage(pageId,button){
+function showPage(pageId,button){<button onclick="openAndroidStudio(this)">
+  🤖 Android Studio
+</button>
  const page=document.getElementById(pageId);
  if(!page)return;
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
