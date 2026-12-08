@@ -383,9 +383,8 @@ let projectWorkspaces=[];
 let activeWorkspaceId="";
 
 /* PAGE SWITCHING */
-function showPage(pageId,button){<button onclick="openAndroidStudio(this)">
-  🤖 Android Studio
-</button>
+function showPage(pageId,button){
+
  const page=document.getElementById(pageId);
  if(!page)return;
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
@@ -395,8 +394,10 @@ function showPage(pageId,button){<button onclick="openAndroidStudio(this)">
  const navButton=button||document.querySelector('nav button[onclick*="'+pageId+'"]');
  if(navButton)navButton.classList.add("active");
 }function openAndroidStudio(button) {
-  showPage("coding", button);
+}function openAndroidStudio(button) {
+}
 
+function openAndroidStudio(button) {
   const type = document.getElementById("projectType");
 
   if (type) {
