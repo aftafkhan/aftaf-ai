@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -92,6 +92,25 @@ nav button{font-size:11px;padding:8px 9px}
 #chat.page.active{padding:15px 4% 30px}
 #chat .chat-box{padding:13px}
 }
+
+/* MASTER AI PREMIUM ANIMATION */
+.ai-animation{width:230px;height:230px;position:relative;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;perspective:800px}
+.ai-orbit{position:absolute;width:215px;height:215px;border:2px solid transparent;border-top:3px solid #35e6d0;border-bottom:3px solid #e8bd55;border-radius:50%;animation:orbitSpin 5s linear infinite;box-shadow:0 0 18px #35e6d055}
+.ai-orbit:before{content:"";position:absolute;width:12px;height:12px;background:#e8bd55;border-radius:50%;top:12px;left:30px;box-shadow:0 0 18px #e8bd55}
+.ai-orbit.two{width:180px;height:180px;border-top-color:#e8bd55;border-bottom-color:#36b9ed;animation:orbitReverse 7s linear infinite}
+.ai-robot{position:relative;width:125px;height:125px;border-radius:35px;background:linear-gradient(145deg,#183d59,#071522);border:3px solid #35e6d0;box-shadow:0 0 25px #35e6d0,inset 0 0 20px #36b9ed55;display:flex;align-items:center;justify-content:center;animation:robotFloat 3s ease-in-out infinite;z-index:2}
+.ai-robot-face{width:85px;height:65px;border-radius:22px;background:linear-gradient(135deg,#07111f,#123d59);border:2px solid #36b9ed;display:flex;align-items:center;justify-content:center;gap:18px;box-shadow:0 0 15px #36b9ed88}
+.ai-eye{width:13px;height:19px;border-radius:50%;background:#35e6d0;box-shadow:0 0 12px #35e6d0;animation:eyeBlink 4s infinite}
+.ai-crown{position:absolute;top:-36px;font-size:39px;z-index:4;filter:drop-shadow(0 0 10px #e8bd55);animation:crownGlow 2s ease-in-out infinite}
+.ai-light{position:absolute;width:8px;height:8px;border-radius:50%;background:#35e6d0;box-shadow:0 0 15px #35e6d0;animation:lightPulse 2s infinite alternate}
+.ai-light.one{top:25px;right:25px}.ai-light.two{bottom:30px;left:20px;background:#e8bd55}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@keyframes orbitReverse{to{transform:rotate(-360deg)}}
+@keyframes robotFloat{0%,100%{transform:translateY(0) rotateY(-5deg)}50%{transform:translateY(-12px) rotateY(5deg)}}
+@keyframes eyeBlink{0%,45%,50%,100%{transform:scaleY(1)}47%{transform:scaleY(.1)}}
+@keyframes crownGlow{0%,100%{transform:translateY(0);filter:drop-shadow(0 0 7px #e8bd55)}50%{transform:translateY(-5px);filter:drop-shadow(0 0 18px #e8bd55)}}
+@keyframes lightPulse{from{opacity:.4;transform:scale(.7)}to{opacity:1;transform:scale(1.4)}}
+@media(max-width:700px){.ai-animation{transform:scale(.85);margin-bottom:5px}}
 </style>
 </head>
 
@@ -118,11 +137,15 @@ nav button{font-size:11px;padding:8px 9px}
 <main id="app">
 
 <section class="page hero active" id="home">
-<svg class="hero-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M50 5L89 27V73L50 95L11 73V27L50 5Z" stroke="#35e6d0" stroke-width="4"/>
-<path d="M50 18L78 34V66L50 82L22 66V34L50 18Z" stroke="#36b9ed" stroke-width="3"/>
-<path d="M35 64V36H44L50 49L56 36H65V64H57V49L50 62L43 49V64H35Z" fill="#35e6d0"/>
-</svg>
+<div class="ai-animation">
+  <div class="ai-orbit"></div>
+  <div class="ai-orbit two"></div>
+  <div class="ai-robot">
+    <div class="ai-crown">👑</div>
+    <div class="ai-robot-face"><span class="ai-eye"></span><span class="ai-eye"></span></div>
+  </div>
+  <span class="ai-light one"></span><span class="ai-light two"></span>
+</div>
 <h1>Welcome to MASTER AI</h1>
 <p>Your Futuristic AI & Student Assistant. हिंदी और English में सवाल पूछें और जवाब पाएँ।</p>
 <button class="btn" onclick="showPage('chat')">Start Chatting</button>
@@ -279,9 +302,7 @@ nav button{font-size:11px;padding:8px 9px}
 <label for="studyQuestion">Your Question</label>
 <textarea id="studyQuestion" placeholder="अपना पढ़ाई का सवाल लिखें..."></textarea>
 
-<button class="btn" id="studyButton" onclick="studyAnswer()">Get AI Answer</button>
-
-<div class="result" id="studyResult" aria-live="polite">आपका जवाब यहाँ दिखाई देगा।</div>
+<button class="btn" id="studyButton" onclick="studyAnswer()">Get AI Answer</button><div class="result" id="studyResult" aria-live="polite">आपका जवाब यहाँ दिखाई देगा।</div>
 </div>
 </section>
 
@@ -595,9 +616,7 @@ function saveCurrentProjectFile(){
   projectFiles[activeProjectFile]=document.getElementById("codeEditor").value;
  }
  saveWorkspaceState();
-}
-
-function switchProjectFile(){
+}function switchProjectFile(){
  saveCurrentProjectFile();
  const select=document.getElementById("projectFileSelect");
  activeProjectFile=select.value;
@@ -790,7 +809,7 @@ Requirements:
 - Return one complete HTML document.
 - Put all CSS and JavaScript inside the HTML file.
 - Include complete HTML, CSS and JavaScript. No placeholders.
-Return ONLY the complete HTML code. No Markdown fences or explanations.`;
+Return ONLY the complete HTML code. No Markdown fences and no explanations.`;
  }
 
  try{
@@ -895,9 +914,7 @@ function runCode(){
  }catch(e){
   status.textContent="Preview चलाने में समस्या आई: "+e.message;
  }
-}
-
-/* COPY CODE */
+}/* COPY CODE */
 async function copyCode(){
  saveCurrentProjectFile();
  const code=document.getElementById("codeEditor").value;
