@@ -247,7 +247,6 @@ nav button{font-size:11px;padding:8px 9px}
 </div>
 </section>
 
-<!-- UPDATED STUDENT MODE -->
 <section class="page" id="student">
 <h2 class="section-title">Student Mode</h2>
 <div class="chat-box">
@@ -388,87 +387,32 @@ const streamContainer=document.getElementById("streamContainer");
 function updateStudentSubjects(){
  const selectedClass=Number(classSelect.value);
  const selectedStream=studentStream.value;
-
  studentSubject.innerHTML="";
-
  let subjects=[];
 
  if(!selectedClass){
-  subjects=["पहले अपनी Class चुनें"];
   streamContainer.style.display="block";
   studentSubject.add(new Option("पहले अपनी Class चुनें",""));
- }
- else if(selectedClass<=5){
+ }else if(selectedClass<=5){
   streamContainer.style.display="none";
-  subjects=[
-   "Hindi",
-   "English",
-   "Mathematics",
-   "Environmental Studies",
-   "Computer",
-   "General Knowledge"
-  ];
- }
- else if(selectedClass<=10){
+  subjects=["Hindi","English","Mathematics","Environmental Studies","Computer","General Knowledge"];
+ }else if(selectedClass<=10){
   streamContainer.style.display="none";
-  subjects=[
-   "Hindi",
-   "English",
-   "Mathematics",
-   "Science",
-   "Social Science",
-   "History",
-   "Geography",
-   "Civics",
-   "Computer",
-   "Sanskrit"
-  ];
- }
- else{
+  subjects=["Hindi","English","Mathematics","Science","Social Science","History","Geography","Civics","Computer","Sanskrit"];
+ }else{
   streamContainer.style.display="block";
-
   if(selectedStream==="Science"){
-   subjects=[
-    "Physics",
-    "Chemistry",
-    "Mathematics",
-    "Biology",
-    "English",
-    "Computer Science",
-    "Physical Education"
-   ];
-  }
-  else if(selectedStream==="Arts"){
-   subjects=[
-    "History",
-    "Geography",
-    "Political Science",
-    "Economics",
-    "Sociology",
-    "Psychology",
-    "English",
-    "Hindi",
-    "Physical Education"
-   ];
-  }
-  else if(selectedStream==="Commerce"){
-   subjects=[
-    "Accountancy",
-    "Business Studies",
-    "Economics",
-    "Mathematics",
-    "English",
-    "Entrepreneurship",
-    "Informatics Practices"
-   ];
+   subjects=["Physics","Chemistry","Mathematics","Biology","English","Computer Science","Physical Education"];
+  }else if(selectedStream==="Arts"){
+   subjects=["History","Geography","Political Science","Economics","Sociology","Psychology","English","Hindi","Physical Education"];
+  }else if(selectedStream==="Commerce"){
+   subjects=["Accountancy","Business Studies","Economics","Mathematics","English","Entrepreneurship","Informatics Practices"];
   }
  }
 
  if(selectedClass){
   studentSubject.add(new Option("Select Subject",""));
-  subjects.forEach(subject=>{
-   studentSubject.add(new Option(subject,subject));
-  });
+  subjects.forEach(subject=>studentSubject.add(new Option(subject,subject)));
  }
 }
 
@@ -1010,7 +954,7 @@ function clearCode(){
  saveWorkspaceState();
 }
 
-/* UPDATED STUDENT MODE AI ANSWER */
+/* UPDATED STUDENT MODE - HINDI DEVANAGARI FIX */
 async function studyAnswer(){
  const studentClass=classSelect.value;
  const stream=studentStream.value;
@@ -1039,8 +983,25 @@ async function studyAnswer(){
 
  const selectedStream=Number(studentClass)>=11?stream:"Not applicable";
 
+ const hindiInstruction=
+  "उत्तर केवल प्राकृतिक हिन्दी भाषा में देवनागरी लिपि में लिखो। "+
+  "हिन्दी को English अक्षरों में बिल्कुल मत लिखो। "+
+  "Roman Hindi का इस्तेमाल बिल्कुल मत करो। "+
+  "English वाक्यों का इस्तेमाल मत करो। "+
+  "जहाँ संभव हो, अंग्रेजी शब्दों के आसान हिन्दी शब्द लिखो। "+
+  "गणित के सूत्र और जरूरी वैज्ञानिक संकेत वैसे ही रख सकते हो।";
+
+ const englishInstruction=
+  "Write the complete answer in English only. "+
+  "Do not use Hindi sentences or Devanagari script.";
+
+ const languageInstruction=language==="Hindi"
+  ?hindiInstruction
+  :englishInstruction;
+
  const prompt=
   "You are MASTER AI Student Tutor. "+
+  languageInstruction+" "+
   "Student Class: "+studentClass+
   ". Stream: "+selectedStream+
   ". Subject: "+subject+
@@ -1052,10 +1013,16 @@ async function studyAnswer(){
   "Student Question: "+question;
 
  try{
-  const answer=await askAI([
+  let answer=await askAI([
    {
     role:"system",
-    content:"You are a patient and knowledgeable school teacher. Teach students according to their selected class, stream and subject. Explain clearly with examples. If the student selects Hindi, answer in Hindi. If English, answer in English."
+    content:
+     "You are MASTER AI, a patient school teacher. "+
+     "Always follow the selected answer language. "+
+     "IMPORTANT: When Hindi is selected, write Hindi ONLY in Devanagari script. "+
+     "Never write Roman Hindi or Hindi using English letters. "+
+     "Do not use English sentences in Hindi answers. "+
+     "Explain clearly according to the student's class and subject."
    },
    {
     role:"user",
@@ -1063,7 +1030,36 @@ async function studyAnswer(){
    }
   ]);
 
+  if(language==="Hindi"){
+   const devanagariCount=(answer.match(/[\u0900-\u097F]/g)||[]).length;
+   const latinCount=(answer.match(/[A-Za-z]/g)||[]).length;
+
+   if(latinCount>25 && latinCount>devanagariCount*0.6){
+    result.textContent="जवाब को हिन्दी अक्षरों में बदला जा रहा है...";
+
+    answer=await askAI([
+     {
+      role:"system",
+      content:
+       "You are an expert Hindi language teacher. "+
+       "Convert the supplied answer into natural, simple Hindi. "+
+       "Write ONLY in Devanagari script. "+
+       "Never use Roman Hindi or English sentences. "+
+       "Preserve all facts, meanings, examples, formulas and steps. "+
+       "Return only the rewritten answer."
+     },
+     {
+      role:"user",
+      content:
+       "इस जवाब को सरल और सही हिन्दी में देवनागरी लिपि में लिखो:\n\n"+
+       answer
+     }
+    ]);
+   }
+  }
+
   result.textContent=answer;
+
  }catch(e){
   result.textContent="AI से कनेक्शन नहीं हो पाया।\n"+e.message;
  }finally{
