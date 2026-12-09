@@ -1631,6 +1631,32 @@ if (getElement("chatQuestion")) {
   0%, 100% { filter: drop-shadow(0 0 8px #00e5ff); }
   50% { filter: drop-shadow(0 0 25px #00e5ff); }
 }
+.master-robot-box {
+  position: relative;
+  width: 100%;
+  max-width: 750px;
+  margin: 25px auto;
+}
+
+.robot-eye {
+  position: absolute;
+  top: 30%;
+  width: 3%;
+  height: 3%;
+  border-radius: 50%;
+  background: #00eaff;
+  box-shadow: 0 0 10px 5px #00eaff;
+  animation: robotEyeBlink 1.8s infinite;
+  pointer-events: none;
+}
+
+.eye-left { left: 82%; }
+.eye-right { left: 91%; }
+
+@keyframes robotEyeBlink {
+  0%, 45%, 55%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
 </style>
 </body>
 </html>
