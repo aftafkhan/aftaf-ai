@@ -2011,6 +2011,88 @@ header, #app {
   position: relative;
   z-index: 2;
 }
+
+/* MASTER AI HOME PAGE MOVING TEXT */
+
+#home h1 {
+  animation: welcomeMove 3s ease-in-out infinite,
+             welcomeGlow 2s ease-in-out infinite alternate;
+  display: inline-block;
+}
+
+@keyframes welcomeMove {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes welcomeGlow {
+  from {
+    text-shadow: 0 0 8px #00aaff;
+  }
+  to {
+    text-shadow: 0 0 25px #00eaff,
+                 0 0 45px #00ffaa;
+  }
+}
+
+/* Subtitle animation */
+#home h1 + p {
+  animation: subtitleMove 4s ease-in-out infinite;
+}
+
+@keyframes subtitleMove {
+  0%, 100% { opacity: .65; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-6px); }
+}
+
+/* Hindi and English description */
+#home p {
+  animation: textGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+  from { text-shadow: 0 0 2px #00aaff; }
+  to { text-shadow: 0 0 12px #00eaff; }
+}
+
+/* Home page buttons */
+#home button,
+#home a {
+  transition: all .3s ease;
+  animation: buttonFloat 3s ease-in-out infinite;
+}
+
+#home button:nth-of-type(2),
+#home a:nth-of-type(2) {
+  animation-delay: .4s;
+}
+
+#home button:nth-of-type(3),
+#home a:nth-of-type(3) {
+  animation-delay: .8s;
+}
+
+@keyframes buttonFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+#home button:hover,
+#home a:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px #00eaff;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #home h1,
+  #home p,
+  #home button,
+  #home a {
+    animation: none;
+  }
+}
+
 </style>
 </body>
 <!-- MASTER AI MOVING BACKGROUND -->
