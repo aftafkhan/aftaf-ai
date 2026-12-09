@@ -49,8 +49,30 @@ footer{text-align:center;background:#0a1b2d;padding:12px;color:#a8c2d1}
 .ai-orbit{position:absolute;width:200px;height:200px;border:3px solid #35e6d0;border-radius:50%;animation:orbit 5s linear infinite;box-shadow:0 0 18px #35e6d055}
 .ai-orbit.two{width:160px;height:160px;border-color:#e8bd55;animation:orbit 3s linear infinite reverse}
 .ai-robot{width:110px;height:110px;border-radius:30px;background:linear-gradient(145deg,#183d59,#071522);border:3px solid #35e6d0;display:flex;align-items:center;justify-content:center;animation:robotFloat 3s ease-in-out infinite;z-index:2}
-.ai-eye{width:13px;height:18px;border-radius:50%;background:#35e6d0;margin:8px;animation:blink 3s infinite}
-.ai-crown{position:absolute;top:-30px;font-size:35px}
+.ai-eye {
+  display: inline-block;
+  width: 13px;
+  height: 18px;
+  border-radius: 50%;
+  background: #35e6d0;
+  margin: 8px;
+  animation: blink 3s infinite;
+  transform-origin: center;
+}
+
+.ai-crown {
+  position: absolute;
+  top: -38px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 35px;
+  animation: crownFloat 2s ease-in-out infinite;
+}
+
+@keyframes crownFloat {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -6px; }
+}
 @keyframes orbit{to{transform:rotate(360deg)}}
 @keyframes robotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @keyframes blink{0%,45%,50%,100%{transform:scaleY(1)}47%{transform:scaleY(.1)}}
