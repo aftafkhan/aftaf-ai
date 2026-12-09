@@ -1833,6 +1833,164 @@ html {
     scroll-behavior: auto !important;
   }
 }
+/* MASTER AI MOVING UNIVERSE BACKGROUND */
+
+.ai-universe-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 30%, #003b6970, transparent 35%),
+    radial-gradient(circle at 80% 70%, #006b6260, transparent 35%);
+}
+
+/* Keep website content above background */
+header, #app, footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Moving Brain */
+.ai-brain {
+  position: absolute;
+  top: 18%;
+  left: 7%;
+  font-size: clamp(45px, 7vw, 90px);
+  opacity: .28;
+  filter: drop-shadow(0 0 20px #00eaff);
+  animation: brainMove 7s ease-in-out infinite;
+}
+
+@keyframes brainMove {
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-35px) rotate(8deg);
+  }
+}
+
+/* Rotating Earth */
+.ai-earth {
+  position: absolute;
+  right: 7%;
+  bottom: 15%;
+  font-size: clamp(55px, 8vw, 105px);
+  opacity: .32;
+  filter: drop-shadow(0 0 25px #00cfff);
+  animation: earthMove 12s linear infinite;
+}
+
+@keyframes earthMove {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+  50% {
+    transform: rotate(180deg) translateY(-20px);
+  }
+  100% {
+    transform: rotate(360deg) translateY(0);
+  }
+}
+
+/* AI Hologram */
+.ai-hologram {
+  position: absolute;
+  top: 48%;
+  left: 48%;
+  color: #35e6d0;
+  font-size: 65px;
+  font-weight: bold;
+  opacity: .13;
+  text-shadow: 0 0 30px #00eaff;
+  animation: hologramPulse 3s ease-in-out infinite;
+}
+
+@keyframes hologramPulse {
+  0%, 100% {
+    transform: scale(.8);
+    opacity: .08;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: .3;
+  }
+}
+
+/* Digital Particles */
+.ai-particles span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #35e6d0;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #00eaff;
+  animation: particleMove 8s linear infinite;
+}
+
+@keyframes particleMove {
+  0% {
+    transform: translateY(100vh) scale(.5);
+    opacity: 0;
+  }
+  20%, 80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Neural Network Lines */
+.ai-network {
+  position: absolute;
+  inset: 0;
+  opacity: .17;
+  background-image:
+    linear-gradient(35deg, transparent 48%, #00eaff 49%, transparent 50%),
+    linear-gradient(-35deg, transparent 48%, #35e6d0 49%, transparent 50%);
+  background-size: 170px 150px;
+  animation: networkMove 12s linear infinite;
+}
+
+@keyframes networkMove {
+  from { background-position: 0 0; }
+  to { background-position: 170px 150px; }
+}
+
+/* Mobile adjustment */
+@media(max-width:700px) {
+  .ai-brain {
+    top: 12%;
+    left: 2%;
+  }
+
+  .ai-earth {
+    right: 2%;
+    bottom: 10%;
+  }
+}
+/* MASTER AI DIGITAL PARTICLES */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const particleBox = document.getElementById("aiParticles");
+
+  if (!particleBox) return;
+
+  for (let i = 0; i < 45; i++) {
+    const particle = document.createElement("span");
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDelay = Math.random() * 8 + "s";
+    particle.style.animationDuration =
+      (5 + Math.random() * 8) + "s";
+
+    particleBox.appendChild(particle);
+  }
+});
 </style>
 </body>
 <!-- MASTER AI MOVING BACKGROUND -->
