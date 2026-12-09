@@ -1408,7 +1408,135 @@ body {
   getElement("animationStatus").textContent =
     "Animation HTML File डाउनलोड हो गई। यह वीडियो नहीं, चलने वाला HTML Preview है।";
 }
+/* MASTER AI - MISSING FUNCTIONS FIX */
 
+async function studyAnswer() {
+  const questionBox = getElement("studyQuestion");
+  const resultBox = getElement("studyResult");
+  const button = getElement("studyButton");
+
+  const question = questionBox ? questionBox.value.trim() : "";
+
+  if (!question) {
+    if (resultBox) resultBox.textContent = "पहले अपना सवाल लिखें।";
+    return;
+  }
+
+  const className = getElement("studentClass")?.value || "12";
+  const streamName = getElement("stream")?.value || "Arts";
+  const subjectName = getElement("studentSubject")?.value || "";
+  const languageName = getElement("language")?.value || "Hindi";
+
+  let languageInstruction = "Answer in Hindi.";
+
+  if (languageName.toLowerCase() === "english") {
+    languageInstruction = "Answer in English.";
+  } else if (languageName.toLowerCase() === "both") {
+    languageInstruction = "Give the answer in both Hindi and English.";
+  }
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = "जवाब तैयार हो रहा है...";
+  }
+
+  if (resultBox) {
+    resultBox.textContent = "MASTER AI जवाब तैयार कर रहा है...";
+  }
+
+  try {
+    const answer = await askAI([
+      {
+        role: "system",
+        content:
+          "You are MASTER AI Student Tutor. Explain accurately at the student's class level. Use simple language, clear steps and educational examples. If unsure, say so."
+      },
+      {
+        role: "user",
+        content:
+          "Class: " + className +
+          "\nStream: " + streamName +
+          "\nSubject: " + subjectName +
+          "\n" + languageInstruction +
+          "\nQuestion: " + question +
+          "\nGive a clear answer suitable for a Class " + className + " student."
+      }
+    ]);
+
+    if (resultBox) resultBox.textContent = answer;
+    lastAIAnswer = answer;
+
+  } catch (error) {
+    if (resultBox) {
+      resultBox.textContent =
+        "AI Server से जवाब नहीं मिला। कृपया दोबारा कोशिश करें।";
+    }
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Get Answer";
+    }
+  }
+}
+
+
+function speakLastAnswer() {
+  const status = getElement("voiceStatus");
+
+  if (!lastAIAnswer) {
+    if (status) status.textContent = "पहले AI से कोई जवाब प्राप्त करें।";
+    return;
+  }
+
+  if (!("speechSynthesis" in window)) {
+    if (status) status.textContent = "आपका ब्राउज़र आवाज़ चलाने की सुविधा नहीं देता।";
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(lastAIAnswer);
+
+  const language = getElement("voiceLanguage")?.value || "hi-IN";
+  utterance.lang = language;
+
+  const voices = window.speechSynthesis.getVoices();
+
+  const matchingVoice = voices.find(voice =>
+    voice.lang.toLowerCase().startsWith(language.slice(0, 2).toLowerCase())
+  );
+
+  if (matchingVoice) {
+    utterance.voice = matchingVoice;
+  }
+
+  utterance.onend = () => {
+    if (status) status.textContent = "जवाब पूरा हो गया।";
+  };
+
+  utterance.onerror = () => {
+    if (status) status.textContent = "आवाज़ चलाने में समस्या आई।";
+  };
+
+  window.speechSynthesis.speak(utterance);
+
+  if (status) status.textContent = "जवाब सुनाया जा रहा है...";
+}
+
+
+function stopSpeaking() {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  const status = getElement("voiceStatus");
+
+  if (status) {
+    status.textContent = "आवाज़ बंद कर दी गई।";
+  }
+}
+
+/* END MASTER AI FIX */
 /* STARTUP */
 
 document.addEventListener("DOMContentLoaded", () => {
