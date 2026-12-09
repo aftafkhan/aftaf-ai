@@ -575,6 +575,50 @@ function addChatMessage(role, content, save = true) {
 /* CHAT ANSWER */
 
 async function chatAnswer() {
+  const questionBox = document.getElementById("chatQuestion");
+  const answerBox = document.getElementById("chatResult");
+  const button = document.getElementById("chatButton");
+
+  const question = questionBox.value.trim();
+
+  if (!question) {
+    answerBox.textContent = "पहले अपना सवाल लिखें।";
+    return;
+  }
+
+  answerBox.textContent = "MASTER AI जवाब तैयार कर रहा है...";
+  button.disabled = true;
+
+  try {
+    const answer = await askAI([
+      {
+        role: "system",
+        content: "You are MASTER AI. Answer clearly in the user's language."
+      },
+      {
+        role: "user",
+        content: question
+      }
+    ]);
+
+    lastAIAnswer = answer;
+
+    // जवाब Answer Box में दिखाएँ
+    answerBox.textContent = answer;
+
+    // सवाल-जवाब History में सेव करें
+    chatHistory.push({ role: "user", content: question });
+    chatHistory.push({ role: "assistant", content: answer });
+
+    saveHistory();
+
+  } catch (error) {
+    answerBox.textContent =
+      "AI Server से कनेक्शन नहीं हो पाया। कृपया दोबारा कोशिश करें।";
+  } finally {
+    button.disabled = false;
+  }
+} {
   const questionBox = getElement("chatQuestion");
   const status = getElement("voiceStatus");
 
