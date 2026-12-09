@@ -2092,6 +2092,61 @@ header, #app {
   }
 }
 
+/* FOUNDER SECTION MOVING ANIMATION */
+
+#founder h2 {
+  display: inline-block;
+  animation: founderMove 3s ease-in-out infinite,
+             founderGlow 2s ease-in-out infinite alternate;
+}
+
+#founder h3,
+#founder p {
+  animation: founderTextMove 3s ease-in-out infinite;
+}
+
+#founder a {
+  display: inline-block;
+  color: #00eaff !important;
+  animation: instaFloat 2.5s ease-in-out infinite;
+  text-shadow: 0 0 10px #00eaff;
+  transition: .3s;
+}
+
+#founder a:hover {
+  transform: scale(1.15);
+  text-shadow: 0 0 25px #00ffaa;
+}
+
+@keyframes founderMove {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes founderGlow {
+  from { text-shadow: 0 0 8px #008cff; }
+  to { text-shadow: 0 0 25px #00eaff, 0 0 40px #00ffaa; }
+}
+
+@keyframes founderTextMove {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(8px); }
+}
+
+@keyframes instaFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #founder h2,
+  #founder h3,
+  #founder p,
+  #founder a {
+    animation: none;
+  }
+}
+
 </style>
 </body>
 <!-- MASTER AI MOVING BACKGROUND -->
