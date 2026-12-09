@@ -2144,6 +2144,48 @@ header, #app {
   }
 }
 
+/* FORCE MASTER AI BACKGROUND CHANGE */
+
+html,
+body {
+  background: #020817 !important;
+  background-image:
+    radial-gradient(ellipse at 15% 20%, #004b85 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 80%, #006b62 0%, transparent 45%),
+    linear-gradient(135deg, #020817, #061b35, #001b25) !important;
+  background-attachment: fixed !important;
+  background-color: #020817 !important;
+}
+
+/* Remove old page backgrounds */
+#app,
+.page,
+#home,
+#features,
+#chat,
+#coding,
+#student,
+#animation,
+#founder {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Keep moving background visible */
+.ai-universe-bg {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+
+header,
+#app {
+  position: relative;
+  z-index: 2;
+}
+
 </style>
 </body>
 <!-- MASTER AI MOVING BACKGROUND -->
