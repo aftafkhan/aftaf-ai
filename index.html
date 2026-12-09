@@ -1656,5 +1656,76 @@ if (getElement("chatQuestion")) {
   50% { opacity: 0.15; }
 }
 </style>
+<style>
+/* MASTER AI FULL SCREEN NEON THEME */
+
+html, body {
+  min-height: 100%;
+  background: #020817 !important;
+  color: white;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at top, #073b75, transparent 55%),
+    linear-gradient(135deg, #020817, #06152e) !important;
+  background-attachment: fixed !important;
+}
+
+#app, .page {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .15;
+  background-image:
+    linear-gradient(#00cfff 1px, transparent 1px),
+    linear-gradient(90deg, #00cfff 1px, transparent 1px);
+  background-size: 45px 45px;
+}
+
+.card {
+  background: rgba(0, 25, 60, .8) !important;
+  border: 1px solid #00cfff !important;
+  box-shadow: 0 0 15px #007bff55;
+  border-radius: 18px;
+}
+
+button, .btn {
+  box-shadow: 0 0 12px #00bfff66;
+  border: 1px solid #00cfff !important;
+}
+
+button:hover, .btn:hover {
+  box-shadow: 0 0 22px #00cfff;
+}
+
+.master-robot-box img {
+  filter: drop-shadow(0 0 18px #00cfff);
+  animation: robotFloat 4s ease-in-out infinite;
+}
+
+@keyframes robotFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+input, textarea, select {
+  background: #06152e !important;
+  color: white !important;
+  border: 1px solid #008cff !important;
+}
+
+h1, h2, h3 {
+  text-shadow: 0 0 12px #00bfff88;
+}
+</style>
 </body>
 </html>
