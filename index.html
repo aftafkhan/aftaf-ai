@@ -1614,6 +1614,21 @@ if (getElement("chatQuestion")) {
   });
 }
 </script>
+<style>
+#home img[alt="MASTER AI Robot"] {
+  animation: masterRobotFloat 4s ease-in-out infinite,
+             masterRobotGlow 2.5s ease-in-out infinite;
+}
 
+@keyframes masterRobotFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes masterRobotGlow {
+  0%, 100% { filter: drop-shadow(0 0 8px #00e5ff); }
+  50% { filter: drop-shadow(0 0 25px #00e5ff); }
+}
+</style>
 </body>
 </html>
