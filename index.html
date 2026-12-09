@@ -618,7 +618,9 @@ async function chatAnswer() {
   } finally {
     button.disabled = false;
   }
-} {
+}
+
+async function startVoiceInput() {
   const questionBox = getElement("chatQuestion");
   const status = getElement("voiceStatus");
 
