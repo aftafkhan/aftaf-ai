@@ -305,7 +305,46 @@ nav button{font-size:11px;padding:8px 9px}
 <nav>
 <button class="active" onclick="showPage('home',this)">Home</button>
 <button onclick="showPage('features',this)">Features</button>
-<button onclick="showPage('chat',this)">AI Chat</button>
+<section class="page" id="animation">
+  <h2 class="section-title">🎬 MASTER AI Animation Studio</h2>
+
+  <div class="animation-box">
+    <p>अपनी फोटो से Motion Animation बनाएँ।</p>
+
+    <label>फोटो चुनें</label>
+    <input type="file" id="animationPhoto" accept="image/*">
+
+    <label>टेक्स्ट लिखें</label>
+    <input type="text" id="animationText" maxlength="80"
+      placeholder="अपना टेक्स्ट लिखें...">
+
+    <label>Animation प्रकार</label>
+    <select id="animationType">
+      <option value="photo">Photo Motion</option>
+      <option value="text">Text Animation</option>
+    </select>
+
+    <canvas id="animationCanvas" class="animation-preview"
+      width="800" height="450"></canvas>
+
+    <div class="animation-actions">
+      <button class="btn" type="button"
+        onclick="startMasterAnimation()">▶ Start</button>
+
+      <button class="btn secondary-btn" type="button"
+        onclick="stopMasterAnimation()">⏹ Stop</button>
+
+      <button class="btn secondary-btn" type="button"
+        onclick="exportMasterAnimation()">⬇ Export Video</button>
+    </div>
+
+    <p class="animation-status" id="animationStatus">
+      पहले फोटो चुनें।
+    </p>
+  </div>
+</section>
+  <button onclick="showPage('animation',this)">🎬 Animation</button> 
+  <button onclick="showPage('chat',this)">AI Chat</button>
 <button onclick="showPage('coding',this)">Coding</button>
 <button onclick="showPage('student',this)">Student</button>
 <button onclick="showPage('founder',this)">Founder</button>
