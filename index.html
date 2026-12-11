@@ -116,6 +116,65 @@ nav button{font-size:11px;padding:8px}
 .page{padding:15px 4%}
 .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* AI MEDIA STUDIO */
+.media-box {
+  width: 100%;
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+  background: linear-gradient(145deg,#102a40,#071727);
+  border: 1px solid #35e6d0;
+  border-radius: 18px;
+}
+
+.media-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+
+.media-tabs button {
+  flex: 1;
+  min-width: 130px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #102a40;
+  color: white;
+  border: 1px solid #35e6d0;
+  cursor: pointer;
+}
+
+.media-tabs button.active {
+  background: #35e6d0;
+  color: #061522;
+}
+
+.media-panel {
+  display: none;
+  margin-top: 15px;
+}
+
+.media-panel.active {
+  display: block;
+}
+
+.media-preview {
+  width: 100%;
+  min-height: 220px;
+  max-height: 500px;
+  object-fit: contain;
+  background: #020817;
+  border: 1px solid #286078;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+
+.media-status {
+  color: #35e6d0;
+  white-space: pre-wrap;
+  margin-top: 12px;
+}
 </style>
 <!-- MASTER AI LOGO -->
 <link rel="icon" type="image/png"
