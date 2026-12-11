@@ -510,7 +510,89 @@ href="assets/master-ai-logo.png">
     </p>
   </div>
 </section>
-<!-- FOUNDER PAGE -->
+
+<!-- AI MEDIA STUDIO -->
+<section class="page" id="media">
+  <h2 class="section-title">✨ MASTER AI Media Studio</h2>
+  <p class="section-subtitle">Photo और Video Edit करें।</p>
+
+  <div class="media-box">
+    <div class="media-tabs">
+      <button id="photoTab" class="active"
+        onclick="switchMediaTab('photo')">📸 Photo Studio</button>
+
+      <button id="videoTab"
+        onclick="switchMediaTab('video')">🎬 Video Studio</button>
+    </div>
+
+    <!-- PHOTO STUDIO -->
+    <div id="photoPanel" class="media-panel active">
+      <h3>📸 Photo Editor</h3>
+
+      <label>अपनी Photo Upload करें</label>
+      <input type="file" id="mediaPhotoInput"
+        accept="image/*" onchange="loadMediaPhoto(event)">
+
+      <canvas id="photoCanvas" class="media-preview"></canvas>
+
+      <label>Brightness</label>
+      <input type="range" id="photoBrightness"
+        min="0" max="200" value="100"
+        oninput="updatePhotoFilter()">
+
+      <label>Contrast</label>
+      <input type="range" id="photoContrast"
+        min="0" max="200" value="100"
+        oninput="updatePhotoFilter()">
+
+      <label>Grayscale</label>
+      <input type="range" id="photoGray"
+        min="0" max="100" value="0"
+        oninput="updatePhotoFilter()">
+
+      <label>Photo पर Text</label>
+      <input type="text" id="photoText"
+        placeholder="अपना नाम या Text लिखें"
+        oninput="updatePhotoFilter()">
+
+      <button class="btn" onclick="resetPhotoEditor()">Reset</button>
+      <button class="btn" onclick="downloadEditedPhoto()">Download Photo</button>
+
+      <p id="photoStatus" class="media-status">
+        Photo Upload करके Editing शुरू करें।
+      </p>
+    </div>
+
+    <!-- VIDEO STUDIO -->
+    <div id="videoPanel" class="media-panel">
+      <h3>🎬 Video Editor</h3>
+
+      <label>अपना Video Upload करें</label>
+      <input type="file" id="mediaVideoInput"
+        accept="video/*" onchange="loadMediaVideo(event)">
+
+      <video id="mediaVideo" class="media-preview"
+        controls playsinline></video>
+
+      <label>Start Time (Seconds)</label>
+      <input type="number" id="videoStart"
+        min="0" value="0" step="0.1">
+
+      <label>End Time (Seconds)</label>
+      <input type="number" id="videoEnd"
+        min="0" value="0" step="0.1">
+
+      <button class="btn" onclick="playVideoCut()">▶ Play Selected Part</button>
+      <button class="btn" onclick="exportVideoCut()">Download Selected Part</button>
+
+      <p id="videoStatus" class="media-status">
+        Video Upload करें।
+      </p>
+    </div>
+  </div>
+</section>
+
+  <!-- FOUNDER PAGE -->
 <!-- FOUNDER PAGE -->
 <section class="page" id="founder" style="text-align:center;">
 
