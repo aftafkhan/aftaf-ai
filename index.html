@@ -1758,7 +1758,297 @@ function stopSpeaking() {
 }
 
 /* END MASTER AI FIX */
-/* STARTUP */
+
+/* MASTER AI MEDIA STUDIO */
+
+let mediaPhoto = null;
+let mediaVideoURL = "";
+
+function switchMediaTab(type) {
+  const photo = type === "photo";
+
+  getElement("photoPanel").classList.toggle("active", photo);
+  getElement("videoPanel").classList.toggle("active", !photo);
+
+  getElement("photoTab").classList.toggle("active", photo);
+  getElement("videoTab").classList.toggle("active", !photo);
+}
+
+/* PHOTO EDITOR */
+
+function loadMediaPhoto(event) {
+  const file = event.target.files?.[0];
+
+  if (!file || !file.type.startsWith("image/")) {
+    getElement("photoStatus").textContent = "सही Photo चुनें।";
+    return;
+  }
+
+  const image = new Image();
+  const url = URL.createObjectURL(file);
+
+  image.onload = () => {
+    mediaPhoto = image;
+    updatePhotoFilter();
+    URL.revokeObjectURL(url);
+    getElement("photoStatus").textContent = "Photo तैयार है!";
+  };
+
+  image.onerror = () => {
+    URL.revokeObjectURL(url);
+    getElement("photoStatus").textContent = "Photo खुल नहीं पाई।";
+  };
+
+  image.src = url;
+}
+
+function updatePhotoFilter() {
+  if (!mediaPhoto) return;
+
+  const canvas = getElement("photoCanvas");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = mediaPhoto.naturalWidth;
+  canvas.height = mediaPhoto.naturalHeight;
+
+  const brightness = getElement("photoBrightness").value;
+  const contrast = getElement("photoContrast").value;
+  const gray = getElement("photoGray").value;
+
+  ctx.filter =
+    `brightness(${brightness}%) contrast(${contrast}%) grayscale(${gray}%)`;
+
+  ctx.drawImage(mediaPhoto, 0, 0);
+
+  ctx.filter = "none";
+
+  const text = getElement("photoText").value.trim();
+
+  if (text) {
+    const fontSize = Math.max(24, canvas.width * 0.055);
+
+    ctx.font = `bold ${fontSize}px Arial`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "bottom";
+    ctx.lineWidth = Math.max(2, fontSize / 12);
+    ctx.strokeStyle = "#07111f";
+    ctx.fillStyle = "#35e6d0";
+
+    ctx.strokeText(text, canvas.width / 2, canvas.height - 25);
+    ctx.fillText(text, canvas.width / 2, canvas.height - 25);
+  }
+}
+
+function resetPhotoEditor() {
+  getElement("photoBrightness").value = 100;
+  getElement("photoContrast").value = 100;
+  getElement("photoGray").value = 0;
+  getElement("photoText").value = "";
+
+  updatePhotoFilter();
+}
+
+function downloadEditedPhoto() {
+  if (!mediaPhoto) {
+    getElement("photoStatus").textContent = "पहले Photo Upload करें।";
+    return;
+  }
+
+  const canvas = getElement("photoCanvas");
+
+  canvas.toBlob(blob => {
+    if (!blob) {
+      getElement("photoStatus").textContent = "Photo Export नहीं हुई।";
+      return;
+    }
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "MASTER-AI-Edited-Photo.png";
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+    getElement("photoStatus").textContent = "Photo Download शुरू हो गया!";
+  }, "image/png");
+}
+
+/* VIDEO EDITOR */
+
+function loadMediaVideo(event) {
+  const file = event.target.files?.[0];
+
+  if (!file || !file.type.startsWith("video/")) {
+    getElement("videoStatus").textContent = "सही Video चुनें।";
+    return;
+  }
+
+  if (mediaVideoURL) URL.revokeObjectURL(mediaVideoURL);
+
+  mediaVideoURL = URL.createObjectURL(file);
+
+  const video = getElement("mediaVideo");
+  video.src = mediaVideoURL;
+
+  video.onloadedmetadata = () => {
+    getElement("videoStart").value = 0;
+    getElement("videoEnd").value = video.duration.toFixed(1);
+
+    getElement("videoStart").max = video.duration;
+    getElement("videoEnd").max = video.duration;
+
+    getElement("videoStatus").textContent =
+      "Video तैयार है। Start और End Time चुनें।";
+  };
+}
+
+function getVideoCutTimes() {
+  const video = getElement("mediaVideo");
+
+  const start = Number(getElement("videoStart").value);
+  const end = Number(getElement("videoEnd").value);
+
+  if (!video.src || !Number.isFinite(video.duration)) {
+    throw new Error("पहले Video Upload करें।");
+  }
+
+  if (
+    !Number.isFinite(start) ||
+    !Number.isFinite(end) ||
+    start < 0 ||
+    end > video.duration ||
+    end <= start
+  ) {
+    throw new Error("Start और End Time सही चुनें।");
+  }
+
+  return { video, start, end };
+}
+
+async function playVideoCut() {
+  try {
+    const { video, start, end } = getVideoCutTimes();
+
+    video.pause();
+    video.currentTime = start;
+
+    await video.play();
+
+    const stopAtEnd = () => {
+      if (video.currentTime >= end) {
+        video.pause();
+        video.removeEventListener("timeupdate", stopAtEnd);
+      }
+    };
+
+    video.addEventListener("timeupdate", stopAtEnd);
+
+    getElement("videoStatus").textContent =
+      "Selected Video Part चल रहा है।";
+
+  } catch (error) {
+    getElement("videoStatus").textContent = error.message;
+  }
+}
+
+/* EXPORT SELECTED VIDEO PART */
+
+async function exportVideoCut() {
+  let recorder;
+  let stream;
+  let timeoutId;
+
+  try {
+    const { video, start, end } = getVideoCutTimes();
+
+    if (!video.captureStream || !window.MediaRecorder) {
+      throw new Error(
+        "आपका Browser Video Export Support नहीं करता।"
+      );
+    }
+
+    const duration = end - start;
+
+    if (duration > 120) {
+      throw new Error(
+        "फिलहाल एक बार में अधिकतम 120 सेकंड Export करें।"
+      );
+    }
+
+    video.pause();
+    video.currentTime = start;
+
+    await new Promise((resolve, reject) => {
+      video.onseeked = resolve;
+      video.onerror = reject;
+    });
+
+    stream = video.captureStream();
+
+    const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
+      ? "video/webm;codecs=vp9"
+      : "video/webm";
+
+    recorder = new MediaRecorder(stream, { mimeType });
+
+    const chunks = [];
+
+    recorder.ondataavailable = event => {
+      if (event.data.size > 0) chunks.push(event.data);
+    };
+
+    recorder.onstop = () => {
+      clearTimeout(timeoutId);
+
+      const blob = new Blob(chunks, { type: "video/webm" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "MASTER-AI-Video.webm";
+      link.click();
+
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+      stream.getTracks().forEach(track => track.stop());
+
+      getElement("videoStatus").textContent =
+        "Video Export हो गया! WebM File डाउनलोड हुई।";
+    };
+
+    recorder.onerror = () => {
+      getElement("videoStatus").textContent =
+        "Video Export में समस्या आई।";
+    };
+
+    recorder.start();
+    await video.play();
+
+    getElement("videoStatus").textContent =
+      "Video Export हो रहा है। कृपया इंतजार करें...";
+
+    timeoutId = setTimeout(() => {
+      video.pause();
+
+      if (recorder.state !== "inactive") {
+        recorder.stop();
+      }
+    }, duration * 1000);
+
+  } catch (error) {
+    if (stream) {
+      stream.getTracks().forEach(track => track.stop());
+    }
+
+    getElement("videoStatus").textContent = error.message;
+  }
+}
+
+/* END MEDIA STUDIO */
+
+  /* STARTUP */
 
 document.addEventListener("DOMContentLoaded", () => {
   updateSubjects();
